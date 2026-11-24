@@ -8,7 +8,7 @@
 
 ## What to provide
 
-Send the existing hardware package if available, including the single-Uno labeled logger sketch, two-Uno receiver sketch, PRBS transmitter sketch, and Python logger. Include the firmware and logger version or source used for the recordings. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.
+Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.
 
 Start with two identifiable lamp fixtures and two ruler-measured emitter-to-receiver distances. Use both 250 and 500 bps and repeat each combination in two independent sessions. Keep the lamp setting, geometry, and receiver settings fixed within each comparison. A two-fixture pilot spans 16 fixture/distance/rate/session combinations. For each combination, collect:
 
@@ -33,13 +33,23 @@ Send original raw files outside Git. If a recording has missing samples, resets,
 
 ## First bench check
 
-With actual ADC and timestamp column names, decode an original 500 bps two-Uno file using:
+1. Upload [the raw logger sketch](hardware/WaveSync_RawLogger/WaveSync_RawLogger.ino) to the receiver Uno. Keep its 10-bit ADC and 500,000-baud defaults. Upload [the PRBS transmitter sketch](hardware/WaveSync_PRBS_TX/WaveSync_PRBS_TX.ino) to the other Uno with `BIT_RATE = 500` and `FRAME_LIMIT = 24`, then power that board off. Close the Arduino Serial Monitor.
+2. From the repository root, run the following on Windows. Set the COM port to the receiver and replace the fixture, lux, distance, and session example values with the actual measurements and labels.
 
-```sh
-python wavesync_offline.py raw_capture.csv --adc-column adc_raw --time-column micros \
-  --time-unit us --calibration 0 0.75 > /tmp/wavesync-pilot-decoded.csv
+```powershell
+py -m pip install pyserial
+py hardware/wavesync_log.py --port COM5 --mode raw --bit-rate 500 --lamp LED-bulb-01 --lux 120 --distance-cm 10 --session S1 --seconds 20 --output first-two-uno.csv
 ```
 
-Use the recorded calibration boundaries in place of the example values. If the file lacks timestamps, use the measured cadence with `--sample-hz`. The offline decoder presently supports 500 bps. Preserve all 250 bps recordings for label checks and subsequent validation.
+3. When the logger displays `Capture started`, wait at least one full second with the transmitter off. Then power it on once and leave both boards still until the logger finishes. The transmitter sends exactly 24 frames from a reset and leaves its LED off after the last bit. A clean 20-second CSV has 80,000 sample rows. Keep any `.partial` output and note the error if the run stops.
+4. Keep the original CSV and a separate metadata note. Record the designated LED-off calibration interval `0.00–0.75 s`, frame numbers `0–23`, PRBS15 seed `0x5A3D`, and that the transmitter was powered on once with no restart. This reset and advance history is enough to reconstruct the expected payloads independently. Record the ruler distance, fixture and lux method, and firmware settings.
 
-Phase 2 remains open until real recordings pass intake and control checks. A logger schema and firmware source, a first raw 500 bps log with truth, and the full capture matrix are the outstanding inputs.
+Use `adc` for ADC counts and `time_us` for nominal receiver time in microseconds, starting at the first sample. `sample_index` advances by one per sample and `time_us` advances by 250 µs at the default 4,000 samples/s. The logger stops on a detected gap or reset and preserves a `.partial` file. Raw mode leaves transmitter labels blank.
+
+```powershell
+py wavesync_offline.py first-two-uno.csv --adc-column adc --time-column time_us --time-unit us --calibration 0 0.75 > decoded-first-two-uno.csv
+```
+
+Install the project's existing NumPy dependency from `requirements.txt` when running the offline decoder. Use the recorded calibration boundaries if they differ. The offline decoder presently supports 500 bps. Preserve all 250 bps recordings for label checks and subsequent validation.
+
+Phase 2 remains open until real recordings pass intake and control checks. The first physical 500 bps capture with separate truth and the remaining pilot matrix are the outstanding inputs.

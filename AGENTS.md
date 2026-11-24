@@ -25,7 +25,7 @@ Test continuous synthetic streams with unknown capture offsets, clock drift, and
 
 ### 2. Real pilot and dataset
 
-Start with two or three fixtures, two ruler distances, 250 and 500 bps, and two independent sessions per condition. Record signal and LED-off interference captures. Check for dropped samples, measured LED swing, flicker, clipping, and usable bit and frame labels. Run a blocked-light control on the single-Uno setup to check whether the transmitted bits leak electrically into A0. Single-Uno labeled captures support supervised dataset work. Keep two-Uno captures separate for testing. The existing hardware package outside Git contains the two logger sketches, the PRBS transmitter, and the Python logger. Recover it or obtain the captures if the current task lacks access.
+Start with two or three fixtures, two ruler distances, 250 and 500 bps, and two independent sessions per condition. Record signal and LED-off interference captures. Check for dropped samples, measured LED swing, flicker, clipping, and usable bit and frame labels. Run a blocked-light control on the single-Uno setup to check whether the transmitted bits leak electrically into A0. Single-Uno labeled captures support supervised dataset work. Keep two-Uno captures separate for testing. The sketches and Python logger are in `hardware/`. Follow `wavesync_real_pilot.md` for the first capture and file mapping.
 
 Complete the pilot only after real recordings pass these checks. Use the pilot to decide which additional fixtures and conditions justify expanding toward the original research plan. Record fixture identity, session, lux and measurement method, ruler distance, bit rate, sample rate, ADC resolution, and calibration intervals.
 

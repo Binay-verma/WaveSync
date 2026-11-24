@@ -60,13 +60,17 @@
         "Fixture and session metadata"
       ],
       "artifacts": [
-        "wavesync_real_pilot.md"
+        "wavesync_real_pilot.md",
+        "hardware/WaveSync_SingleCapture/WaveSync_SingleCapture.ino",
+        "hardware/WaveSync_RawLogger/WaveSync_RawLogger.ino",
+        "hardware/WaveSync_PRBS_TX/WaveSync_PRBS_TX.ino",
+        "hardware/wavesync_log.py"
       ],
       "blockers": [
-        "The firmware/logger package and original physical captures are unavailable in the repository and task workspace.",
-        "Sample integrity, physical signal quality, usable labels, and the blocked-light control require real recordings."
+        "The first physical two-Uno 500 bps capture with a designated LED-off calibration interval and separate transmitter truth is pending.",
+        "The remaining pilot recordings and blocked-light controls are pending."
       ],
-      "next_action": "Obtain the hardware package and one original 500 bps two-Uno log with calibration metadata and separate transmitter truth; then collect and check the full pilot matrix."
+      "next_action": "Capture one 500 bps two-Uno run using the documented 24-frame bench option, then validate sample continuity, calibration and acquisition before collecting the full matrix."
     },
     {
       "id": 3,
