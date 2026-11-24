@@ -1,0 +1,83 @@
+{
+  "project": "WaveSync Phase 2",
+  "branch": "main",
+  "status": "ready",
+  "current_phase": 2,
+  "phases": [
+    {
+      "id": 0,
+      "name": "Synthetic simulator and classical baselines",
+      "status": "verified",
+      "evidence_commit": "038f4fc98765f4ef5d1226fb1ff6bcaa880cfaa2",
+      "artifacts": [
+        "wavesync_sweep.csv",
+        "wavesync_interference.csv",
+        "wavesync_pause_refresh.csv",
+        "wavesync_pause_gate.csv"
+      ],
+      "reproduce": [
+        "python wavesync_sweep.py -o /tmp/wavesync-sweep-check.csv",
+        "python wavesync_interference.py -o /tmp/wavesync-interference-check.csv",
+        "python wavesync_pause_refresh.py -o /tmp/wavesync-pause-check.csv",
+        "python wavesync_pause_gate.py -o /tmp/wavesync-gate-check.csv"
+      ],
+      "limitations": [
+        "Synthetic results with supplied nominal frame timing."
+      ],
+      "prerequisite_check": "All four committed aggregates match evidence commit; 500 bps 199-count paired smoke decoded 24/24 frames without errors for all five baseline receivers."
+    },
+    {
+      "id": 1,
+      "name": "Offline frame acquisition",
+      "status": "verified",
+      "prior_evidence_commit": "1e21ea3",
+      "artifacts": [
+        "wavesync_offline.py",
+        "wavesync_offline_experiment.py",
+        "test_wavesync_offline.py",
+        "wavesync_offline.csv",
+        "wavesync_offline.md"
+      ],
+      "reproduce": [
+        "python -m unittest -v test_wavesync_offline",
+        "python wavesync_offline_experiment.py -o /tmp/wavesync-offline-check.csv",
+        "cmp wavesync_offline.csv /tmp/wavesync-offline-check.csv"
+      ],
+      "results_sha256": "5fc95108c13155aae1e305c880c50c6b14e60cd7abc12a59dd831e462a8679ad",
+      "limitations": [
+        "Synthetic 500 bps OOK only; physical logger schema and link performance await Phase 2.",
+        "At 25 ADC counts with late interference onset, 41 of 120 frames were missed and five matched frames were corrupt."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Real pilot and dataset",
+      "status": "pending",
+      "inputs": [
+        "Single-Uno labeled signal and LED-off captures",
+        "Two-Uno raw test captures",
+        "Fixture and session metadata"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Classical benchmark on real interference",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "Learned receivers and held-out evaluation",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "Uno deployment",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "External validation and research report",
+      "status": "pending"
+    }
+  ]
+}
