@@ -74,49 +74,96 @@ def pause_basis(pause_samples, frequencies):
     return np.stack((np.sin(phase), np.cos(phase)), axis=-1)
 
 
-def refresh_secondary(adc, pause_start, pause_samples, frequencies, coefficients, following):
-    """Keep the idle DC and primary fit and reselect a secondary from this pause."""
+def pause_residual(adc, pause_start, pause_samples, frequencies, coefficients):
     primary = frequencies[:1]
     # In tone_design the sine columns precede the cosine columns.
     primary_coefficients = coefficients[[0, 1, 1 + len(frequencies)]]
     pause_index = pause_start + np.arange(PAUSE_GUARD, pause_samples - PAUSE_GUARD)
     residual = adc[pause_index] - tone_design(pause_index / SAMPLE_HZ, primary) @ primary_coefficients
-    # Search broad-band; preserve the precise preframe secondary as a candidate.
     candidates = np.r_[np.arange(70.0, 201.0), frequencies[1:]]
     candidates = candidates[np.abs(candidates - primary[0]) >= SAMPLE_HZ / IDLE_SAMPLES]
-    bases = pause_basis(pause_samples, candidates)
+    return pause_index, residual, primary, primary_coefficients, candidates
+
+
+def best_secondary(bases, residual):
     transposed = bases.transpose(0, 2, 1)
     fits = np.linalg.solve(transposed @ bases, (transposed @ residual)[..., None])
     errors = residual - (bases @ fits)[..., 0]
     rss = np.einsum("ij,ij->i", errors, errors)
     best = int(np.argmin(rss))
+    return best, fits[best, :, 0], rss[best]
+
+
+def refresh_secondary(adc, pause_start, pause_samples, frequencies, coefficients, following):
+    """Keep the idle DC and primary fit and reselect a secondary from this pause."""
+    _, residual, primary, primary_coefficients, candidates = pause_residual(
+        adc, pause_start, pause_samples, frequencies, coefficients
+    )
+    best, fit, rss = best_secondary(pause_basis(pause_samples, candidates), residual)
 
     template = tone_design(following / SAMPLE_HZ, primary) @ primary_coefficients
     size = residual.size
     penalty_ratio = np.exp(-3 * np.log(size) / size)
-    if max(rss[best], size / 12) < penalty_ratio * max(residual @ residual, size / 12):
+    if max(rss, size / 12) < penalty_ratio * max(residual @ residual, size / 12):
         time_s = (following - pause_start) / SAMPLE_HZ
         phase = 2 * np.pi * candidates[best] * time_s
-        template += np.column_stack((np.sin(phase), np.cos(phase))) @ fits[best, :, 0]
+        template += np.column_stack((np.sin(phase), np.cos(phase))) @ fit
     return template
 
 
-def decode_pair(adc, block_starts, pause_samples):
+def gated_refresh(adc, pause_start, pause_samples, frequencies, coefficients, current, min_gain):
+    """Accept a pause-trained candidate only if it predicts held-out samples."""
+    pause_index, residual, primary, primary_coefficients, candidates = pause_residual(
+        adc, pause_start, pause_samples, frequencies, coefficients
+    )
+    bases = pause_basis(pause_samples, candidates)
+    best, fit, _ = best_secondary(bases[:, ::2], residual[::2])
+    held_out = pause_index[1::2]
+    candidate_error = residual[1::2] - bases[best, 1::2] @ fit
+    current_error = adc[held_out] - current(held_out)
+    # Treat improvements below ADC rounding noise as inconclusive.
+    current_rss = current_error @ current_error
+    candidate_rss = max(candidate_error @ candidate_error, held_out.size / 12)
+    if candidate_rss >= (1 - min_gain) * current_rss:
+        return current
+
+    # Keep the validated model itself, without fitting against held-out samples.
+    frequency = candidates[best]
+
+    def accepted(indices):
+        template = tone_design(indices / SAMPLE_HZ, primary) @ primary_coefficients
+        phase = 2 * np.pi * frequency * (indices - pause_start) / SAMPLE_HZ
+        return template + np.column_stack((np.sin(phase), np.cos(phase))) @ fit
+
+    return accepted
+
+
+def decode_pair(adc, block_starts, pause_samples, *, min_gain=None):
     """Both receivers see only the ADC samples and the nominal schedule."""
     frequencies, coefficients = fit_idle_tones(adc[:IDLE_SAMPLES], SAMPLE_HZ)
     header = np.arange(FRAME_START, PAYLOAD_SAMPLE)
     blocks = [start + np.arange(BLOCK_SAMPLES) for start in block_starts]
     indices = np.concatenate((header, *blocks))
-    template = tone_design(indices / SAMPLE_HZ, frequencies) @ coefficients
-    preframe = adc[indices] - template
+    def preframe_fit(samples):
+        return tone_design(samples / SAMPLE_HZ, frequencies) @ coefficients
+
+    current = preframe_fit
+    preframe = adc[indices] - current(indices)
     refreshed = preframe.copy()
     # With no primary selected, retain the preframe model.
-    if frequencies:
+    if frequencies and pause_samples:
         for block_index, following in enumerate(blocks[1:], start=1):
             pause_start = block_starts[block_index] - pause_samples
-            fit = refresh_secondary(
-                adc, pause_start, pause_samples, frequencies, coefficients, following
-            )
+            if min_gain is None:
+                fit = refresh_secondary(
+                    adc, pause_start, pause_samples, frequencies, coefficients, following
+                )
+            else:
+                current = gated_refresh(
+                    adc, pause_start, pause_samples, frequencies, coefficients,
+                    current, min_gain,
+                )
+                fit = current(following)
             destination = PAYLOAD_START * SAMPLES_PER_BIT + block_index * BLOCK_SAMPLES
             refreshed[destination:destination + BLOCK_SAMPLES] = adc[following] - fit
     return [
