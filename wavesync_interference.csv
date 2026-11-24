@@ -1,226 +1,271 @@
-bit_rate_bps,led_jump_adc,case,flicker_hz,interference,seed,receiver,bit_errors,total_bits,ber,frame_errors,total_frames,fer,payload_ceiling_fraction
-500,25,synthetic stress (outside measured range),100,steady_100,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive midpoint,1088,3072,0.3541666666666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive bit average,1100,3072,0.3580729166666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,10,Manchester half-bit decision,116,3072,0.037760416666666664,10,24,0.4166666666666667,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive midpoint,1066,3072,0.3470052083333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive bit average,1095,3072,0.3564453125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,11,Manchester half-bit decision,204,3072,0.06640625,16,24,0.6666666666666666,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive midpoint,1090,3072,0.3548177083333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive bit average,1079,3072,0.3512369791666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,12,Manchester half-bit decision,206,3072,0.06705729166666667,12,24,0.5,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive midpoint,1102,3072,0.3587239583333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive bit average,1096,3072,0.3567708333333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,13,Manchester half-bit decision,178,3072,0.057942708333333336,12,24,0.5,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive midpoint,1056,3072,0.34375,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive bit average,1045,3072,0.3401692708333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100,14,Manchester half-bit decision,159,3072,0.0517578125,14,24,0.5833333333333334,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive midpoint,648,3072,0.2109375,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive bit average,641,3072,0.20865885416666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK idle subtraction + average,338,3072,0.11002604166666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,Manchester half-bit decision,69,3072,0.0224609375,10,24,0.4166666666666667,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive midpoint,650,3072,0.21158854166666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive bit average,643,3072,0.20930989583333334,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK idle subtraction + average,316,3072,0.10286458333333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,Manchester half-bit decision,137,3072,0.044596354166666664,15,24,0.625,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive midpoint,629,3072,0.20475260416666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive bit average,605,3072,0.19694010416666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK idle subtraction + average,406,3072,0.13216145833333334,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,Manchester half-bit decision,122,3072,0.039713541666666664,12,24,0.5,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive midpoint,644,3072,0.20963541666666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive bit average,620,3072,0.20182291666666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK idle subtraction + average,349,3072,0.11360677083333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,Manchester half-bit decision,104,3072,0.033854166666666664,11,24,0.4583333333333333,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive midpoint,636,3072,0.20703125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive bit average,630,3072,0.205078125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK idle subtraction + average,346,3072,0.11263020833333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,Manchester half-bit decision,102,3072,0.033203125,14,24,0.5833333333333334,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive midpoint,647,3072,0.21061197916666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive bit average,636,3072,0.20703125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK idle subtraction + average,339,3072,0.1103515625,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,10,Manchester half-bit decision,69,3072,0.0224609375,10,24,0.4166666666666667,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive midpoint,644,3072,0.20963541666666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive bit average,645,3072,0.2099609375,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK idle subtraction + average,315,3072,0.1025390625,23,24,0.9583333333333334,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,11,Manchester half-bit decision,137,3072,0.044596354166666664,15,24,0.625,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive midpoint,630,3072,0.205078125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive bit average,618,3072,0.201171875,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK idle subtraction + average,398,3072,0.12955729166666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,12,Manchester half-bit decision,122,3072,0.039713541666666664,12,24,0.5,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive midpoint,640,3072,0.20833333333333334,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive bit average,616,3072,0.20052083333333334,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK idle subtraction + average,348,3072,0.11328125,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,13,Manchester half-bit decision,104,3072,0.033854166666666664,11,24,0.4583333333333333,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive midpoint,640,3072,0.20833333333333334,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive bit average,634,3072,0.20638020833333334,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK idle subtraction + average,343,3072,0.11165364583333333,24,24,1.0,0.0
-500,25,synthetic stress (outside measured range),100,payload_onset_137,14,Manchester half-bit decision,102,3072,0.033203125,14,24,0.5833333333333334,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive midpoint,409,3072,0.13313802083333334,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive bit average,382,3072,0.12434895833333333,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive midpoint,363,3072,0.1181640625,22,24,0.9166666666666666,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive bit average,359,3072,0.11686197916666667,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive midpoint,458,3072,0.14908854166666666,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive bit average,454,3072,0.14778645833333334,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive midpoint,400,3072,0.13020833333333334,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive bit average,364,3072,0.11848958333333333,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive midpoint,413,3072,0.13444010416666666,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive bit average,346,3072,0.11263020833333333,23,24,0.9583333333333334,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive midpoint,128,3072,0.041666666666666664,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive bit average,104,3072,0.033854166666666664,18,24,0.75,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive midpoint,112,3072,0.036458333333333336,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive bit average,96,3072,0.03125,18,24,0.75,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive midpoint,145,3072,0.047200520833333336,23,24,0.9583333333333334,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive bit average,129,3072,0.0419921875,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive midpoint,126,3072,0.041015625,22,24,0.9166666666666666,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive bit average,101,3072,0.032877604166666664,19,24,0.7916666666666666,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive midpoint,115,3072,0.037434895833333336,22,24,0.9166666666666666,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive bit average,94,3072,0.030598958333333332,17,24,0.7083333333333334,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive midpoint,125,3072,0.040690104166666664,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive bit average,100,3072,0.032552083333333336,18,24,0.75,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive midpoint,114,3072,0.037109375,19,24,0.7916666666666666,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive bit average,90,3072,0.029296875,17,24,0.7083333333333334,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive midpoint,142,3072,0.046223958333333336,23,24,0.9583333333333334,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive bit average,123,3072,0.0400390625,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive midpoint,121,3072,0.039388020833333336,21,24,0.875,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive bit average,94,3072,0.030598958333333332,18,24,0.75,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive midpoint,116,3072,0.037760416666666664,22,24,0.9166666666666666,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive bit average,95,3072,0.030924479166666668,16,24,0.6666666666666666,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,50,synthetic stress (outside measured range),100,payload_onset_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,10,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,10,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,10,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,11,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,11,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,11,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,12,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,12,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,12,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,13,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,13,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,13,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,14,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,14,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,14,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,10,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,10,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,10,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,11,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,11,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,11,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,12,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,12,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,12,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,13,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,13,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,13,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,14,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,14,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,14,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,steady_100_plus_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,10,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,10,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,10,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,11,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,11,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,11,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,12,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,12,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,12,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,13,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,13,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,13,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,14,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,14,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,14,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0
-500,199,measured-range reference,100,payload_onset_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0
+bit_rate_bps,led_jump_adc,case,flicker_hz,interference,seed,receiver,bit_errors,total_bits,ber,frame_errors,total_frames,fer,payload_ceiling_fraction,selected_tone_counts,selected_frequencies_hz
+500,25,synthetic stress (outside measured range),100,steady_100,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive midpoint,1088,3072,0.3541666666666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive bit average,1100,3072,0.3580729166666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,10,Manchester half-bit decision,116,3072,0.037760416666666664,10,24,0.4166666666666667,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.00806], [99.99422], [100.004015], [99.999716], [99.99501], [99.99607], [99.998479], [99.99681], [99.993264], [100.002333], [99.986701], [99.993334], [100.002019], [99.999693], [100.002157], [100.002332], [99.997221], [99.999843], [99.997947], [99.994826], [99.995594], [99.99692], [100.001192], [99.997457]]"
+500,25,synthetic stress (outside measured range),100,steady_100,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive midpoint,1066,3072,0.3470052083333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive bit average,1095,3072,0.3564453125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,11,Manchester half-bit decision,204,3072,0.06640625,16,24,0.6666666666666666,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.007004], [100.009291], [100.009739], [100.003518], [100.003254], [100.002573], [100.006674], [99.995141], [100.009678], [99.99274], [100.0071], [100.002227], [100.009578], [100.005749], [99.996947], [99.991657], [99.997206], [100.001612], [100.004744], [99.997765], [99.998768], [99.998919], [99.997783], [100.003242]]"
+500,25,synthetic stress (outside measured range),100,steady_100,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive midpoint,1090,3072,0.3548177083333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive bit average,1079,3072,0.3512369791666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,12,Manchester half-bit decision,206,3072,0.06705729166666667,12,24,0.5,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.998821], [99.997409], [100.000338], [99.995464], [99.998439], [99.997341], [100.002976], [100.001153], [100.007942], [100.006963], [100.005762], [99.989577], [100.00228], [99.998889], [100.003698], [100.000744], [100.005051], [99.995884], [100.001185], [99.998282], [100.000916], [99.998439], [100.010814], [99.998637]]"
+500,25,synthetic stress (outside measured range),100,steady_100,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive midpoint,1102,3072,0.3587239583333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive bit average,1096,3072,0.3567708333333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,13,Manchester half-bit decision,178,3072,0.057942708333333336,12,24,0.5,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.014668], [100.001813], [100.005201], [100.001245], [100.00001], [100.006272], [99.998614], [99.998797], [100.004844], [99.998018], [99.998514], [100.002219], [100.002079], [99.999362], [99.997379], [99.999613], [99.994752], [100.000179], [100.00918], [99.999622], [100.008309], [99.996553], [99.997086], [99.998474]]"
+500,25,synthetic stress (outside measured range),100,steady_100,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive midpoint,1056,3072,0.34375,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive bit average,1045,3072,0.3401692708333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,14,Manchester half-bit decision,159,3072,0.0517578125,14,24,0.5833333333333334,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.989357], [100.001936], [100.002312], [99.996215], [100.008854], [100.004252], [99.995811], [99.998355], [100.007288], [100.001709], [99.999737], [99.999337], [99.996528], [100.004557], [99.998056], [100.005441], [100.006507], [99.997362], [99.993476], [100.000961], [99.999152], [100.005274], [100.001299], [100.000901]]"
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive midpoint,648,3072,0.2109375,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive bit average,641,3072,0.20865885416666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK idle subtraction + average,338,3072,0.11002604166666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,Manchester half-bit decision,69,3072,0.0224609375,10,24,0.4166666666666667,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.015407, 136.995275], [99.991163, 137.01315], [137.022121, 100.006749], [99.998084, 136.992973], [99.992687, 136.997924], [99.988847, 137.007829], [100.00052, 136.976844], [136.994844, 99.993795], [99.987749, 136.989968], [100.003274, 137.004026], [99.971934, 136.996649], [137.001785, 99.98539], [137.004031, 100.001831], [100.002499, 137.00592], [100.004052, 137.013102], [100.006141, 137.014294], [99.993409, 136.9759], [100.006391, 136.990509], [136.996696, 99.996013], [136.986162, 99.988845], [99.989609, 136.998268], [99.993893, 136.993082], [100.000532, 137.012628], [136.999135, 99.995523]]"
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive midpoint,650,3072,0.21158854166666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive bit average,643,3072,0.20930989583333334,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK idle subtraction + average,316,3072,0.10286458333333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,Manchester half-bit decision,137,3072,0.044596354166666664,15,24,0.625,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.013556, 136.999218], [100.022183, 137.001624], [136.987276, 100.019398], [100.0082, 136.995542], [136.995719, 100.006713], [136.981806, 100.002695], [136.99039, 100.013269], [99.991123, 136.984874], [100.020599, 136.981832], [136.99823, 99.983115], [100.012826, 136.995924], [136.990617, 100.003733], [100.016724, 136.989223], [137.011556, 100.010482], [137.011117, 99.99321], [137.001753, 99.985249], [136.996655, 99.995213], [136.986349, 100.002172], [100.008092, 136.982774], [99.996279, 137.017253], [99.996524, 137.022655], [136.980721, 100.003043], [99.998177, 137.011756], [100.005531, 137.002978]]"
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive midpoint,629,3072,0.20475260416666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive bit average,605,3072,0.19694010416666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK idle subtraction + average,406,3072,0.13216145833333334,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,Manchester half-bit decision,122,3072,0.039713541666666664,12,24,0.5,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.000422, 136.987092], [99.99809, 137.004882], [99.995576, 136.985915], [99.99059, 136.977591], [137.004964, 99.993721], [99.997412, 137.002466], [100.006833, 136.99269], [136.983131, 100.000544], [137.002528, 100.01072], [100.013051, 136.996145], [137.014358, 100.009767], [99.977331, 137.003342], [100.002898, 137.004341], [99.997718, 136.995355], [136.999649, 100.004683], [137.008181, 100.004023], [100.007296, 136.993018], [99.990382, 136.995882], [136.983942, 99.999388], [99.997296, 137.014476], [137.003117, 100.002017], [99.999662, 137.01669], [136.997529, 100.021096], [137.005744, 99.998948]]"
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive midpoint,644,3072,0.20963541666666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive bit average,620,3072,0.20182291666666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK idle subtraction + average,349,3072,0.11360677083333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,Manchester half-bit decision,104,3072,0.033854166666666664,11,24,0.4583333333333333,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[136.998114, 100.026667], [137.009622, 100.004191], [136.996537, 100.010021], [136.998699, 100.002902], [137.003948, 99.998405], [100.013484, 137.003918], [137.000268, 99.997948], [99.998557, 136.995571], [100.007163, 136.986408], [99.99901, 136.988711], [137.003944, 99.99694], [136.988985, 100.004242], [100.004189, 137.000798], [99.996423, 136.980973], [99.99369, 137.005236], [99.998299, 137.007853], [99.985613, 136.974756], [137.011742, 100.000088], [100.019339, 136.984355], [136.991886, 99.998687], [136.990226, 100.015236], [99.992136, 137.00118], [99.990786, 137.009179], [99.995861, 137.009222]]"
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive midpoint,636,3072,0.20703125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive bit average,630,3072,0.205078125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK idle subtraction + average,346,3072,0.11263020833333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,Manchester half-bit decision,102,3072,0.033203125,14,24,0.5833333333333334,0.0,,
+500,25,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[136.996697, 99.979124], [136.988376, 100.004961], [137.034738, 100.002974], [99.990515, 137.005901], [100.015338, 136.98254], [137.011181, 100.005585], [136.993091, 99.991296], [136.992293, 99.998562], [100.014954, 137.003592], [136.996573, 100.002864], [99.999271, 136.994418], [99.997581, 136.997901], [137.006607, 99.994696], [100.009623, 136.98156], [136.991428, 99.997821], [100.013419, 136.990468], [137.015995, 100.013124], [137.000939, 99.994694], [99.990221, 137.006061], [100.004145, 137.002918], [99.997291, 136.997122], [136.982655, 100.008364], [137.002988, 100.00204], [99.999855, 136.99533]]"
+500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive midpoint,647,3072,0.21061197916666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive bit average,636,3072,0.20703125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK idle subtraction + average,339,3072,0.1103515625,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,10,Manchester half-bit decision,69,3072,0.0224609375,10,24,0.4166666666666667,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,10,OOK up-to-two-tone subtraction + average,340,3072,0.11067708333333333,24,24,1.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.014253], [99.988782], [100.005731], [99.999914], [99.994034], [99.992901], [99.999096], [99.992588], [99.986843], [100.003334], [99.970983], [99.986422], [100.004662], [99.99814], [100.002359], [100.00568], [99.996268], [100.002706], [99.995516], [99.986177], [99.992488], [99.990038], [100.002843], [99.994002]]"
+500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive midpoint,644,3072,0.20963541666666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive bit average,645,3072,0.2099609375,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK idle subtraction + average,315,3072,0.1025390625,23,24,0.9583333333333334,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,11,Manchester half-bit decision,137,3072,0.044596354166666664,15,24,0.625,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,11,OOK up-to-two-tone subtraction + average,320,3072,0.10416666666666667,23,24,0.9583333333333334,0.0,"[1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.012141], [100.020776, 142.520163], [100.019493], [100.010243], [100.004596], [100.004441], [100.010735], [99.991273], [100.020761], [99.983921], [100.015161], [100.004877], [100.017102], [100.013382], [99.991796], [99.984254], [99.998094], [100.006626], [100.011805], [99.995509], [99.997768], [100.000102], [99.996666], [100.006682]]"
+500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive midpoint,630,3072,0.205078125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive bit average,618,3072,0.201171875,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK idle subtraction + average,398,3072,0.12955729166666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,12,Manchester half-bit decision,122,3072,0.039713541666666664,12,24,0.5,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,12,OOK up-to-two-tone subtraction + average,396,3072,0.12890625,24,24,1.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.999742], [99.995394], [99.999365], [99.990727], [99.995104], [99.998033], [100.005556], [100.001135], [100.011316], [100.014023], [100.012777], [99.980157], [100.001802], [99.996249], [100.007593], [99.999295], [100.007767], [99.993901], [99.997745], [99.995698], [100.003822], [99.997674], [100.020517], [99.997949]]"
+500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive midpoint,640,3072,0.20833333333333334,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive bit average,616,3072,0.20052083333333334,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK idle subtraction + average,348,3072,0.11328125,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,13,Manchester half-bit decision,104,3072,0.033854166666666664,11,24,0.4583333333333333,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,13,OOK up-to-two-tone subtraction + average,349,3072,0.11360677083333333,24,24,1.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.030742], [100.002272], [100.010692], [100.006998], [99.997532], [100.01224], [99.997442], [99.996929], [100.00845], [99.999207], [99.995192], [100.004366], [100.002414], [99.995414], [99.996226], [99.997289], [99.984809], [99.997309], [100.021911], [100.001966], [100.018064], [99.990313], [99.99253], [99.995511]]"
+500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive midpoint,640,3072,0.20833333333333334,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive bit average,634,3072,0.20638020833333334,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK idle subtraction + average,343,3072,0.11165364583333333,24,24,1.0,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,14,Manchester half-bit decision,102,3072,0.033203125,14,24,0.5833333333333334,0.0,,
+500,25,synthetic stress (outside measured range),100,payload_onset_137,14,OOK up-to-two-tone subtraction + average,346,3072,0.11263020833333333,24,24,1.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.978988], [100.004838], [100.005675], [99.990595], [100.017058], [100.010564], [99.993048], [99.996283], [100.012387], [100.004105], [100.000896], [100.000744], [99.995184], [100.009962], [99.996439], [100.012664], [100.011922], [99.995376], [99.98784], [100.001936], [99.996878], [100.011264], [100.002018], [100.001485]]"
+500,50,synthetic stress (outside measured range),100,steady_100,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive midpoint,409,3072,0.13313802083333334,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,10,OOK adaptive bit average,382,3072,0.12434895833333333,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.00806], [99.99422], [100.004015], [99.999716], [99.99501], [99.99607], [99.998479], [99.99681], [99.993264], [100.002333], [99.986701], [99.993334], [100.002019], [99.999693], [100.002157], [100.002332], [99.997221], [99.999843], [99.997947], [99.994826], [99.995594], [99.99692], [100.001192], [99.997457]]"
+500,50,synthetic stress (outside measured range),100,steady_100,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive midpoint,363,3072,0.1181640625,22,24,0.9166666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,11,OOK adaptive bit average,359,3072,0.11686197916666667,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.007004], [100.009291], [100.009739], [100.003518], [100.003254], [100.002573], [100.006674], [99.995141], [100.009678], [99.99274], [100.0071], [100.002227], [100.009578], [100.005749], [99.996947], [99.991657], [99.997206], [100.001612], [100.004744], [99.997765], [99.998768], [99.998919], [99.997783], [100.003242]]"
+500,50,synthetic stress (outside measured range),100,steady_100,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive midpoint,458,3072,0.14908854166666666,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,12,OOK adaptive bit average,454,3072,0.14778645833333334,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.998821], [99.997409], [100.000338], [99.995464], [99.998439], [99.997341], [100.002976], [100.001153], [100.007942], [100.006963], [100.005762], [99.989577], [100.00228], [99.998889], [100.003698], [100.000744], [100.005051], [99.995884], [100.001185], [99.998282], [100.000916], [99.998439], [100.010814], [99.998637]]"
+500,50,synthetic stress (outside measured range),100,steady_100,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive midpoint,400,3072,0.13020833333333334,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,13,OOK adaptive bit average,364,3072,0.11848958333333333,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.014668], [100.001813], [100.005201], [100.001245], [100.00001], [100.006272], [99.998614], [99.998797], [100.004844], [99.998018], [99.998514], [100.002219], [100.002079], [99.999362], [99.997379], [99.999613], [99.994752], [100.000179], [100.00918], [99.999622], [100.008309], [99.996553], [99.997086], [99.998474]]"
+500,50,synthetic stress (outside measured range),100,steady_100,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive midpoint,413,3072,0.13444010416666666,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,14,OOK adaptive bit average,346,3072,0.11263020833333333,23,24,0.9583333333333334,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.989357], [100.001936], [100.002312], [99.996215], [100.008854], [100.004252], [99.995811], [99.998355], [100.007288], [100.001709], [99.999737], [99.999337], [99.996528], [100.004557], [99.998056], [100.005441], [100.006507], [99.997362], [99.993476], [100.000961], [99.999152], [100.005274], [100.001299], [100.000901]]"
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive midpoint,128,3072,0.041666666666666664,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK adaptive bit average,104,3072,0.033854166666666664,18,24,0.75,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.015407, 136.995275], [99.991163, 137.01315], [137.022121, 100.006749], [99.998084, 136.992973], [99.992687, 136.997924], [99.988847, 137.007829], [100.00052, 136.976844], [136.994844, 99.993795], [99.987749, 136.989968], [100.003274, 137.004026], [99.971934, 136.996649], [137.001785, 99.98539], [137.004031, 100.001831], [100.002499, 137.00592], [100.004052, 137.013102], [100.006141, 137.014294], [99.993409, 136.9759], [100.006391, 136.990509], [136.996696, 99.996013], [136.986162, 99.988845], [99.989609, 136.998268], [99.993893, 136.993082], [100.000532, 137.012628], [136.999135, 99.995523]]"
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive midpoint,112,3072,0.036458333333333336,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK adaptive bit average,96,3072,0.03125,18,24,0.75,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.013556, 136.999218], [100.022183, 137.001624], [136.987276, 100.019398], [100.0082, 136.995542], [136.995719, 100.006713], [136.981806, 100.002695], [136.99039, 100.013269], [99.991123, 136.984874], [100.020599, 136.981832], [136.99823, 99.983115], [100.012826, 136.995924], [136.990617, 100.003733], [100.016724, 136.989223], [137.011556, 100.010482], [137.011117, 99.99321], [137.001753, 99.985249], [136.996655, 99.995213], [136.986349, 100.002172], [100.008092, 136.982774], [99.996279, 137.017253], [99.996524, 137.022655], [136.980721, 100.003043], [99.998177, 137.011756], [100.005531, 137.002978]]"
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive midpoint,145,3072,0.047200520833333336,23,24,0.9583333333333334,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK adaptive bit average,129,3072,0.0419921875,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.000422, 136.987092], [99.99809, 137.004882], [99.995576, 136.985915], [99.99059, 136.977591], [137.004964, 99.993721], [99.997412, 137.002466], [100.006833, 136.99269], [136.983131, 100.000544], [137.002528, 100.01072], [100.013051, 136.996145], [137.014358, 100.009767], [99.977331, 137.003342], [100.002898, 137.004341], [99.997718, 136.995355], [136.999649, 100.004683], [137.008181, 100.004023], [100.007296, 136.993018], [99.990382, 136.995882], [136.983942, 99.999388], [99.997296, 137.014476], [137.003117, 100.002017], [99.999662, 137.01669], [136.997529, 100.021096], [137.005744, 99.998948]]"
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive midpoint,126,3072,0.041015625,22,24,0.9166666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK adaptive bit average,101,3072,0.032877604166666664,19,24,0.7916666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[136.998114, 100.026667], [137.009622, 100.004191], [136.996537, 100.010021], [136.998699, 100.002902], [137.003948, 99.998405], [100.013484, 137.003918], [137.000268, 99.997948], [99.998557, 136.995571], [100.007163, 136.986408], [99.99901, 136.988711], [137.003944, 99.99694], [136.988985, 100.004242], [100.004189, 137.000798], [99.996423, 136.980973], [99.99369, 137.005236], [99.998299, 137.007853], [99.985613, 136.974756], [137.011742, 100.000088], [100.019339, 136.984355], [136.991886, 99.998687], [136.990226, 100.015236], [99.992136, 137.00118], [99.990786, 137.009179], [99.995861, 137.009222]]"
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive midpoint,115,3072,0.037434895833333336,22,24,0.9166666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK adaptive bit average,94,3072,0.030598958333333332,17,24,0.7083333333333334,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,steady_100_plus_137,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[136.996697, 99.979124], [136.988376, 100.004961], [137.034738, 100.002974], [99.990515, 137.005901], [100.015338, 136.98254], [137.011181, 100.005585], [136.993091, 99.991296], [136.992293, 99.998562], [100.014954, 137.003592], [136.996573, 100.002864], [99.999271, 136.994418], [99.997581, 136.997901], [137.006607, 99.994696], [100.009623, 136.98156], [136.991428, 99.997821], [100.013419, 136.990468], [137.015995, 100.013124], [137.000939, 99.994694], [99.990221, 137.006061], [100.004145, 137.002918], [99.997291, 136.997122], [136.982655, 100.008364], [137.002988, 100.00204], [99.999855, 136.99533]]"
+500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK fixed midpoint (150 ADC),1523,3072,0.4957682291666667,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive midpoint,125,3072,0.040690104166666664,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK adaptive bit average,100,3072,0.032552083333333336,18,24,0.75,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.014253], [99.988782], [100.005731], [99.999914], [99.994034], [99.992901], [99.999096], [99.992588], [99.986843], [100.003334], [99.970983], [99.986422], [100.004662], [99.99814], [100.002359], [100.00568], [99.996268], [100.002706], [99.995516], [99.986177], [99.992488], [99.990038], [100.002843], [99.994002]]"
+500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK fixed midpoint (150 ADC),1560,3072,0.5078125,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive midpoint,114,3072,0.037109375,19,24,0.7916666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK adaptive bit average,90,3072,0.029296875,17,24,0.7083333333333334,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.012141], [100.020776, 142.520163], [100.019493], [100.010243], [100.004596], [100.004441], [100.010735], [99.991273], [100.020761], [99.983921], [100.015161], [100.004877], [100.017102], [100.013382], [99.991796], [99.984254], [99.998094], [100.006626], [100.011805], [99.995509], [99.997768], [100.000102], [99.996666], [100.006682]]"
+500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK fixed midpoint (150 ADC),1566,3072,0.509765625,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive midpoint,142,3072,0.046223958333333336,23,24,0.9583333333333334,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK adaptive bit average,123,3072,0.0400390625,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.999742], [99.995394], [99.999365], [99.990727], [99.995104], [99.998033], [100.005556], [100.001135], [100.011316], [100.014023], [100.012777], [99.980157], [100.001802], [99.996249], [100.007593], [99.999295], [100.007767], [99.993901], [99.997745], [99.995698], [100.003822], [99.997674], [100.020517], [99.997949]]"
+500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK fixed midpoint (150 ADC),1550,3072,0.5045572916666666,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive midpoint,121,3072,0.039388020833333336,21,24,0.875,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK adaptive bit average,94,3072,0.030598958333333332,18,24,0.75,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.030742], [100.002272], [100.010692], [100.006998], [99.997532], [100.01224], [99.997442], [99.996929], [100.00845], [99.999207], [99.995192], [100.004366], [100.002414], [99.995414], [99.996226], [99.997289], [99.984809], [99.997309], [100.021911], [100.001966], [100.018064], [99.990313], [99.99253], [99.995511]]"
+500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK fixed midpoint (150 ADC),1528,3072,0.4973958333333333,24,24,1.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive midpoint,116,3072,0.037760416666666664,22,24,0.9166666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK adaptive bit average,95,3072,0.030924479166666668,16,24,0.6666666666666666,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,50,synthetic stress (outside measured range),100,payload_onset_137,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.978988], [100.004838], [100.005675], [99.990595], [100.017058], [100.010564], [99.993048], [99.996283], [100.012387], [100.004105], [100.000896], [100.000744], [99.995184], [100.009962], [99.996439], [100.012664], [100.011922], [99.995376], [99.98784], [100.001936], [99.996878], [100.011264], [100.002018], [100.001485]]"
+500,199,measured-range reference,100,steady_100,10,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,10,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,10,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.00806], [99.99422], [100.004015], [99.999716], [99.99501], [99.99607], [99.998479], [99.99681], [99.993264], [100.002333], [99.986701], [99.993334], [100.002019], [99.999693], [100.002157], [100.002332], [99.997221], [99.999843], [99.997947], [99.994826], [99.995594], [99.99692], [100.001192], [99.997457]]"
+500,199,measured-range reference,100,steady_100,11,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,11,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,11,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.007004], [100.009291], [100.009739], [100.003518], [100.003254], [100.002573], [100.006674], [99.995141], [100.009678], [99.99274], [100.0071], [100.002227], [100.009578], [100.005749], [99.996947], [99.991657], [99.997206], [100.001612], [100.004744], [99.997765], [99.998768], [99.998919], [99.997783], [100.003242]]"
+500,199,measured-range reference,100,steady_100,12,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,12,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,12,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.998821], [99.997409], [100.000338], [99.995464], [99.998439], [99.997341], [100.002976], [100.001153], [100.007942], [100.006963], [100.005762], [99.989577], [100.00228], [99.998889], [100.003698], [100.000744], [100.005051], [99.995884], [100.001185], [99.998282], [100.000916], [99.998439], [100.010814], [99.998637]]"
+500,199,measured-range reference,100,steady_100,13,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,13,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,13,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.014668], [100.001813], [100.005201], [100.001245], [100.00001], [100.006272], [99.998614], [99.998797], [100.004844], [99.998018], [99.998514], [100.002219], [100.002079], [99.999362], [99.997379], [99.999613], [99.994752], [100.000179], [100.00918], [99.999622], [100.008309], [99.996553], [99.997086], [99.998474]]"
+500,199,measured-range reference,100,steady_100,14,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,14,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,14,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.989357], [100.001936], [100.002312], [99.996215], [100.008854], [100.004252], [99.995811], [99.998355], [100.007288], [100.001709], [99.999737], [99.999337], [99.996528], [100.004557], [99.998056], [100.005441], [100.006507], [99.997362], [99.993476], [100.000961], [99.999152], [100.005274], [100.001299], [100.000901]]"
+500,199,measured-range reference,100,steady_100_plus_137,10,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,10,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,10,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.015407, 136.995275], [99.991163, 137.01315], [137.022121, 100.006749], [99.998084, 136.992973], [99.992687, 136.997924], [99.988847, 137.007829], [100.00052, 136.976844], [136.994844, 99.993795], [99.987749, 136.989968], [100.003274, 137.004026], [99.971934, 136.996649], [137.001785, 99.98539], [137.004031, 100.001831], [100.002499, 137.00592], [100.004052, 137.013102], [100.006141, 137.014294], [99.993409, 136.9759], [100.006391, 136.990509], [136.996696, 99.996013], [136.986162, 99.988845], [99.989609, 136.998268], [99.993893, 136.993082], [100.000532, 137.012628], [136.999135, 99.995523]]"
+500,199,measured-range reference,100,steady_100_plus_137,11,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,11,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,11,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.013556, 136.999218], [100.022183, 137.001624], [136.987276, 100.019398], [100.0082, 136.995542], [136.995719, 100.006713], [136.981806, 100.002695], [136.99039, 100.013269], [99.991123, 136.984874], [100.020599, 136.981832], [136.99823, 99.983115], [100.012826, 136.995924], [136.990617, 100.003733], [100.016724, 136.989223], [137.011556, 100.010482], [137.011117, 99.99321], [137.001753, 99.985249], [136.996655, 99.995213], [136.986349, 100.002172], [100.008092, 136.982774], [99.996279, 137.017253], [99.996524, 137.022655], [136.980721, 100.003043], [99.998177, 137.011756], [100.005531, 137.002978]]"
+500,199,measured-range reference,100,steady_100_plus_137,12,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,12,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,12,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[100.000422, 136.987092], [99.99809, 137.004882], [99.995576, 136.985915], [99.99059, 136.977591], [137.004964, 99.993721], [99.997412, 137.002466], [100.006833, 136.99269], [136.983131, 100.000544], [137.002528, 100.01072], [100.013051, 136.996145], [137.014358, 100.009767], [99.977331, 137.003342], [100.002898, 137.004341], [99.997718, 136.995355], [136.999649, 100.004683], [137.008181, 100.004023], [100.007296, 136.993018], [99.990382, 136.995882], [136.983942, 99.999388], [99.997296, 137.014476], [137.003117, 100.002017], [99.999662, 137.01669], [136.997529, 100.021096], [137.005744, 99.998948]]"
+500,199,measured-range reference,100,steady_100_plus_137,13,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,13,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,13,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[136.998114, 100.026667], [137.009622, 100.004191], [136.996537, 100.010021], [136.998699, 100.002902], [137.003948, 99.998405], [100.013484, 137.003918], [137.000268, 99.997948], [99.998557, 136.995571], [100.007163, 136.986408], [99.99901, 136.988711], [137.003944, 99.99694], [136.988985, 100.004242], [100.004189, 137.000798], [99.996423, 136.980973], [99.99369, 137.005236], [99.998299, 137.007853], [99.985613, 136.974756], [137.011742, 100.000088], [100.019339, 136.984355], [136.991886, 99.998687], [136.990226, 100.015236], [99.992136, 137.00118], [99.990786, 137.009179], [99.995861, 137.009222]]"
+500,199,measured-range reference,100,steady_100_plus_137,14,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,14,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,14,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,steady_100_plus_137,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]","[[136.996697, 99.979124], [136.988376, 100.004961], [137.034738, 100.002974], [99.990515, 137.005901], [100.015338, 136.98254], [137.011181, 100.005585], [136.993091, 99.991296], [136.992293, 99.998562], [100.014954, 137.003592], [136.996573, 100.002864], [99.999271, 136.994418], [99.997581, 136.997901], [137.006607, 99.994696], [100.009623, 136.98156], [136.991428, 99.997821], [100.013419, 136.990468], [137.015995, 100.013124], [137.000939, 99.994694], [99.990221, 137.006061], [100.004145, 137.002918], [99.997291, 136.997122], [136.982655, 100.008364], [137.002988, 100.00204], [99.999855, 136.99533]]"
+500,199,measured-range reference,100,payload_onset_137,10,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,10,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,10,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,10,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,10,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,10,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.014253], [99.988782], [100.005731], [99.999914], [99.994034], [99.992901], [99.999096], [99.992588], [99.986843], [100.003334], [99.970983], [99.986422], [100.004662], [99.99814], [100.002359], [100.00568], [99.996268], [100.002706], [99.995516], [99.986177], [99.992488], [99.990038], [100.002843], [99.994002]]"
+500,199,measured-range reference,100,payload_onset_137,11,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,11,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,11,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,11,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,11,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,11,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.012141], [100.020776, 142.520163], [100.019493], [100.010243], [100.004596], [100.004441], [100.010735], [99.991273], [100.020761], [99.983921], [100.015161], [100.004877], [100.017102], [100.013382], [99.991796], [99.984254], [99.998094], [100.006626], [100.011805], [99.995509], [99.997768], [100.000102], [99.996666], [100.006682]]"
+500,199,measured-range reference,100,payload_onset_137,12,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,12,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,12,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,12,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,12,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,12,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.999742], [99.995394], [99.999365], [99.990727], [99.995104], [99.998033], [100.005556], [100.001135], [100.011316], [100.014023], [100.012777], [99.980157], [100.001802], [99.996249], [100.007593], [99.999295], [100.007767], [99.993901], [99.997745], [99.995698], [100.003822], [99.997674], [100.020517], [99.997949]]"
+500,199,measured-range reference,100,payload_onset_137,13,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,13,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,13,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,13,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,13,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,13,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[100.030742], [100.002272], [100.010692], [100.006998], [99.997532], [100.01224], [99.997442], [99.996929], [100.00845], [99.999207], [99.995192], [100.004366], [100.002414], [99.995414], [99.996226], [99.997289], [99.984809], [99.997309], [100.021911], [100.001966], [100.018064], [99.990313], [99.99253], [99.995511]]"
+500,199,measured-range reference,100,payload_onset_137,14,OOK fixed midpoint (150 ADC),0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,14,OOK adaptive midpoint,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,14,OOK adaptive bit average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,14,OOK idle subtraction + average,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,14,Manchester half-bit decision,0,3072,0.0,0,24,0.0,0.0,,
+500,199,measured-range reference,100,payload_onset_137,14,OOK up-to-two-tone subtraction + average,0,3072,0.0,0,24,0.0,0.0,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","[[99.978988], [100.004838], [100.005675], [99.990595], [100.017058], [100.010564], [99.993048], [99.996283], [100.012387], [100.004105], [100.000896], [100.000744], [99.995184], [100.009962], [99.996439], [100.012664], [100.011922], [99.995376], [99.98784], [100.001936], [99.996878], [100.011264], [100.002018], [100.001485]]"

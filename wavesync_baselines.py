@@ -52,6 +52,65 @@ def idle_waveform(idle_adc, target_index, sample_hz):
     return template, frequency
 
 
+TWO_TONE_RECEIVER = "OOK up-to-two-tone subtraction + average"
+
+
+def strongest_idle_frequency(residual, sample_hz):
+    """Locate the strongest in-band FFT peak with sub-bin interpolation."""
+    fft_size = 16 * residual.size
+    centered = residual - residual.mean()
+    power = np.abs(np.fft.rfft(centered * np.hanning(residual.size), n=fft_size)) ** 2
+    frequencies = np.fft.rfftfreq(fft_size, d=1 / sample_hz)
+    search = np.flatnonzero(
+        (frequencies >= 70) & (frequencies <= 200) & (frequencies < sample_hz / 2)
+    )
+    peak = search[np.argmax(power[search])]
+    left, middle, right = power[peak - 1:peak + 2]
+    curvature = left - 2 * middle + right
+    shift = 0 if curvature >= 0 else 0.5 * (left - right) / curvature
+    return float(np.clip((peak + np.clip(shift, -0.5, 0.5)) * sample_hz / fft_size, 70, 200))
+
+
+def tone_design(time_s, frequencies):
+    phase = 2 * np.pi * time_s[:, None] * frequencies
+    return np.column_stack((np.ones(time_s.size), np.sin(phase), np.cos(phase)))
+
+
+def fit_idle_tones(idle_adc, sample_hz):
+    """Fit up to two sinusoids, adding a tone only when idle BIC improves."""
+    idle = idle_adc.astype(np.float64)
+    time_s = np.arange(idle.size) / sample_hz
+    frequencies = ()
+    coefficients = np.array([idle.mean()])
+    residual = idle - coefficients[0]
+    # A tone adds three parameters: frequency and two quadrature coefficients.
+    bic_ratio = np.exp(-3 * np.log(idle.size) / idle.size)
+    # Below the variance of one-count ADC rounding, residual reductions
+    # should not justify a more complex model.
+    rss_floor = idle.size / 12
+    for _ in range(2):
+        candidate = (*frequencies, strongest_idle_frequency(residual, sample_hz))
+        design = tone_design(time_s, candidate)
+        fitted, _, _, _ = np.linalg.lstsq(design, idle, rcond=None)
+        updated = idle - design @ fitted
+        if max(updated @ updated, rss_floor) >= bic_ratio * max(
+            residual @ residual, rss_floor
+        ):
+            break
+        frequencies, coefficients, residual = candidate, fitted, updated
+    return frequencies, coefficients
+
+
+def decode_two_tone(ook_adc, sample_hz, bit_rate, idle_samples, start):
+    samples_per_bit = sample_hz // bit_rate
+    stop = start + FRAME_BITS * samples_per_bit
+    frequencies, coefficients = fit_idle_tones(ook_adc[:idle_samples], sample_hz)
+    target_time = np.arange(start, stop) / sample_hz
+    lamp = tone_design(target_time, frequencies) @ coefficients
+    corrected = (ook_adc[start:stop] - lamp).reshape(-1, samples_per_bit)
+    return adaptive(middle_half_mean(corrected)), frequencies
+
+
 def decode(ook_adc, manchester_adc, sample_hz, bit_rate, idle_samples, start):
     samples_per_bit = sample_hz // bit_rate
     stop = start + FRAME_BITS * samples_per_bit
