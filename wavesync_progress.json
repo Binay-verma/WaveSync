@@ -1,0 +1,65 @@
+{
+  "project": "WaveSync Phase 2",
+  "branch": "main",
+  "status": "ready",
+  "current_phase": 1,
+  "phases": [
+    {
+      "id": 0,
+      "name": "Synthetic simulator and classical baselines",
+      "status": "verified",
+      "evidence_commit": "038f4fc98765f4ef5d1226fb1ff6bcaa880cfaa2",
+      "artifacts": [
+        "wavesync_sweep.csv",
+        "wavesync_interference.csv",
+        "wavesync_pause_refresh.csv",
+        "wavesync_pause_gate.csv"
+      ],
+      "reproduce": [
+        "python wavesync_sweep.py -o /tmp/wavesync-sweep-check.csv",
+        "python wavesync_interference.py -o /tmp/wavesync-interference-check.csv",
+        "python wavesync_pause_refresh.py -o /tmp/wavesync-pause-check.csv",
+        "python wavesync_pause_gate.py -o /tmp/wavesync-gate-check.csv"
+      ],
+      "limitations": [
+        "Synthetic results with supplied nominal frame timing."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Offline frame acquisition",
+      "status": "ready",
+      "next_action": "Implement the continuous-stream, no-pause offline decoder and evaluation at 500 bps."
+    },
+    {
+      "id": 2,
+      "name": "Real pilot and dataset",
+      "status": "pending",
+      "inputs": [
+        "Single-Uno labeled signal and LED-off captures",
+        "Two-Uno raw test captures",
+        "Fixture and session metadata"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Classical benchmark on real interference",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "Learned receivers and held-out evaluation",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "Uno deployment",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "External validation and research report",
+      "status": "pending"
+    }
+  ]
+}
