@@ -1,7 +1,7 @@
 {
   "project": "WaveSync Phase 2",
   "branch": "main",
-  "status": "ready",
+  "status": "blocked",
   "current_phase": 2,
   "phases": [
     {
@@ -47,17 +47,26 @@
       "limitations": [
         "Synthetic 500 bps OOK only; physical logger schema and link performance await Phase 2.",
         "At 25 ADC counts with late interference onset, 41 of 120 frames were missed and five matched frames were corrupt."
-      ]
+      ],
+      "evidence_commit": "8fb154179445f2c208ea196c512d98006c404f6c"
     },
     {
       "id": 2,
       "name": "Real pilot and dataset",
-      "status": "pending",
+      "status": "blocked",
       "inputs": [
         "Single-Uno labeled signal and LED-off captures",
         "Two-Uno raw test captures",
         "Fixture and session metadata"
-      ]
+      ],
+      "artifacts": [
+        "wavesync_real_pilot.md"
+      ],
+      "blockers": [
+        "The firmware/logger package and original physical captures are unavailable in the repository and task workspace.",
+        "Sample integrity, physical signal quality, usable labels, and the blocked-light control require real recordings."
+      ],
+      "next_action": "Obtain the hardware package and one original 500 bps two-Uno log with calibration metadata and separate transmitter truth; then collect and check the full pilot matrix."
     },
     {
       "id": 3,
