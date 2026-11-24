@@ -60,7 +60,8 @@ def adc_counts(analog):
     return np.clip(np.rint(amplifier_output), 0, ADC_MAX).astype(np.uint16)
 
 
-def generate(args):
+def generate(args, interference=None):
+    """Generate paired captures, optionally replacing the analog flicker waveform."""
     rng = np.random.default_rng(args.seed)
     prbs_seed = int(rng.integers(1, 32768))
     state = prbs_seed
@@ -102,6 +103,10 @@ def generate(args):
 
         # The measured swing is peak-to-peak, twice the sine's amplitude.
         flicker = (swing / 2) * np.sin(2 * np.pi * args.flicker_hz * time_s + phase)
+        if interference is not None:
+            payload_start = preamble_start + PAYLOAD_START * samples_per_bit
+            payload_stop = preamble_start + nominal_frame_samples
+            flicker = interference(flicker, time_s, slice(payload_start, payload_stop))
         noise = rng.normal(0, args.noise_std, size=sample_count)
         background = args.ambient_dc + flicker + noise
         ook_adc[frame] = adc_counts(background + jump * ook_tx[frame])
