@@ -42,7 +42,10 @@ def run(output):
         capture = Path(directory) / "paired.npz"
         with output.open("w", encoding="utf-8", newline="") as file:
             writer = csv.writer(file, lineterminator="\n")
-            writer.writerow((*COLUMNS[:4], "interference", *COLUMNS[4:]))
+            writer.writerow((
+                *COLUMNS[:4], "interference", *COLUMNS[4:],
+                "selected_tone_counts", "selected_frequencies_hz",
+            ))
             for jump, case, seed in product(LED_JUMPS, CASES, SEEDS):
                 args = argparse.Namespace(
                     output=capture, bit_rate=BIT_RATE, frames=FRAMES, seed=seed,
@@ -60,7 +63,7 @@ def run(output):
                     "measured-range reference" if jump == 199
                     else "synthetic stress (outside measured range)"
                 )
-                for metrics in score_capture(capture):
+                for metrics in score_capture(capture, include_two_tone=True):
                     writer.writerow((BIT_RATE, jump, jump_range, 100, case, seed, *metrics))
                 capture.unlink()
 

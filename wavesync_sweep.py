@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from itertools import product
 from pathlib import Path
 import subprocess
@@ -10,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from wavesync_baselines import decode
+from wavesync_baselines import TWO_TONE_RECEIVER, decode, decode_two_tone
 from wavesync_synth import FRAME_BITS, LED_JUMP_RANGE, PAYLOAD_START
 
 BIT_RATES = (250, 500)
@@ -26,7 +27,7 @@ COLUMNS = (
 )
 
 
-def score_capture(path):
+def score_capture(path, *, include_two_tone=False):
     with np.load(path, allow_pickle=False) as capture:
         ook = capture["ook_adc"]
         manchester = capture["manchester_adc"]
@@ -47,10 +48,17 @@ def score_capture(path):
         "Manchester": (manchester[:, payload_window] == ceiling).mean(),
     }
     counts = {}
+    selected_frequencies = []
     for ook_frame, manchester_frame, payload in zip(ook, manchester, truth):
         estimates, _ = decode(
             ook_frame, manchester_frame, sample_hz, bit_rate, idle_samples, start
         )
+        if include_two_tone:
+            decoded, frequencies = decode_two_tone(
+                ook_frame, sample_hz, bit_rate, idle_samples, start
+            )
+            estimates[TWO_TONE_RECEIVER] = decoded
+            selected_frequencies.append([round(frequency, 6) for frequency in frequencies])
         for receiver, decoded in estimates.items():
             errors = int(np.count_nonzero(decoded != payload))
             totals = counts.setdefault(receiver, [0, 0])
@@ -59,11 +67,21 @@ def score_capture(path):
 
     for receiver, (bit_errors, frame_errors) in counts.items():
         modulation = receiver.split(maxsplit=1)[0]
-        yield (
+        metrics = (
             receiver, bit_errors, truth.size, bit_errors / truth.size,
             frame_errors, len(truth), frame_errors / len(truth),
             ceiling_fractions[modulation],
         )
+
+        if include_two_tone:
+            if receiver == TWO_TONE_RECEIVER:
+                metrics += (
+                    json.dumps([len(tones) for tones in selected_frequencies]),
+                    json.dumps(selected_frequencies),
+                )
+            else:
+                metrics += ("", "")
+        yield metrics
 
 
 def run_sweep(output):
