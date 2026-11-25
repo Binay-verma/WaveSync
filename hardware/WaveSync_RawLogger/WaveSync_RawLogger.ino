@@ -22,9 +22,8 @@ static_assert(ADC_BITS == 8 || ADC_BITS == 10, "Use 8- or 10-bit samples.");
 constexpr uint8_t PACKET_SAMPLES = 64;
 constexpr uint8_t BLOCK_SLOTS = 3;
 constexpr uint8_t ADC_BYTES = (ADC_BITS == 8) ? 1 : 2;
-constexpr uint8_t ADC_PRESCALER = _BV(ADPS2) | _BV(ADPS1) | _BV(ADPS0);
+constexpr uint8_t ADC_CONFIG = _BV(ADEN) | _BV(ADPS2) | _BV(ADPS1) | _BV(ADPS0);
 constexpr uint16_t TIMER_TOP = F_CPU / 8UL / SAMPLE_HZ - 1;
-constexpr uint16_t TRIGGER_COMPARE = F_CPU / 8UL / 20000UL - 1;  // About 50 us.
 constexpr uint16_t TRUTH_MASK = 1U << 10;
 
 struct SampleBlock {
@@ -48,10 +47,11 @@ uint8_t followingSlot(uint8_t slot) {
 }
 
 ISR(TIMER1_COMPA_vect) {
-  // Compare B triggered the ADC earlier in this tick. Clear its flag so the
-  // next compare produces a fresh trigger edge. The result belongs to the LED
-  // state that was held during that tick.
-  TIFR1 = _BV(OCF1B);
+  // Read the last conversion, then explicitly start the next one on this tick.
+  // The 125 kHz ADC has the rest of the 250 us period to finish.
+  const bool sampleReady = ADCSRA & _BV(ADIF);
+  const uint16_t adc = sampleReady ? (ADC_BITS == 8 ? ADCH : ADC) : 0;
+  ADCSRA = ADC_CONFIG | _BV(ADIF) | _BV(ADSC);
   if (blockPosition == 0) {
     nextWriteSlot = followingSlot(writeSlot);
     keepBlock = nextWriteSlot != readSlot;
@@ -59,9 +59,7 @@ ISR(TIMER1_COMPA_vect) {
       blocks[writeSlot].firstSample = sampleIndex;
     }
   }
-  if (ADCSRA & _BV(ADIF)) {
-    const uint16_t adc = ADC_BITS == 8 ? ADCH : ADC;  // 10-bit read is ADCL, then ADCH.
-    ADCSRA |= _BV(ADIF);  // Write one to clear the conversion-complete flag.
+  if (sampleReady) {
     if (keepBlock) {
       blocks[writeSlot].words[blockPosition] = adc;
     }
@@ -90,7 +88,7 @@ void startCapture(bool ambient) {
   DIDR0 |= _BV(ADC0D);
   ADCSRB = 0;
   // Warm up once before starting the timer. The first ADC conversion is longer.
-  ADCSRA = _BV(ADEN) | _BV(ADSC) | ADC_PRESCALER;
+  ADCSRA = ADC_CONFIG | _BV(ADSC);
   while (ADCSRA & _BV(ADSC)) {}
 
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
@@ -98,11 +96,10 @@ void startCapture(bool ambient) {
     TCCR1B = 0;
     TCNT1 = 0;
     OCR1A = TIMER_TOP;
-    OCR1B = TRIGGER_COMPARE;
-    TIFR1 = _BV(OCF1A) | _BV(OCF1B);
-    ADCSRB = _BV(ADTS2) | _BV(ADTS0);  // Trigger source 5: Timer1 compare B.
-    ADCSRA = _BV(ADEN) | _BV(ADATE) | _BV(ADIF) | ADC_PRESCALER;
+    TIFR1 = _BV(OCF1A);
     TIMSK1 = _BV(OCIE1A);
+    // Prime sample zero so the first interrupt has a real conversion to read.
+    ADCSRA = ADC_CONFIG | _BV(ADIF) | _BV(ADSC);
     TCCR1B = _BV(WGM12) | _BV(CS11);  // CTC, timer clock = F_CPU / 8.
   }
   running = true;
