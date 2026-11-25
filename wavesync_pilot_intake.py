@@ -1,0 +1,189 @@
+"""Validate and score the first WaveSync two-Uno bench capture."""
+
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+import sys
+
+import numpy as np
+
+from wavesync_baselines import fit_idle_tones
+from wavesync_offline import BIT_RATE, Capture, decode_capture
+from wavesync_synth import ADC_MAX, LM358_CEILING, PAYLOAD_BITS, SAMPLE_HZ, prbs15
+
+
+BENCH_FRAME_COUNT = 24
+BENCH_SEED = 0x5A3D
+METADATA_COLUMNS = (
+    "mode", "capture", "lamp", "lux", "distance_cm", "bit_rate_bps",
+    "session", "sample_rate_hz", "adc_bits",
+)
+SAMPLE_COLUMNS = ("sample_index", "time_us", "adc")
+RAW_LABEL_COLUMNS = (
+    "true_bit", "frame_number", "symbol_in_frame", "sample_in_symbol", "symbol_role",
+)
+
+
+def read_raw_bench_capture(path, seconds):
+    """Validate the logger's original 500 bps, 10-bit raw signal CSV."""
+    if path.suffix.lower() != ".csv":
+        raise ValueError("use the finished .csv file from a successful capture")
+    expected = math.ceil(seconds * SAMPLE_HZ)
+    adc = []
+    metadata = None
+    check_settings = {
+        "mode": "raw", "capture": "signal", "bit_rate_bps": str(BIT_RATE),
+        "sample_rate_hz": str(SAMPLE_HZ), "adc_bits": "10",
+    }
+    required = set(METADATA_COLUMNS + SAMPLE_COLUMNS)
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file, strict=True)
+        fields = reader.fieldnames or ()
+        missing = required.difference(fields)
+        if missing:
+            raise ValueError(f"missing CSV columns: {', '.join(sorted(missing))}")
+        if len(set(fields)) != len(fields):
+            raise ValueError("CSV column names must be unique")
+        for index, row in enumerate(reader):
+            if index >= expected:
+                raise ValueError(f"expected {expected:,} samples for {seconds:g} s, got more")
+            measured = {name: row[name] for name in METADATA_COLUMNS}
+            if metadata is None:
+                metadata = measured
+                for name, value in check_settings.items():
+                    if metadata[name] != value:
+                        raise ValueError(f"first bench run requires {name}={value}")
+                if not all((metadata[name] or "").strip() for name in ("lamp", "session")):
+                    raise ValueError("lamp and session labels are required")
+                try:
+                    lux = float(metadata["lux"])
+                    distance = float(metadata["distance_cm"])
+                except (ValueError, TypeError) as error:
+                    raise ValueError("lux and distance_cm must be numeric") from error
+                if not (math.isfinite(lux) and lux >= 0 and math.isfinite(distance) and distance > 0):
+                    raise ValueError("lux must be nonnegative and distance_cm positive")
+            elif measured != metadata:
+                raise ValueError(f"capture metadata changed at CSV line {reader.line_num}")
+
+            if any(row.get(name) for name in RAW_LABEL_COLUMNS):
+                raise ValueError(f"raw CSV contains transmitter labels at line {reader.line_num}")
+            try:
+                sample, time_us, value = (int(row[name]) for name in SAMPLE_COLUMNS)
+            except (ValueError, TypeError) as error:
+                raise ValueError(f"invalid sample at CSV line {reader.line_num}") from error
+            if sample != index:
+                raise ValueError(f"sample index gap or reset at CSV line {reader.line_num}: "
+                                 f"expected {index}, got {sample}")
+            if time_us != index * 1_000_000 // SAMPLE_HZ:
+                raise ValueError(f"unexpected nominal timestamp at CSV line {reader.line_num}")
+            if not 0 <= value <= ADC_MAX:
+                raise ValueError(f"ADC outside 0–{ADC_MAX} at CSV line {reader.line_num}")
+            adc.append(value)
+    if len(adc) != expected:
+        raise ValueError(f"expected {expected:,} samples for {seconds:g} s, got {len(adc):,}")
+    return Capture(np.array(adc), SAMPLE_HZ, len(adc) / SAMPLE_HZ), metadata
+
+
+def score_bench_frames(detections, duration_s):
+    """Match by frame number before checking payloads against firmware PRBS truth."""
+    matched = {}
+    duplicates = []
+    unexpected = []
+    for frame in sorted(detections, key=lambda frame: frame.start_s):
+        if not 0 <= frame.number < BENCH_FRAME_COUNT:
+            unexpected.append(frame.number)
+        elif frame.number in matched:
+            duplicates.append(frame.number)
+        else:
+            matched[frame.number] = frame
+
+    results = []
+    state = BENCH_SEED
+    for number in range(BENCH_FRAME_COUNT):
+        payload, state = prbs15(state)
+        frame = matched.get(number)
+        if frame is None:
+            results.append({"frame_number": number, "status": "missed"})
+        else:
+            errors = int(np.count_nonzero(frame.payload != payload))
+            results.append({
+                "frame_number": number,
+                "status": "corrupt" if errors else "correct",
+                "start_s": frame.start_s,
+                "bit_errors": errors,
+            })
+    bit_errors = sum(row.get("bit_errors", 0) for row in results)
+    correct = sum(row["status"] == "correct" for row in results)
+    matched_bits = len(matched) * PAYLOAD_BITS
+    return {
+        "expected_frames": BENCH_FRAME_COUNT,
+        "detected_frames": len(detections),
+        "matched_frames": len(matched),
+        "missed_frames": BENCH_FRAME_COUNT - len(matched),
+        "corrupt_matched_frames": len(matched) - correct,
+        "correct_frames": correct,
+        "duplicate_frame_numbers": duplicates,
+        "unexpected_frame_numbers": unexpected,
+        "bit_errors_in_matched_frames": bit_errors,
+        "bits_in_matched_frames": matched_bits,
+        "matched_ber": bit_errors / matched_bits if matched_bits else None,
+        "fer": (BENCH_FRAME_COUNT - correct) / BENCH_FRAME_COUNT,
+        "goodput_bps": correct * PAYLOAD_BITS / duration_s,
+        "frames": results,
+    }
+
+
+def inspect_capture(path, seconds, calibration):
+    capture, metadata = read_raw_bench_capture(path, seconds)
+    frames = decode_capture(capture, calibration)
+    times = np.arange(capture.adc.size) / capture.sample_hz
+    idle = capture.adc[(times >= calibration[0]) & (times < calibration[1])]
+    tones, _ = fit_idle_tones(idle, capture.sample_hz)
+    notes = [
+        "Timestamps are derived from the logger sample counter at the nominal rate.",
+        "Frame scoring assumes one uninterrupted transmitter reset and frames 0–23 sent in full.",
+        "Frame matching uses numbers only. There is no independent transmitter timing trace; "
+        "plausible false detections can be counted as matches.",
+        "The Phase 1 amplifier ceiling is a reference. Counts at or above it alone do not establish clipping.",
+    ]
+    if float(metadata["lux"]) == 0:
+        notes.append("Check whether lux=0 represents a missing measurement.")
+    return {
+        "file": path.name,
+        "metadata": metadata,
+        "sample_rows": int(capture.adc.size),
+        "nominal_duration_s": capture.duration_s,
+        "designated_calibration_s": list(calibration),
+        "calibration_peak_to_peak_adc": int(np.ptp(idle)),
+        "calibration_candidate_tones_hz": [round(float(tone), 2) for tone in tones],
+        "adc_min": int(capture.adc.min()),
+        "adc_max": int(capture.adc.max()),
+        "samples_at_adc_full_scale": int(np.count_nonzero(capture.adc == ADC_MAX)),
+        "phase1_amplifier_ceiling_reference_adc": LM358_CEILING,
+        "samples_at_or_above_phase1_ceiling": int(np.count_nonzero(capture.adc >= LM358_CEILING)),
+        "score": score_bench_frames(frames, capture.duration_s),
+        "notes": notes,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("capture", type=Path)
+    parser.add_argument("--seconds", type=float, default=20, help="logger's requested duration")
+    parser.add_argument("--calibration", nargs=2, type=float, default=(0.0, 0.75),
+                        metavar=("START_S", "END_S"), help="designated LED-off interval")
+    args = parser.parse_args()
+    if not math.isfinite(args.seconds) or not 0 < args.seconds <= 86400:
+        parser.error("seconds must be positive and at most 86400")
+    try:
+        report = inspect_capture(args.capture, args.seconds, args.calibration)
+    except (OSError, ValueError, csv.Error) as error:
+        parser.exit(2, f"Capture check failed: {error}\n")
+    json.dump(report, sys.stdout, indent=2, allow_nan=False)
+    print()
+
+
+if __name__ == "__main__":
+    main()

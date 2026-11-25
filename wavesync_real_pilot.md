@@ -50,6 +50,21 @@ Use `adc` for ADC counts and `time_us` for nominal receiver time in microseconds
 py wavesync_offline.py first-two-uno.csv --adc-column adc --time-column time_us --time-unit us --calibration 0 0.75 > decoded-first-two-uno.csv
 ```
 
-Install the project's existing NumPy dependency from `requirements.txt` when running the offline decoder. Use the recorded calibration boundaries if they differ. The offline decoder presently supports 500 bps. Preserve all 250 bps recordings for label checks and subsequent validation.
+Install NumPy from `requirements.txt` for the offline decoder. Use the recorded calibration boundaries. The decoder presently supports 500 bps. Preserve 250 bps recordings for label checks and subsequent validation.
+
+### First-capture intake
+
+Install the project dependencies and run the intake tool from the repo folder.
+
+```sh
+python -m pip install -r requirements.txt
+python wavesync_pilot_intake.py first-two-uno.csv --calibration 0 0.75 > first-two-uno-check.json
+```
+
+Use `.venv/bin/python` on macOS if you followed the Mac guide, or `py` on Windows. Use the actual designated LED-off bounds. If the logger requested a duration other than 20 seconds, pass it as `--seconds`.
+
+The intake accepts the original 500 bps, 10-bit raw signal CSV and checks the row count, unchanged settings, contiguous sample indices, nominal timestamp cadence, and ADC range. A failed integrity check reports an error and preserves the input. The report records calibration swing and candidate flicker frequencies, ADC rail counts, and how many samples reach the Phase 1 amplifier-ceiling reference. Sample timestamps come from the counter and nominal sample rate, so these checks do not estimate the actual oscillator error.
+
+After confirming the separate note documents one transmitter reset and frames 0–23 sent in full, use the frame scores. The intake compares recovered payloads with the expected PRBS sequence. It matches by frame number before checking payloads. An independent transmitter timing trace is unavailable for this procedure. The report counts missing or corrupt expected frames in FER, gives BER on matched payloads, and lists unexpected and duplicate frame numbers separately. Goodput includes the entire capture. A CSV can pass integrity checks and still have frame errors. Keep the original CSV and the capture note outside Git.
 
 Phase 2 remains open until real recordings pass intake and control checks. The first physical 500 bps capture with separate truth and the remaining pilot matrix are the outstanding inputs.
