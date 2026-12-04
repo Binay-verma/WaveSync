@@ -85,7 +85,7 @@
       "blockers": [
         "36 of the 48 plan v2 recordings are pending: S1 with L2-table, and all of S2 (another day, setup rebuilt)."
       ],
-      "next_action": "Record the extra 10 cm 500 bps light-stability check: py hardware/wavesync_pilot_run.py --rx-port COM9 --tx-port COM7 --session S1 --lamp L1-CFL --distance 10 --rate 500 --only two_uno/signal --repeat-check light-stability; then S1 with L2-table.",
+      "next_action": "S1 with L2-table (table lamp on, CFL off): 12 recordings, starting at 10 cm 500 bps.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -157,7 +157,18 @@
           "S1|L1-CFL|20cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.022, on-minus-off 0.53 counts"
         ],
         "metadata": "C:/Users/Binay/WaveSync_pilot_data/pilot_metadata.csv (outside Git; failed, invalid and rejected attempts kept)",
-        "room_light": "Lux fell during S1 at 10 cm (27.5 -> 17.5 -> 15.0 lx); the user reported laptop screen auto-dimming as the likely cause and turned the screen away from the bench at about 01:20; nothing else changed. 20 cm 500 bps signal attempt 1 is invalid: the background stepped down mid-recording (37.5 -> 7.5 lx). A 60 s idle check then showed steady light (38.3-39.2 lx). An extra 10 cm 500 bps signal check under the final room light is planned after the 20 cm recordings."
+        "room_light": "Lux fell during S1 at 10 cm (27.5 -> 17.5 -> 15.0 lx); the user reported laptop screen auto-dimming as the likely cause and turned the screen away from the bench at about 01:20; nothing else changed. 20 cm 500 bps signal attempt 1 is invalid: the background stepped down mid-recording (37.5 -> 7.5 lx). A 60 s idle check then showed steady light (38.3-39.2 lx). An extra 10 cm 500 bps signal check under the final room light is planned after the 20 cm recordings. The cause of the step during 20 cm 500 bps attempt 1 (about 01:22) is unexplained.",
+        "light_stability_check": {
+          "recording": "S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability attempt 2 (03:23), compared with the plan recording attempt 5 (23:46)",
+          "lux": "26.7 (original) vs 34.2-33.3 (check)",
+          "idle_mean_adc": "53.1 vs 58.1",
+          "flicker_p_p_adc": "38 vs 42",
+          "led_swing_adc": "168.4 vs 138.8 (-18%)",
+          "frames": "24/24 vs 24/24, BER 0 in both",
+          "alignment": "r 0.971 vs 0.978; residual 0.288 vs 0.279 samples RMS",
+          "hcsr04_cm": "13.6 vs 13.6",
+          "interpretation": "Room light changed across S1 (about 15-40 lx), but the 10 cm link stayed error-free. The swing at the same ruler distance differs by 18% after the LED was moved to 20 cm and back, which bounds how reproducible LED placement is. The 10 vs 20 cm swing difference (138.8-180 vs 52.5-70 counts) is much larger than that."
+        }
       },
       "findings": [
         {
