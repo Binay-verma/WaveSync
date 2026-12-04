@@ -31,6 +31,27 @@ For a first handoff, one complete 500 bps combination with the original two-Uno 
 
 Send original raw files outside Git. If a recording has missing samples, resets, clipping, or a failed control, keep it and note the issue in its metadata.
 
+## Guided pilot script
+
+`hardware/wavesync_pilot_run.py` runs the whole pilot and replaces the manual steps below. Install `arduino-cli` (`winget install ArduinoSA.CLI`) and close the Arduino IDE. Find the ports with `arduino-cli board list`, then run from the repository root:
+
+```powershell
+py hardware/wavesync_pilot_run.py --plan                                   # show the 80-recording order
+py hardware/wavesync_pilot_run.py --rx-port COM5 --tx-port COM6 --only two_uno/signal --rate 500 --distance 10 --limit 1
+py hardware/wavesync_pilot_run.py --rx-port COM5 --tx-port COM6            # the full pilot; resumes if restarted
+```
+
+At the start it asks for two lamp IDs with their type and setting, two ruler distances and two session IDs. It stores them, the captures, the intake JSON files and `pilot_metadata.csv` in `..\WaveSync_pilot_data`, outside Git. It refuses to upload sketches with uncommitted changes in `hardware/`, so every row names the exact firmware commit.
+
+For each lamp, distance, bit rate and session it records a two-Uno signal (20 s at 500 bps, 25 s at 250 bps), a two-Uno LED-off (10 s), a single-Uno signal (20 s), a single-Uno LED-off (10 s) and a single-Uno blocked-light control (20 s). Combinations alternate the order of the two setups, so the LED wires move once per combination. In the single-Uno setup both LED wires (D3 and GND) go to the receiver Uno, so the LED current returns through the receiver board as it does in the leakage question. Before every recording the script prints the lamp, the distance, where the LED wires go, and whether a barrier is needed, and waits for Enter.
+
+- **Firmware.** The script uploads `WaveSync_RawLogger` or `WaveSync_SingleCapture` (`-DWAVESYNC_BIT_RATE=250|500`) to the receiver and `WaveSync_PRBS_TX` (`-DWAVESYNC_BIT_RATE=250|500 -DWAVESYNC_FRAME_LIMIT=24`) to the transmitter with arduino-cli build flags. Nobody edits a sketch.
+- **Room readings.** The receiver sketches answer `L` (BH1750, continuous high-resolution mode, lux = raw / 1.2) and `U` (median of five HC-SR04 echoes at 343 m/s) only when no capture is running, with CRC-checked replies. The BH1750 is powered down between readings. Lux is read before and after each recording with the transmitter LED off. The before value is passed to the logger as `--lux`. The script warns if the two differ by more than 10% or if the HC-SR04 differs from the ruler by more than 2 cm. For the blocked-light run the distance is read before you place the barrier.
+- **Transmitter reset.** For two-Uno signal runs the script starts the logger, waits 1 s after `Capture started`, then opens the transmitter port. Opening the port resets the Uno through DTR. The transmitter prints `WSTX start bit_rate=… frame_limit=24` just before its first bit and `WSTX done frames=24` after the last. The run fails unless the reported settings match, there is exactly one start, all 24 frames are reported, and the start came at least 0.75 s after the capture started. The intake also checks that frame 0 is the first decoded frame, after the calibration window, and that the window shows no LED step.
+- **Checks after each recording.** Two-Uno files go through `wavesync_pilot_intake.py`. Single-Uno files are checked by the logger against the expected label sequence, and the script prints the mean ADC difference between LED-on and LED-off labelled samples. For the blocked-light control it should be near zero. Each attempt gets one metadata row, including failed and rejected attempts. A failed recording keeps its `.partial` file and can be retried. Restarting skips recordings marked `ok`.
+
+The single-Uno sketch starts sending frames as soon as the capture starts, after only the 8 idle symbols of frame 0. Its labels give the truth, and the matching LED-off recording gives the interference.
+
 ## First bench check
 
 1. Upload [the raw logger sketch](hardware/WaveSync_RawLogger/WaveSync_RawLogger.ino) to the receiver Uno. Keep its 10-bit ADC and 500,000-baud defaults. Upload [the PRBS transmitter sketch](hardware/WaveSync_PRBS_TX/WaveSync_PRBS_TX.ino) to the other Uno with `BIT_RATE = 500` and `FRAME_LIMIT = 24`, then power that board off. Set these with build flags instead of editing the sketch: `arduino-cli compile --fqbn arduino:avr:uno --build-property "compiler.cpp.extra_flags=-DWAVESYNC_BIT_RATE=500 -DWAVESYNC_FRAME_LIMIT=24" hardware/WaveSync_PRBS_TX`. The transmitter reports its settings at 115200 baud when it starts and `WSTX done frames=24` when it finishes. Close the Arduino Serial Monitor.

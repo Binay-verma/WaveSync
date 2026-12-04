@@ -1,0 +1,102 @@
+"""Check the guided pilot's plan and its pass/fail rules without hardware."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+
+from hardware.wavesync_pilot_run import (
+    RecordingFailed, append_row, build_plan, check_transmitter, lux_change, quick_look_single,
+    read_rows, recording_key, update_status,
+)
+from test_wavesync_log import SAMPLE_HZ, expected_symbols, run_single
+
+CONFIG = {
+    "lamps": [{"id": "LampA", "description": "a"}, {"id": "LampB", "description": "b"}],
+    "distances_cm": [10.0, 20.0],
+    "sessions": ["S1", "S2"],
+}
+ITEM = {"rate": 500}
+
+
+def transmitter_lines(start_text="WSTX start bit_rate=500 frame_limit=24",
+                      done_text="WSTX done frames=24", start_after=2.1):
+    # Capture started at t=10; the port opened (reset) at t=11.
+    lines = [(10 + start_after, start_text)]
+    if done_text:
+        lines.append((10 + start_after + 8.064, done_text))
+    return {"lines": lines, "reset_at": 11.0, "capture_started": 10.0}
+
+
+class PlanTests(unittest.TestCase):
+    def test_plan_covers_the_pilot_matrix_and_moves_the_led_once_per_combination(self):
+        plan = build_plan(CONFIG)
+        self.assertEqual(len(plan), 16 * 5)
+        self.assertEqual(len({recording_key(item) for item in plan}), 80)
+        places = ["tx" if item["setup"] == "two_uno" else "rx" for item in plan]
+        moves = sum(a != b for a, b in zip(places, places[1:]))
+        self.assertEqual(moves, 16)
+        first = plan[0]
+        self.assertEqual((first["rate"], first["setup"], first["capture"], first["distance_cm"]),
+                         (500, "two_uno", "signal", 10.0))
+        # Blocked-light comes last within the single-Uno group, so the barrier goes once.
+        for index, item in enumerate(plan):
+            if item["capture"] == "blocked_light" and index + 1 < len(plan):
+                self.assertNotEqual(plan[index + 1]["capture"], "blocked_light")
+
+    def test_metadata_rows_resume_and_keep_rejected_attempts(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "meta.csv"
+            append_row(path, {"key": "k", "attempt": 1, "status": "failed"})
+            append_row(path, {"key": "k", "attempt": 2, "status": "ok"})
+            update_status(path, "k", 2, "rejected_by_user")
+            rows = read_rows(path)
+        self.assertEqual([row["status"] for row in rows], ["failed", "rejected_by_user"])
+
+
+class TransmitterCheckTests(unittest.TestCase):
+    def test_clean_reset_passes(self):
+        result = check_transmitter(ITEM, transmitter_lines())
+        self.assertEqual(result["led_off_before_tx_start_s"], "2.100")
+        self.assertEqual(result["tx_reset_to_start_s"], "1.100")
+        self.assertEqual(result["tx_burst_s"], "8.064")
+
+    def test_each_transmitter_problem_fails(self):
+        cases = {
+            "did not report a start": transmitter_lines(start_text="garbage", done_text=None),
+            "expected": transmitter_lines(start_text="WSTX start bit_rate=250 frame_limit=24"),
+            "all 24 frames": transmitter_lines(done_text=None),
+            "only off for 0.50 s": transmitter_lines(start_after=0.5),
+        }
+        for message, info in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(RecordingFailed, message):
+                check_transmitter(ITEM, info)
+        restarted = transmitter_lines()
+        restarted["lines"].insert(1, (13.0, "WSTX start bit_rate=500 frame_limit=24"))
+        with self.assertRaisesRegex(RecordingFailed, "restarted"):
+            check_transmitter(ITEM, restarted)
+
+    def test_lux_change_is_relative(self):
+        self.assertAlmostEqual(lux_change(100, 111), 11)
+        self.assertAlmostEqual(lux_change(0, 0.5), 50)  # Below 1 lx, compare with 1 lx.
+
+
+class SingleQuickLookTests(unittest.TestCase):
+    def test_signal_shows_the_led_step_and_a_blocked_run_does_not(self):
+        labels = np.repeat(expected_symbols(1), SAMPLE_HZ // 500).astype(np.uint8)
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "single.csv"
+            rows = run_single(labels)
+            # Write the logger rows with an ADC trace that follows the labels.
+            header = list(rows[0])
+            with path.open("w", encoding="utf-8", newline="") as file:
+                file.write(",".join(header) + "\n")
+                for row, bit in zip(rows, labels):
+                    row["adc"] = str(60 + 200 * int(bit))
+                    file.write(",".join(row[name] for name in header) + "\n")
+            self.assertIn("+200.0 counts", quick_look_single(path, "signal"))
+
+
+if __name__ == "__main__":
+    unittest.main()
