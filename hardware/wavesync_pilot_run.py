@@ -413,7 +413,9 @@ def run_logger(args, item, path, lux_before, on_started=None):
                 raise RecordingFailed("Logger never reported 'Capture started'. "
                                       + " ".join(messages))
             extra = on_started(state["started_at"], process)
-        stdout, _ = process.communicate(timeout=item["seconds"] + 30)
+        # Only the watcher thread reads stderr; the logger prints just one line to stdout.
+        process.wait(timeout=item["seconds"] + 30)
+        stdout = process.stdout.read()
     except BaseException:
         if process.poll() is None:
             process.kill()
