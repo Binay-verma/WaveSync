@@ -7,7 +7,8 @@ import unittest
 import numpy as np
 
 from hardware.wavesync_pilot_run import (
-    RecordingFailed, append_row, build_plan, check_transmitter, lux_change, quick_look_single,
+    FIELDS, RecordingFailed, append_row, build_plan, check_transmitter, distance_reference,
+    lux_change, quick_look_single,
     read_rows, recording_key, update_status,
 )
 from test_wavesync_log import SAMPLE_HZ, expected_symbols, run_single
@@ -53,6 +54,29 @@ class PlanTests(unittest.TestCase):
             update_status(path, "k", 2, "rejected_by_user")
             rows = read_rows(path)
         self.assertEqual([row["status"] for row in rows], ["failed", "rejected_by_user"])
+
+
+    def test_distance_reference_is_the_first_kept_reading_per_session_and_distance(self):
+        rows = [
+            {"status": "failed", "session": "S1", "ruler_distance_cm": "10", "hcsr04_distance_cm": "9.0"},
+            {"status": "ok", "session": "S1", "ruler_distance_cm": "10", "hcsr04_distance_cm": "13.6"},
+            {"status": "ok", "session": "S1", "ruler_distance_cm": "10", "hcsr04_distance_cm": "14.0"},
+            {"status": "ok", "session": "S2", "ruler_distance_cm": "10", "hcsr04_distance_cm": "11.0"},
+        ]
+        item = {"session": "S1", "distance_cm": 10.0}
+        self.assertEqual(distance_reference(rows, item), 13.6)
+        self.assertIsNone(distance_reference(rows, {"session": "S1", "distance_cm": 20.0}))
+
+    def test_older_metadata_files_gain_the_new_columns(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "meta.csv"
+            path.write_text("".join(("key,attempt,status", chr(10), "k,1,ok", chr(10))),
+                            encoding="utf-8")
+            append_row(path, {"key": "k", "attempt": 2, "status": "ok", "hcsr04_shift_cm": "+0.1"})
+            rows = read_rows(path)
+            self.assertEqual(tuple(rows[0]), FIELDS)
+            self.assertEqual([row["attempt"] for row in rows], ["1", "2"])
+            self.assertEqual(rows[1]["hcsr04_shift_cm"], "+0.1")
 
 
 class TransmitterCheckTests(unittest.TestCase):

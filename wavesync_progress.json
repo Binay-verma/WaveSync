@@ -97,6 +97,13 @@
       "reproduce": [
         "python -m unittest -v test_wavesync_offline test_wavesync_pilot_intake test_wavesync_log test_wavesync_pilot_run",
         "py hardware/wavesync_pilot_run.py --rx-port <RX> --tx-port <TX>"
+      ],
+      "protocol_revisions": [
+        {
+          "change": "HC-SR04 check compares each reading with the first kept reading at the same session and ruler distance (2 cm limit), not with the ruler.",
+          "reason": "The HC-SR04 echoes off the LED's breadboard, which sits 1-2 cm behind the LED tip, so it read 12.8-13.6 cm at a ruler distance of 10 cm. The check's purpose is to detect transmitter movement. The ruler remains the official distance.",
+          "decided_by": "user, 2026-12-04"
+        }
       ]
     },
     {

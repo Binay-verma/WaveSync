@@ -50,6 +50,10 @@ BOOT_WAIT_S = 2.0           # Opening a Uno port resets it; wait for the sketch.
 TX_DELAY_S = 1.0            # Logger running this long before the transmitter reset.
 CALIBRATION = (0.0, 0.75)   # Designated LED-off interval at the start of two-Uno signal runs.
 LUX_TOLERANCE = 0.10
+# The HC-SR04 echoes off whatever is nearest (for example the LED's breadboard), so
+# it is not compared with the ruler. Each reading is compared with the first kept
+# reading at the same session and ruler distance; a larger shift means the
+# transmitter moved. The ruler distance stays the official distance.
 DISTANCE_TOLERANCE_CM = 2.0
 LUX_METHOD = ("BH1750 at 0x23 beside the BPW34, facing the same way; continuous "
               "high-resolution mode, lux = raw / 1.2; transmitter LED off")
@@ -72,7 +76,7 @@ SINGLE_FIRST = [("single_uno", "signal"), ("single_uno", "led_off"),
 FIELDS = (
     "key", "attempt", "status", "file", "setup", "capture", "lamp", "lamp_description",
     "session", "ruler_distance_cm", "hcsr04_distance_cm", "hcsr04_valid_echoes",
-    "distance_diff_cm", "lux_before", "lux_after", "lux_change_pct", "lux_method",
+    "distance_diff_cm", "hcsr04_reference_cm", "hcsr04_shift_cm", "lux_before", "lux_after", "lux_change_pct", "lux_method",
     "distance_method", "bit_rate_bps", "seconds", "sample_rate_hz", "adc_bits",
     "calibration_start_s", "calibration_end_s", "started_at", "firmware_commit",
     "firmware_dirty", "rx_sketch", "rx_build_flags", "tx_build_flags",
@@ -132,11 +136,31 @@ def read_rows(path):
 
 def append_row(path, row):
     new = not path.exists()
+    if not new:
+        with path.open(encoding="utf-8", newline="") as file:
+            header = next(csv.reader(file), [])
+        if tuple(header) != FIELDS:
+            # Older metadata files lack newer columns: rewrite them with the current header.
+            rows = read_rows(path)
+            with path.open("w", encoding="utf-8", newline="") as file:
+                writer = csv.DictWriter(file, fieldnames=FIELDS)
+                writer.writeheader()
+                writer.writerows({name: old.get(name, "") for name in FIELDS} for old in rows)
     with path.open("a", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=FIELDS)
         if new:
             writer.writeheader()
         writer.writerow({name: row.get(name, "") for name in FIELDS})
+
+
+def distance_reference(rows, item):
+    """HC-SR04 reading of the first kept recording at this session and ruler distance."""
+    for row in rows:
+        if (row["status"] == "ok" and row["session"] == item["session"]
+                and row["hcsr04_distance_cm"]
+                and math.isclose(float(row["ruler_distance_cm"]), item["distance_cm"])):
+            return float(row["hcsr04_distance_cm"])
+    return None
 
 
 def update_status(path, key, attempt, status):
@@ -444,7 +468,7 @@ def check_transmitter(item, info):
     }
 
 
-def record(args, boards, item, attempt, data_dir, row):
+def record(args, boards, item, attempt, data_dir, row, reference_cm=None):
     path = output_path(data_dir, item, attempt)
     path.parent.mkdir(parents=True, exist_ok=True)
     row["file"] = str(path)
@@ -471,16 +495,22 @@ def record(args, boards, item, attempt, data_dir, row):
     lux_before, _ = read_room(args.rx_port, distance=False)
     row["hcsr04_distance_cm"] = f"{sonar['distance_cm']:.1f}"
     row["hcsr04_valid_echoes"] = sonar["valid"]
-    diff = sonar["distance_cm"] - item["distance_cm"]
-    row["distance_diff_cm"] = f"{diff:+.1f}"
-    if abs(diff) > DISTANCE_TOLERANCE_CM:
-        warnings.append(f"HC-SR04 {sonar['distance_cm']:.1f} cm differs from ruler "
-                        f"{item['distance_cm']:g} cm by {diff:+.1f} cm")
+    # Kept for information only; the HC-SR04 may not see the LED tip.
+    row["distance_diff_cm"] = f"{sonar['distance_cm'] - item['distance_cm']:+.1f}"
+    if reference_cm is None:
+        reference_cm = sonar["distance_cm"]  # This recording sets the reference.
+    shift = sonar["distance_cm"] - reference_cm
+    row["hcsr04_reference_cm"] = f"{reference_cm:.1f}"
+    row["hcsr04_shift_cm"] = f"{shift:+.1f}"
+    if abs(shift) > DISTANCE_TOLERANCE_CM:
+        warnings.append(f"HC-SR04 {sonar['distance_cm']:.1f} cm moved {shift:+.1f} cm from the "
+                        f"first reading at this distance ({reference_cm:.1f} cm): "
+                        "the transmitter may have moved")
     if sonar["valid"] < 5:
         warnings.append(f"only {sonar['valid']}/5 HC-SR04 echoes")
     row["lux_before"] = f"{lux_before['lux']:.2f}"
     print(f"  Before: {lux_before['lux']:.1f} lx, HC-SR04 {sonar['distance_cm']:.1f} cm "
-          f"(ruler {item['distance_cm']:g} cm). Recording {item['seconds']} s ...", flush=True)
+          f"(reference {reference_cm:.1f} cm, ruler {item['distance_cm']:g} cm). Recording {item['seconds']} s ...", flush=True)
 
     row["started_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     tx_info = None
@@ -636,7 +666,8 @@ def main():
                 "firmware_commit": commit, "firmware_dirty": dirty,
             }
             try:
-                row = record(args, boards, item, attempt, data_dir, row)
+                row = record(args, boards, item, attempt, data_dir, row,
+                             distance_reference(read_rows(metadata), item))
                 row["status"] = "ok"
             except (RecordingFailed, RuntimeError, OSError, ValueError, KeyboardInterrupt,
                     subprocess.TimeoutExpired) as error:
