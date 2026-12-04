@@ -258,7 +258,11 @@ def read_room(port, distance=True):
 def ask(prompt, choices=""):
     """Return '' for Enter or one of the single-letter choices."""
     while True:
-        answer = input(prompt).strip().lower()
+        try:
+            answer = input(prompt).strip().lower()
+        except EOFError:  # No more input, e.g. when answers are piped in: quit safely.
+            print("q")
+            return "q"
         if answer == "" or (answer and answer in choices):
             return answer
         print(f"  Press Enter, or type one of: {', '.join(choices)}")
@@ -654,9 +658,13 @@ def main():
                     choice = "s"
                     break
                 continue
-            if row.get("warnings") and ask("Keep this recording? Enter = keep, r = redo: ", "r") == "r":
-                update_status(metadata, key, attempt, "rejected_by_user")
-                continue
+            if row.get("warnings"):
+                answer = ask("Keep this recording? Enter = keep, r = redo, q = keep and quit: ", "rq")
+                if answer == "r":
+                    update_status(metadata, key, attempt, "rejected_by_user")
+                    continue
+                if answer == "q":
+                    return 0
             break
         if choice != "s":
             finished += 1
