@@ -2,9 +2,37 @@
 
 **Question.** Which fixtures and distances yield usable labels, sample timing, and interference measurements at 250 and 500 bps?
 
-**Comparison.** Compare signal and LED-off logs from each fixture, distance, bit rate, and session. Compare the single-Uno signal with a blocked-light control to check for electrical leakage into A0. Keep single-Uno labeled runs for dataset development and two-Uno raw runs separate for testing.
+**Comparison (v1; see the v2 revision below).** Compare signal and LED-off logs from each fixture, distance, bit rate, and session. Compare the single-Uno signal with a blocked-light control to check for electrical leakage into A0. Keep single-Uno labeled runs for dataset development and two-Uno raw runs separate for testing.
 
-**Checks.** Confirm timestamp cadence and continuity, measure LED swing and flicker, count samples at the amplifier and ADC ceilings, and verify usable labels for bits and frames. Check that an apparent recoverable single-Uno signal disappears when the optical path is blocked. Review the pilot before expanding the fixture list.
+**Checks (v1; see the v2 revision below).** Confirm timestamp cadence and continuity, measure LED swing and flicker, count samples at the amplifier and ADC ceilings, and verify usable labels for bits and frames. Check that an apparent recoverable single-Uno signal disappears when the optical path is blocked. Review the pilot before expanding the fixture list.
+
+## Protocol revision v2 (2026-12-05)
+
+This revision replaces the single-Uno recordings. The v1 text below is kept unchanged for the record. Where it conflicts with this section, this section applies to recordings tagged `plan_version` v2 in the metadata.
+
+**What changed.**
+
+1. **No single-Uno recordings.** For every fixture, distance, rate and session the pilot records a two-Uno signal run, a two-Uno LED-off run, and a **two-Uno blocked-light control**: the transmitter is reset and sends its 24 frames while an opaque barrier blocks the light path. The LED wires stay on the transmitter Uno. That gives 48 recordings instead of 80.
+2. **Training labels come from two-Uno signal captures.** `wavesync_labels.py` aligns the known transmitted burst with the recording, without using any receiver's decisions, and labels every sample. Samples within one sample of an LED switch are marked uncertain. Test recordings must still be held out by whole recording and session before any training.
+3. **The blocked-light control checks the two-Uno setup.** This is the setup whose data will now be used. With no leakage, no frames decode and the correlation between the recording and the sent bits stays at noise level.
+
+**Why.** The single-Uno sketch could not record reliably. Observed on 2026-12-04/05 with the receiver Uno on COM9:
+
+- With the committed sketch, which starts ADC conversions automatically from Timer1 compare B, the board sent no sample packets at all.
+- With conversions started from a compare B interrupt, 3–8 sample blocks were dropped per 60 s, or the logger's label check stopped the run, but only while the transmit code ran.
+- A diagnostic build measured a shortest gap of 56 µs between two sampling interrupts, which should be about 250 µs. The same happened with D3 never driven high, so the LED current is not the cause.
+- The root cause was not found.
+- The raw logger, measured the same way for 60 s, had the exact number of sampling interrupts, no gap over 260 µs and no dropped blocks.
+
+**Label method check.** On the kept 10 cm, 500 bps signal recording (S1, L1-CFL, attempt 5):
+
+- The whole-burst correlation is r = 0.971.
+- All 1,912 LED switches were found. The crossing residual is 0.288 samples RMS (99% within 0.50, maximum 0.55). That equals the 1/√12 = 0.289 expected from one-sample quantisation alone, so no timing error beyond the sampling grid is visible.
+- The labelled samples reproduce all 24 payloads with no bit errors, and every one of the 28,444 certain samples agrees with its label.
+- The decoder's frame starts lie within 2.5 samples of the fitted starts.
+- The method is so far checked on this one strong recording only. At weak signal, sample agreement will drop even with correct labels, so the residual and the correlation are the checks to use there.
+
+**Blocked-light reference.** The same correlation search over a 0.2 s window on the real LED-off recording gives r = 0.034–0.040 and an on-minus-off difference of 0.15–0.19 ADC counts. The signal recording gives r = 0.971 and 163 counts.
 
 ## What to provide
 

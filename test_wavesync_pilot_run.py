@@ -31,20 +31,18 @@ def transmitter_lines(start_text="WSTX start bit_rate=500 frame_limit=24",
 
 
 class PlanTests(unittest.TestCase):
-    def test_plan_covers_the_pilot_matrix_and_moves_the_led_once_per_combination(self):
+    def test_plan_v2_is_two_uno_only_with_a_blocked_light_control(self):
         plan = build_plan(CONFIG)
-        self.assertEqual(len(plan), 16 * 5)
-        self.assertEqual(len({recording_key(item) for item in plan}), 80)
-        places = ["tx" if item["setup"] == "two_uno" else "rx" for item in plan]
-        moves = sum(a != b for a, b in zip(places, places[1:]))
-        self.assertEqual(moves, 16)
+        self.assertEqual(len(plan), 16 * 3)
+        self.assertEqual(len({recording_key(item) for item in plan}), 48)
+        self.assertEqual({item["setup"] for item in plan}, {"two_uno"})
+        self.assertEqual([item["capture"] for item in plan[:3]], ["signal", "led_off", "blocked_light"])
         first = plan[0]
-        self.assertEqual((first["rate"], first["setup"], first["capture"], first["distance_cm"]),
-                         (500, "two_uno", "signal", 10.0))
-        # Blocked-light comes last within the single-Uno group, so the barrier goes once.
-        for index, item in enumerate(plan):
-            if item["capture"] == "blocked_light" and index + 1 < len(plan):
-                self.assertNotEqual(plan[index + 1]["capture"], "blocked_light")
+        self.assertEqual((first["rate"], first["distance_cm"]), (500, 10.0))
+        # The blocked-light control lasts as long as the signal run, so the burst fits.
+        for item in plan:
+            if item["capture"] == "blocked_light":
+                self.assertEqual(item["seconds"], 20 if item["rate"] == 500 else 25)
 
     def test_metadata_rows_resume_and_keep_rejected_attempts(self):
         with TemporaryDirectory() as directory:

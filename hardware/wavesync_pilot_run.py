@@ -1,12 +1,16 @@
 """Guided WaveSync Phase 2 pilot: 2 lamps x 2 distances x 250/500 bps x 2 sessions.
 
-For every combination it records, in this order or its reverse:
-  two-Uno signal, two-Uno LED-off, single-Uno signal, single-Uno LED-off,
-  single-Uno blocked-light control.
+Plan v2 (2026-12-05). For every combination it records, in this order:
+  two-Uno signal, two-Uno LED-off, two-Uno blocked-light control
+  (transmitter running, opaque barrier in the light path).
+Plan v1 also recorded single-Uno signal, LED-off and blocked-light runs. It was
+replaced because the single-Uno sketch drops samples while transmitting (see
+wavesync_progress.json); training labels now come from two-Uno signal captures
+aligned offline with wavesync_labels.py.
 It prints the physical setup before each recording and waits for Enter, uploads
 the right sketch with the right build flags, reads lux (BH1750) before and after
 and distance (HC-SR04) before each recording, runs the logger, resets the
-transmitter over USB (DTR) for two-Uno signal runs, checks the result and writes
+transmitter over USB (DTR) for signal and blocked-light runs, checks the result and writes
 one metadata row per attempt. Restarting resumes at the first unfinished
 recording. Raw captures go to --data-dir, outside Git.
 
@@ -59,22 +63,17 @@ LUX_METHOD = ("BH1750 at 0x23 beside the BPW34, facing the same way; continuous 
               "high-resolution mode, lux = raw / 1.2; transmitter LED off")
 DISTANCE_METHOD = "HC-SR04 median of 5 echoes, 343 m/s, flat card behind the transmitter LED"
 
-# (setup, capture): seconds recorded, and the logger options that select it.
+PLAN_VERSION = "v2"  # v1 (2026-12-04) included single-Uno recordings; see the module docstring.
+# (setup, capture): seconds recorded at each bit rate, in recording order.
 RECORDINGS = {
     ("two_uno", "signal"): {500: 20, 250: 25},
     ("two_uno", "led_off"): {500: 10, 250: 10},
-    ("single_uno", "signal"): {500: 20, 250: 20},
-    ("single_uno", "led_off"): {500: 10, 250: 10},
-    ("single_uno", "blocked_light"): {500: 20, 250: 20},
+    ("two_uno", "blocked_light"): {500: 20, 250: 25},
 }
-TWO_UNO_FIRST = [("two_uno", "signal"), ("two_uno", "led_off"),
-                 ("single_uno", "signal"), ("single_uno", "led_off"),
-                 ("single_uno", "blocked_light")]
-SINGLE_FIRST = [("single_uno", "signal"), ("single_uno", "led_off"),
-                ("single_uno", "blocked_light"), ("two_uno", "signal"), ("two_uno", "led_off")]
+BLOCKED_R_NOISE = 0.1  # Real LED-off recordings give r of about 0.04 in the same search.
 
 FIELDS = (
-    "key", "attempt", "status", "file", "setup", "capture", "lamp", "lamp_description",
+    "key", "plan_version", "attempt", "status", "file", "setup", "capture", "lamp", "lamp_description",
     "session", "ruler_distance_cm", "hcsr04_distance_cm", "hcsr04_valid_echoes",
     "distance_diff_cm", "hcsr04_reference_cm", "hcsr04_shift_cm", "lux_before", "lux_after", "lux_change_pct", "lux_method",
     "distance_method", "bit_rate_bps", "seconds", "sample_rate_hz", "adc_bits",
@@ -92,15 +91,13 @@ class RecordingFailed(RuntimeError):
 # ---------------------------------------------------------------- planning
 
 def build_plan(config):
-    """Ordered recordings. Alternating blocks move the LED wire once per block."""
+    """Ordered recordings: every combination, then each recording type in order."""
     plan = []
-    block = 0
     for session in config["sessions"]:
         for lamp in config["lamps"]:
             for distance in config["distances_cm"]:
                 for rate in RATES:
-                    order = TWO_UNO_FIRST if block % 2 == 0 else SINGLE_FIRST
-                    for setup, capture in order:
+                    for setup, capture in RECORDINGS:
                         plan.append({
                             "session": session, "lamp": lamp["id"],
                             "lamp_description": lamp["description"],
@@ -108,7 +105,6 @@ def build_plan(config):
                             "setup": setup, "capture": capture,
                             "seconds": RECORDINGS[setup, capture][rate],
                         })
-                    block += 1
     return plan
 
 
@@ -339,11 +335,12 @@ def quick_look_single(path, capture):
             f"{on - off:+.1f} counts; {clip}")
 
 
-def intake(path, seconds):
-    result = subprocess.run(
-        [sys.executable, str(REPO / "wavesync_pilot_intake.py"), str(path),
-         "--seconds", f"{seconds:g}", "--calibration", *map(str, CALIBRATION)],
-        cwd=REPO, capture_output=True, text=True)
+def intake(path, seconds, tx_start_s=None):
+    command = [sys.executable, str(REPO / "wavesync_pilot_intake.py"), str(path),
+               "--seconds", f"{seconds:g}", "--calibration", *map(str, CALIBRATION)]
+    if tx_start_s is not None:
+        command += ["--tx-start-s", f"{tx_start_s:.3f}"]
+    result = subprocess.run(command, cwd=REPO, capture_output=True, text=True)
     if result.returncode:
         raise RecordingFailed(f"Intake integrity check failed: {result.stderr.strip()}")
     report_path = path.with_suffix(".intake.json")
@@ -357,6 +354,11 @@ def intake_line(report):
             f"{report['samples_at_or_above_phase1_ceiling']}")
     flicker = (f"flicker {report['flicker_peak_to_peak_adc']} counts p-p, "
                f"strongest {report['strongest_frequency_hz']} Hz")
+    if report["metadata"]["capture"] == "blocked":
+        known = report["known_sequence_correlation"]
+        return (f"rows {report['sample_rows']:,}; decoded frames {report['decoded_frames']}; "
+                f"correlation with sent bits r = {known['r']} (noise about 0.04); "
+                f"LED-on minus LED-off {known['mean_on_minus_off_adc']} counts; {flicker}; {clip}")
     if "score" not in report:
         return f"rows {report['sample_rows']:,}; false detections {report['false_detections']}; {flicker}; {clip}"
     score = report["score"]
@@ -516,7 +518,7 @@ def record(args, boards, item, attempt, data_dir, row, reference_cm=None):
     tx_info = None
     holder = {}
     try:
-        if two_uno and item["capture"] == "signal":
+        if two_uno and item["capture"] in ("signal", "blocked_light"):
             row["calibration_start_s"], row["calibration_end_s"] = CALIBRATION
             _, tx_info = run_logger(args, item, path, lux_before["lux"],
                                     on_started=transmitter_reset(args, item, holder))
@@ -539,9 +541,14 @@ def record(args, boards, item, attempt, data_dir, row, reference_cm=None):
         row.update(check_transmitter(item, tx_info))
 
     if two_uno:
-        report, report_path = intake(path, item["seconds"])
+        tx_start = row.get("led_off_before_tx_start_s")
+        report, report_path = intake(path, item["seconds"], float(tx_start) if tx_start else None)
         row["intake_json"] = str(report_path)
         row["summary"] = intake_line(report)
+        if item["capture"] == "blocked_light" and (
+                report["decoded_frames"] or report["known_sequence_correlation"]["r"] > BLOCKED_R_NOISE):
+            warnings.append("blocked-light control shows the sent bits: possible leakage or a gap "
+                            "in the barrier (see JSON)")
         if item["capture"] == "signal" and not report["calibration_led_off_check"]:
             warnings.append("intake calibration LED-off check failed (see JSON)")
     else:
@@ -657,7 +664,7 @@ def main():
                 break
             previous_led, previous_capture = led_at, item["capture"]
             row = {
-                "key": key, "attempt": attempt, "setup": item["setup"],
+                "key": key, "plan_version": PLAN_VERSION, "attempt": attempt, "setup": item["setup"],
                 "capture": item["capture"], "lamp": item["lamp"],
                 "lamp_description": item["lamp_description"], "session": item["session"],
                 "ruler_distance_cm": f"{item['distance_cm']:g}", "lux_method": LUX_METHOD,

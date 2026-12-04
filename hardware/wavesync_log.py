@@ -268,7 +268,7 @@ def parse_args():
     parser.add_argument("--ambient", action="store_true",
                         help="Record with the transmitter LED off")
     parser.add_argument("--blocked", action="store_true",
-                        help="Label a single-Uno run whose optical path is blocked")
+                        help="Label a signal run whose optical path is blocked")
     parser.add_argument("--output", type=Path, required=True, help="New CSV path")
     args = parser.parse_args()
     if not math.isfinite(args.lux) or args.lux < 0:
@@ -277,8 +277,8 @@ def parse_args():
         parser.error("--distance-cm must be finite and positive")
     if not math.isfinite(args.seconds) or not 0 < args.seconds <= 86400:
         parser.error("--seconds must be greater than 0 and at most 86400")
-    if args.blocked and (args.ambient or args.mode != "single"):
-        parser.error("--blocked is a single-mode signal run without --ambient")
+    if args.blocked and args.ambient:
+        parser.error("--blocked is a transmitting run; do not combine it with --ambient")
     if args.output.suffix.lower() != ".csv":
         parser.error("--output must end in .csv")
     return args

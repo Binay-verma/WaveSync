@@ -10,6 +10,7 @@ import sys
 import numpy as np
 
 from wavesync_baselines import fit_idle_tones
+from wavesync_labels import coarse_align, remove_flicker, transmitted_bits, burst_template
 from wavesync_offline import BIT_RATES, Capture, decode_capture
 from wavesync_synth import ADC_MAX, LM358_CEILING, PAYLOAD_BITS, SAMPLE_HZ, prbs15
 
@@ -37,7 +38,7 @@ def read_raw_bench_capture(path, seconds):
         "mode": "raw", "sample_rate_hz": str(SAMPLE_HZ), "adc_bits": "10",
     }
     allowed = {
-        "capture": ("signal", "ambient"),
+        "capture": ("signal", "ambient", "blocked"),
         "bit_rate_bps": tuple(str(rate) for rate in BIT_RATES),
     }
     required = set(METADATA_COLUMNS + SAMPLE_COLUMNS)
@@ -150,14 +151,33 @@ def strongest_frequency(values, sample_hz, low_hz=5.0):
     return round(float(frequencies[band[np.argmax(power[band])]]), 2)
 
 
-def inspect_capture(path, seconds, calibration):
+def known_sequence_correlation(capture, bit_rate, calibration, start_window_s):
+    """Best Pearson r between the known 24-frame burst and the flicker-corrected trace."""
+    trace = remove_flicker(capture.adc.astype(float), capture.sample_hz, calibration)
+    bits, _ = transmitted_bits()
+    start_s, bit_s, r = coarse_align(trace, capture.sample_hz, bits, bit_rate, start_window_s)
+    template = burst_template(bits, capture.sample_hz, bit_s)
+    window = trace[int(round(start_s * capture.sample_hz)):][:template.size]
+    on = template[:window.size] == 1
+    return {
+        "r": round(r, 4), "start_s": round(start_s, 6),
+        "bit_period_us": round(bit_s * 1e6, 3),
+        "search_window_s": [round(edge, 3) for edge in start_window_s],
+        "mean_on_minus_off_adc": round(float(window[on].mean() - window[~on].mean()), 2),
+    }
+
+
+def inspect_capture(path, seconds, calibration, tx_start_s=None):
     capture, metadata = read_raw_bench_capture(path, seconds)
     bit_rate = int(metadata["bit_rate_bps"])
     signal = metadata["capture"] == "signal"
+    blocked = metadata["capture"] == "blocked"
     frames = decode_capture(capture, calibration, bit_rate)
     times = np.arange(capture.adc.size) / capture.sample_hz
     # An LED-off recording uses its whole length for the flicker measurement.
-    idle = capture.adc[(times >= calibration[0]) & (times < calibration[1])] if signal else capture.adc
+    transmitting = signal or blocked
+    idle = (capture.adc[(times >= calibration[0]) & (times < calibration[1])] if transmitting
+            else capture.adc)
     tones, _ = fit_idle_tones(idle, capture.sample_hz)
     notes = [
         "Timestamps are derived from the logger sample counter at the nominal rate.",
@@ -172,7 +192,7 @@ def inspect_capture(path, seconds, calibration):
         "metadata": metadata,
         "sample_rows": int(capture.adc.size),
         "nominal_duration_s": capture.duration_s,
-        "flicker_window_s": list(calibration) if signal else [0.0, capture.duration_s],
+        "flicker_window_s": list(calibration) if transmitting else [0.0, capture.duration_s],
         "flicker_peak_to_peak_adc": int(np.ptp(idle)),
         "flicker_mean_adc": round(float(idle.mean()), 2),
         "flicker_fitted_tones_hz": [round(float(tone), 2) for tone in tones],
@@ -184,6 +204,22 @@ def inspect_capture(path, seconds, calibration):
         "phase1_amplifier_ceiling_reference_adc": LM358_CEILING,
         "samples_at_or_above_phase1_ceiling": int(np.count_nonzero(capture.adc >= LM358_CEILING)),
     }
+    if transmitting:
+        burst_s = len(transmitted_bits()[0]) / bit_rate
+        # The host's transmitter start time narrows the search; otherwise search after calibration.
+        window = ((tx_start_s - 0.05, tx_start_s + 0.15) if tx_start_s is not None
+                  else (calibration[1], capture.duration_s - burst_s))
+        report["known_sequence_correlation"] = known_sequence_correlation(
+            capture, bit_rate, calibration, window)
+    if blocked:
+        # The light path was blocked: decoded frames or a correlation clearly
+        # above noise would mean the bits reach A0 by another path.
+        report["decoded_frames"] = len(frames)
+        report["decoded_frame_numbers"] = [frame.number for frame in frames]
+        notes.append("Blocked-light control: expect no decoded frames and a correlation r near 0 "
+                     "(noise level about 0.1 or less); compare mean_on_minus_off_adc with the signal run's LED swing.")
+        report["notes"] = notes
+        return report
     if not signal:
         # No light was sent, so every decoded frame is a false detection.
         report["false_detections"] = len(frames)
@@ -219,13 +255,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
     parser.add_argument("--seconds", type=float, default=20, help="logger's requested duration")
+    parser.add_argument("--tx-start-s", type=float,
+                        help="host-measured transmitter start, seconds after capture start (narrows the search)")
     parser.add_argument("--calibration", nargs=2, type=float, default=(0.0, 0.75),
                         metavar=("START_S", "END_S"), help="designated LED-off interval (signal captures)")
     args = parser.parse_args()
     if not math.isfinite(args.seconds) or not 0 < args.seconds <= 86400:
         parser.error("seconds must be positive and at most 86400")
     try:
-        report = inspect_capture(args.capture, args.seconds, args.calibration)
+        report = inspect_capture(args.capture, args.seconds, args.calibration, args.tx_start_s)
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(2, f"Capture check failed: {error}\n")
     json.dump(report, sys.stdout, indent=2, allow_nan=False)

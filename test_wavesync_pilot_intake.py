@@ -16,12 +16,13 @@ from wavesync_pilot_intake import inspect_capture, read_raw_bench_capture, score
 from wavesync_synth import FRAME_NUMBER_BITS, GUARD_BITS, PREAMBLE, prbs15, word_bits
 
 
-def write_logger_fixture(path, adc, bit_rate=500, ambient=False):
+def write_logger_fixture(path, adc, bit_rate=500, ambient=False, blocked=False):
     packets = (
         Packet(4 if ambient else 0, 4000, 0, start, tuple(adc[start:start + PACKET_SAMPLES]), b"")
         for start in range(0, len(adc), PACKET_SAMPLES)
     )
-    args = Namespace(mode="raw", ambient=ambient, bit_rate=bit_rate, seconds=len(adc) / 4000,
+    args = Namespace(mode="raw", ambient=ambient, blocked=blocked, bit_rate=bit_rate,
+                     seconds=len(adc) / 4000,
                      lamp="LED-test", lux=120, distance_cm=10, session="test")
     with path.open("w", newline="", encoding="utf-8") as file, redirect_stderr(StringIO()):
         write_samples(csv.writer(file), packets, args)
@@ -75,6 +76,23 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(report["false_detections"], 0)
         self.assertAlmostEqual(report["strongest_frequency_hz"], 120, delta=0.5)
         self.assertNotIn("score", report)
+
+    def test_blocked_light_capture_reports_no_frames_and_near_zero_correlation(self):
+        time_s = np.arange(80_000) / 4000
+        blocked = np.rint(55 + 26 * np.sin(2 * np.pi * 100 * time_s)).astype(int)  # Flicker, no LED.
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "blocked.csv"
+            write_logger_fixture(path, blocked, blocked=True)
+            report = inspect_capture(path, 20, (0, 0.75), tx_start_s=1.1)
+            self.assertEqual(report["metadata"]["capture"], "blocked")
+            self.assertEqual(report["decoded_frames"], 0)
+            self.assertLess(abs(report["known_sequence_correlation"]["r"]), 0.1)
+
+            path = Path(directory) / "signal.csv"
+            write_logger_fixture(path, bench_adc(500))
+            known = inspect_capture(path, 20, (0, 0.75), tx_start_s=1.1)["known_sequence_correlation"]
+            self.assertGreater(known["r"], 0.9)
+            self.assertAlmostEqual(known["start_s"], 4549 / 4000, delta=0.001)
 
     def test_decoder_cli_defaults_read_the_logger_columns(self):
         with TemporaryDirectory() as directory:
