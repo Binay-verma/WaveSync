@@ -83,9 +83,10 @@
         "test_wavesync_labels.py"
       ],
       "blockers": [
-        "36 of the 48 plan v2 recordings are pending: S1 with L2-table, and all of S2 (another day, setup rebuilt)."
+        "Receiver BH1750 lux read stopped replying before S1 L2-table 10 cm 500 bps blocked-light (about 04:30, 2026-12-05). The lux read for the previous recording worked; the receiver sketch was unchanged. The HC-SR04 and sampling still work. Cause not yet found; next step is a diagnostic sketch (reset cause, supply voltage, I2C scan, step-by-step lux read).",
+        "34 of the 48 plan v2 recordings are pending: 10 of S1 L2-table, and all of S2."
       ],
-      "next_action": "S1 with L2-table (table lamp on, CFL off): 12 recordings, starting at 10 cm 500 bps.",
+      "next_action": "Diagnose the BH1750 lux read on the receiver, then continue S1 L2-table with the blocked-light control at 10 cm 500 bps (recording 15).",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -154,7 +155,9 @@
           "S1|L1-CFL|20cm|500bps|two_uno|blocked_light attempt 1: 0 frames, r 0.033, on-minus-off 0.17 counts",
           "S1|L1-CFL|20cm|250bps|two_uno|signal attempt 1: 23/24 (frame 23 missed by the decoder), BER 0 in matched frames, swing 70 counts, 40.0-39.2 lx; labels: 1912/1912 switches, residual 0.307 samples RMS, 24/24 payloads",
           "S1|L1-CFL|20cm|250bps|two_uno|led_off attempt 1: 0 false detections, flicker 51 counts p-p",
-          "S1|L1-CFL|20cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.022, on-minus-off 0.53 counts"
+          "S1|L1-CFL|20cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.022, on-minus-off 0.53 counts",
+          "S1|L2-table|10cm|500bps|two_uno|signal attempt 4: 24/24, BER 0, swing 175.7 counts, flicker 8 counts p-p (noise only), 17.5 lx",
+          "S1|L2-table|10cm|500bps|two_uno|led_off attempt 1: 0 false detections, ADC 19-28"
         ],
         "metadata": "C:/Users/Binay/WaveSync_pilot_data/pilot_metadata.csv (outside Git; failed, invalid and rejected attempts kept)",
         "room_light": "Lux fell during S1 at 10 cm (27.5 -> 17.5 -> 15.0 lx); the user reported laptop screen auto-dimming as the likely cause and turned the screen away from the bench at about 01:20; nothing else changed. 20 cm 500 bps signal attempt 1 is invalid: the background stepped down mid-recording (37.5 -> 7.5 lx). A 60 s idle check then showed steady light (38.3-39.2 lx). An extra 10 cm 500 bps signal check under the final room light is planned after the 20 cm recordings. The cause of the step during 20 cm 500 bps attempt 1 (about 01:22) is unexplained.",
