@@ -56,6 +56,10 @@ class PlanTests(unittest.TestCase):
         self.assertEqual([row["status"] for row in rows], ["failed", "rejected_by_user"])
 
 
+    def test_metadata_columns_are_unique(self):
+        duplicates = sorted({name for name in FIELDS if FIELDS.count(name) > 1})
+        self.assertEqual(duplicates, [])
+
     def test_distance_reference_is_the_first_kept_reading_per_session_and_distance(self):
         rows = [
             {"status": "failed", "session": "S1", "ruler_distance_cm": "10", "hcsr04_distance_cm": "9.0"},
