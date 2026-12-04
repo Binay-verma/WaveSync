@@ -34,6 +34,18 @@ This revision replaces the single-Uno recordings. The v1 text below is kept unch
 
 **Blocked-light reference.** The same correlation search over a 0.2 s window on the real LED-off recording gives r = 0.034–0.040 and an on-minus-off difference of 0.15–0.19 ADC counts. The signal recording gives r = 0.971 and 163 counts.
 
+## Protocol revision v2.1 (2026-12-05): calibration LED-off check
+
+The intake's calibration LED-off check used to compare the raw calibration window's peak-to-peak range with half the median LED swing. It now applies the same rule after subtracting the lamp tones fitted on that window. The frame-0 conditions are unchanged.
+
+**Reason.** At 20 cm the LED swing (52.5 counts) is close to the CFL flicker (49 counts peak-to-peak), so a flicker-only window failed the old rule although the LED was off. After subtracting the fitted tones, that window's range is 10.3 counts.
+
+**Effect on kept recordings.** On all 8 kept recordings, the 10 cm verdicts are unchanged and only the 20 cm 500 bps signal changes, from fail to pass. Its old report is kept as `.intake.check_v1.json`.
+
+**Still caught.** Synthetic tests: a 0.1 s LED-on step and a single 2 ms LED pulse in the window both fail the revised check, including at a weak 40-count swing.
+
+**Limitation.** Clean real windows leave about 10–11 counts after subtraction, so at LED swings below about 20 counts the check can fail with the LED off.
+
 ## What to provide
 
 Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.

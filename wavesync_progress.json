@@ -83,9 +83,9 @@
         "test_wavesync_labels.py"
       ],
       "blockers": [
-        "45 of the 48 plan v2 recordings are pending (S1 today, S2 on another day with the setup rebuilt)."
+        "40 of the 48 plan v2 recordings are pending (S1 today, S2 on another day with the setup rebuilt)."
       ],
-      "next_action": "Move the LED wires back to the transmitter Uno (COM7) and continue S1 with py hardware/wavesync_pilot_run.py --rx-port COM9 --tx-port COM7 --session S1, starting with the two-Uno blocked-light control at 10 cm, 500 bps.",
+      "next_action": "Continue S1 at 20 cm: blocked-light control at 500 bps (recording 9), then 250 bps.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -109,6 +109,15 @@
           "date": "2026-12-05",
           "change": "Single-Uno recordings removed from the pilot. Each combination records two-Uno signal, two-Uno LED-off and a two-Uno blocked-light control (transmitter running, opaque barrier in the light path). Training labels come from two-Uno signal captures aligned offline with the known PRBS15 burst (wavesync_labels.py); samples within one sample of an LED switch are marked uncertain. The v1 plan (single-Uno signal, LED-off and blocked-light runs) stays documented in wavesync_real_pilot.md.",
           "reason": "The single-Uno sketch could not record reliably (see limitations). The raw logger used for two-Uno captures showed exact sample timing.",
+          "decided_by": "user, 2026-12-05"
+        },
+        {
+          "version": "v2.1",
+          "date": "2026-12-05",
+          "change": "Intake calibration LED-off check: the peak-to-peak rule (window range below half the median LED swing) is now applied to the calibration window after subtracting the lamp tones fitted on that window, instead of to the raw window. The frame-0 conditions are unchanged.",
+          "reason": "At 20 cm the LED swing (52.5 counts) is close to the CFL flicker (49 counts p-p), so a window containing only flicker failed the raw rule although the LED was off (S1 20 cm 500 bps signal, attempt 2). After subtracting the fitted tones the window range is about 10 counts. Synthetic tests confirm an LED step or a single 2 ms LED pulse in the window still fails the revised check.",
+          "recheck": "All 8 kept recordings re-run: the 10 cm verdicts are unchanged (only the new residual field is added); the 20 cm 500 bps signal changes from FAIL to pass. Its rule-v1 report is kept beside the new one.",
+          "limitation": "The residual range in clean real windows is about 10-11 counts (noise and unfitted components), so at LED swings below about 20 counts the check can fail with the LED off.",
           "decided_by": "user, 2026-12-05"
         }
       ],
@@ -134,9 +143,16 @@
       "evidence": {
         "kept_recordings": [
           "S1|L1-CFL|10cm|500bps|two_uno|signal attempt 5: 24/24 frames, BER 0, LED swing 168.4 counts, flicker 38 counts p-p at 100 Hz, no clipping, firmware b3aaf87",
-          "S1|L1-CFL|10cm|500bps|two_uno|led_off attempt 2: 0 false detections, flicker 41 counts p-p at 100.2 Hz, firmware bb44e77"
+          "S1|L1-CFL|10cm|500bps|two_uno|led_off attempt 2: 0 false detections, flicker 41 counts p-p at 100.2 Hz, firmware bb44e77",
+          "S1|L1-CFL|10cm|500bps|two_uno|blocked_light attempt 1: 0 frames, r 0.036 (LED-off noise 0.034-0.040), on-minus-off 0.39 counts",
+          "S1|L1-CFL|10cm|250bps|two_uno|signal attempt 1: 24/24, BER 0, swing 180 counts, 17.5 lx",
+          "S1|L1-CFL|10cm|250bps|two_uno|led_off attempt 1: 0 false detections",
+          "S1|L1-CFL|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.005, on-minus-off 0.09 counts",
+          "S1|L1-CFL|20cm|500bps|two_uno|signal attempt 2: 24/24, BER 0, swing 52.5 counts, 38.3-39.2 lx",
+          "S1|L1-CFL|20cm|500bps|two_uno|led_off attempt 1: 0 false detections, flicker 73 counts p-p"
         ],
-        "metadata": "C:/Users/Binay/WaveSync_pilot_data/pilot_metadata.csv (outside Git; failed, invalid and rejected attempts kept)"
+        "metadata": "C:/Users/Binay/WaveSync_pilot_data/pilot_metadata.csv (outside Git; failed, invalid and rejected attempts kept)",
+        "room_light": "Lux fell during S1 at 10 cm (27.5 -> 17.5 -> 15.0 lx); the user reported laptop screen auto-dimming as the likely cause. 20 cm 500 bps signal attempt 1 is invalid: the background stepped down mid-recording (37.5 -> 7.5 lx). A 60 s idle check then showed steady light (38.3-39.2 lx). An extra 10 cm 500 bps signal check under the final room light is planned after the 20 cm recordings."
       }
     },
     {

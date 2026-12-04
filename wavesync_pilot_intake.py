@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from wavesync_baselines import fit_idle_tones
+from wavesync_baselines import fit_idle_tones, tone_design
 from wavesync_labels import coarse_align, remove_flicker, transmitted_bits, burst_template
 from wavesync_offline import BIT_RATES, Capture, decode_capture
 from wavesync_synth import ADC_MAX, LM358_CEILING, PAYLOAD_BITS, SAMPLE_HZ, prbs15
@@ -176,9 +176,9 @@ def inspect_capture(path, seconds, calibration, tx_start_s=None):
     times = np.arange(capture.adc.size) / capture.sample_hz
     # An LED-off recording uses its whole length for the flicker measurement.
     transmitting = signal or blocked
-    idle = (capture.adc[(times >= calibration[0]) & (times < calibration[1])] if transmitting
-            else capture.adc)
-    tones, _ = fit_idle_tones(idle, capture.sample_hz)
+    in_window = (times >= calibration[0]) & (times < calibration[1])
+    idle = capture.adc[in_window] if transmitting else capture.adc
+    tones, coefficients = fit_idle_tones(idle, capture.sample_hz)
     notes = [
         "Timestamps are derived from the logger sample counter at the nominal rate.",
         "The fitted tones are searched between 70 and 200 Hz only; "
@@ -235,16 +235,23 @@ def inspect_capture(path, seconds, calibration, tx_start_s=None):
                              {"frame_number": first.number, "start_s": round(first.start_s, 6)})
     # The LED is first switched on at the leading 1 of frame 0's preamble. Light
     # inside the calibration window would also raise its peak-to-peak range.
+    # Protocol revision (2026-12-05): the peak-to-peak rule is applied after
+    # subtracting the lamp tones fitted on the window, so strong flicker at a
+    # weak LED swing does not fail it, while an LED step still leaves a large residual.
+    window_time = times[in_window] - times[in_window][0]
+    residual = idle - tone_design(window_time, tones) @ coefficients
+    report["calibration_residual_peak_to_peak_adc"] = round(float(np.ptp(residual)), 1)
     report["calibration_led_off_check"] = bool(
         first is not None and first.number == 0 and first.start_s >= calibration[1]
-        and np.ptp(idle) < 0.5 * np.median(swings))
+        and np.ptp(residual) < 0.5 * np.median(swings))
     report["score"] = score_bench_frames(frames, capture.duration_s)
     notes[1:1] = [
         "Frame scoring assumes one uninterrupted transmitter reset and frames 0–23 sent in full.",
         "Frame matching uses numbers only. There is no independent transmitter timing trace; "
         "plausible false detections can be counted as matches.",
         "calibration_led_off_check requires frame 0 to be the first detection, to start after the "
-        "calibration window, and the window's peak-to-peak range to be below half the median LED swing. "
+        "calibration window, and the window's peak-to-peak range after subtracting the fitted lamp tones "
+        "(calibration_residual_peak_to_peak_adc) to be below half the median LED swing. "
         "The decoder only searches after the window, so a frame inside it would show up as a missed frame 0.",
     ]
     report["notes"] = notes

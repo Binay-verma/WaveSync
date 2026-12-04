@@ -28,8 +28,10 @@ def write_logger_fixture(path, adc, bit_rate=500, ambient=False, blocked=False):
         write_samples(csv.writer(file), packets, args)
 
 
-def bench_adc(bit_rate, samples=80_000, flip_payload_bit=None):
-    """Flicker plus 24 frames from one transmitter reset, starting at 1.14 s."""
+def bench_adc(bit_rate, samples=80_000, flip_payload_bit=None, swing=199, led_on_samples=None):
+    """Flicker plus 24 frames from one transmitter reset, starting at 1.14 s.
+
+    led_on_samples=(start, stop) also switches the LED on inside the calibration window."""
     state = 0x5A3D
     symbols = []
     for number in range(24):
@@ -42,8 +44,10 @@ def bench_adc(bit_rate, samples=80_000, flip_payload_bit=None):
     signal = np.zeros(samples, dtype=np.uint8)
     optical = np.repeat(np.concatenate(symbols), 4000 // bit_rate)
     signal[4549:4549 + len(optical)] = optical
+    if led_on_samples is not None:
+        signal[slice(*led_on_samples)] = 1
     time_s = np.arange(signal.size) / 4000
-    return np.rint(55 + 26 * np.sin(2 * np.pi * 100 * time_s) + 199 * signal).astype(int)
+    return np.rint(55 + 26 * np.sin(2 * np.pi * 100 * time_s) + swing * signal).astype(int)
 
 
 class IntakeTests(unittest.TestCase):
@@ -64,6 +68,27 @@ class IntakeTests(unittest.TestCase):
             self.assertEqual(score["bit_errors_in_matched_frames"], 1)
             self.assertEqual(score["corrupt_matched_frames"], 1)
             self.assertEqual(score["frames"][5]["status"], "corrupt")
+
+    def test_calibration_check_ignores_flicker_but_catches_led_light_in_the_window(self):
+        # Weak swing (40 counts) under 52 counts p-p flicker: the raw window range
+        # exceeds half the swing, but after subtracting the fitted tones it does not.
+        cases = {
+            "weak swing, LED off in window": (dict(swing=40), True),
+            "LED on 0.30-0.40 s": (dict(led_on_samples=(1200, 1600)), False),
+            "one 2 ms LED pulse at 0.5 s": (dict(led_on_samples=(2000, 2008)), False),
+            "weak swing, one 2 ms pulse": (dict(swing=40, led_on_samples=(2000, 2008)), False),
+        }
+        with TemporaryDirectory() as directory:
+            for name, (options, passes) in cases.items():
+                with self.subTest(name):
+                    path = Path(directory) / f"{len(name)}_{passes}.csv"
+                    write_logger_fixture(path, bench_adc(500, **options))
+                    report = inspect_capture(path, 20, (0, 0.75))
+                    self.assertEqual(report["calibration_led_off_check"], passes)
+                    if passes:
+                        self.assertEqual(report["score"]["correct_frames"], 24)
+                    if "swing" in options and passes:
+                        self.assertGreater(report["flicker_peak_to_peak_adc"], 20)
 
     def test_led_off_capture_reports_flicker_and_no_frames(self):
         time_s = np.arange(40_000) / 4000
