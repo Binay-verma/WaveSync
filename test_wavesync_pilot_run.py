@@ -8,7 +8,7 @@ import numpy as np
 
 from hardware.wavesync_pilot_run import (
     FIELDS, RecordingFailed, append_row, build_plan, check_transmitter, distance_reference,
-    lux_change, quick_look_single,
+    lux_change, output_path, quick_look_single,
     read_rows, recording_key, update_status,
 )
 from test_wavesync_log import SAMPLE_HZ, expected_symbols, run_single
@@ -43,6 +43,13 @@ class PlanTests(unittest.TestCase):
         for item in plan:
             if item["capture"] == "blocked_light":
                 self.assertEqual(item["seconds"], 20 if item["rate"] == 500 else 25)
+
+    def test_check_recordings_have_their_own_key_and_file(self):
+        item = build_plan(CONFIG)[0]
+        check = dict(item, check="light-stability")
+        self.assertEqual(recording_key(check), recording_key(item) + "|check-light-stability")
+        self.assertNotEqual(output_path(Path("d"), check, 1), output_path(Path("d"), item, 1))
+        self.assertIn("check-light-stability_a1", output_path(Path("d"), check, 1).name)
 
     def test_metadata_rows_resume_and_keep_rejected_attempts(self):
         with TemporaryDirectory() as directory:

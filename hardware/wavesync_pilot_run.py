@@ -109,8 +109,12 @@ def build_plan(config):
 
 
 def recording_key(item):
-    return "|".join((item["session"], item["lamp"], f"{item['distance_cm']:g}cm",
-                     f"{item['rate']}bps", item["setup"], item["capture"]))
+    """Plan key; an extra check recording (--repeat-check NAME) adds |check-NAME."""
+    parts = [item["session"], item["lamp"], f"{item['distance_cm']:g}cm",
+             f"{item['rate']}bps", item["setup"], item["capture"]]
+    if item.get("check"):
+        parts.append(f"check-{item['check']}")
+    return "|".join(parts)
 
 
 def safe(text):
@@ -118,8 +122,11 @@ def safe(text):
 
 
 def output_path(data_dir, item, attempt):
-    name = "_".join((safe(item["session"]), safe(item["lamp"]), f"{item['distance_cm']:g}cm",
-                     f"{item['rate']}bps", item["setup"], item["capture"], f"a{attempt}"))
+    parts = [safe(item["session"]), safe(item["lamp"]), f"{item['distance_cm']:g}cm",
+             f"{item['rate']}bps", item["setup"], item["capture"]]
+    if item.get("check"):
+        parts.append(f"check-{safe(item['check'])}")
+    name = "_".join(parts + [f"a{attempt}"])
     return data_dir / safe(item["session"]) / f"{name}.csv"
 
 
@@ -602,6 +609,10 @@ def parse_args():
     parser.add_argument("--lamp")
     parser.add_argument("--limit", type=int, help="stop after this many successful recordings")
     parser.add_argument("--plan", action="store_true", help="print the recording order and exit")
+    parser.add_argument("--repeat-check", metavar="NAME",
+                        help="record one extra, separately keyed repeat of a completed plan "
+                             "recording (needs --session, --lamp, --distance, --rate and one --only); "
+                             "it does not replace the plan recording")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="allow uploading sketches with uncommitted changes")
     args = parser.parse_args()
@@ -644,7 +655,16 @@ def main():
     print(f"Firmware commit {commit}{' (dirty)' if dirty else ''}. Data: {data_dir}")
 
     done = {row["key"] for row in read_rows(metadata) if row["status"] == "ok"}
-    todo = [item for item in plan if selected(item, args) and recording_key(item) not in done]
+    if args.repeat_check:
+        chosen = [item for item in plan if selected(item, args)]
+        if len(chosen) != 1:
+            raise SystemExit(f"--repeat-check must select exactly one plan recording; it selects {len(chosen)}.")
+        if recording_key(chosen[0]) not in done:
+            raise SystemExit("--repeat-check repeats a completed recording; record the plan one first.")
+        plan = plan + [dict(chosen[0], check=safe(args.repeat_check))]
+        todo = [item for item in plan[-1:] if recording_key(item) not in done]
+    else:
+        todo = [item for item in plan if selected(item, args) and recording_key(item) not in done]
     print(f"{len(done)} recordings already complete; {len(todo)} to do in this run.")
     finished = 0
     previous_led = previous_capture = None
