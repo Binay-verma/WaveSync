@@ -1,4 +1,4 @@
-"""Validate and score the first WaveSync two-Uno bench capture."""
+"""Validate and score a WaveSync two-Uno pilot capture (signal or LED-off)."""
 
 import argparse
 import csv
@@ -10,7 +10,7 @@ import sys
 import numpy as np
 
 from wavesync_baselines import fit_idle_tones
-from wavesync_offline import BIT_RATE, Capture, decode_capture
+from wavesync_offline import BIT_RATES, Capture, decode_capture
 from wavesync_synth import ADC_MAX, LM358_CEILING, PAYLOAD_BITS, SAMPLE_HZ, prbs15
 
 
@@ -27,15 +27,18 @@ RAW_LABEL_COLUMNS = (
 
 
 def read_raw_bench_capture(path, seconds):
-    """Validate the logger's original 500 bps, 10-bit raw signal CSV."""
+    """Validate the logger's original 250 or 500 bps, 10-bit raw CSV."""
     if path.suffix.lower() != ".csv":
         raise ValueError("use the finished .csv file from a successful capture")
     expected = math.ceil(seconds * SAMPLE_HZ)
     adc = []
     metadata = None
     check_settings = {
-        "mode": "raw", "capture": "signal", "bit_rate_bps": str(BIT_RATE),
-        "sample_rate_hz": str(SAMPLE_HZ), "adc_bits": "10",
+        "mode": "raw", "sample_rate_hz": str(SAMPLE_HZ), "adc_bits": "10",
+    }
+    allowed = {
+        "capture": ("signal", "ambient"),
+        "bit_rate_bps": tuple(str(rate) for rate in BIT_RATES),
     }
     required = set(METADATA_COLUMNS + SAMPLE_COLUMNS)
     with path.open(encoding="utf-8-sig", newline="") as file:
@@ -54,7 +57,10 @@ def read_raw_bench_capture(path, seconds):
                 metadata = measured
                 for name, value in check_settings.items():
                     if metadata[name] != value:
-                        raise ValueError(f"first bench run requires {name}={value}")
+                        raise ValueError(f"pilot capture requires {name}={value}")
+                for name, values in allowed.items():
+                    if metadata[name] not in values:
+                        raise ValueError(f"pilot capture requires {name} in {', '.join(values)}")
                 if not all((metadata[name] or "").strip() for name in ("lamp", "session")):
                     raise ValueError("lamp and session labels are required")
                 try:
@@ -135,37 +141,78 @@ def score_bench_frames(detections, duration_s):
     }
 
 
+def strongest_frequency(values, sample_hz, low_hz=5.0):
+    """Strongest spectral peak above low_hz, up to the Nyquist frequency."""
+    centered = values - values.mean()
+    power = np.abs(np.fft.rfft(centered * np.hanning(values.size))) ** 2
+    frequencies = np.fft.rfftfreq(values.size, d=1 / sample_hz)
+    band = np.flatnonzero(frequencies >= low_hz)
+    return round(float(frequencies[band[np.argmax(power[band])]]), 2)
+
+
 def inspect_capture(path, seconds, calibration):
     capture, metadata = read_raw_bench_capture(path, seconds)
-    frames = decode_capture(capture, calibration)
+    bit_rate = int(metadata["bit_rate_bps"])
+    signal = metadata["capture"] == "signal"
+    frames = decode_capture(capture, calibration, bit_rate)
     times = np.arange(capture.adc.size) / capture.sample_hz
-    idle = capture.adc[(times >= calibration[0]) & (times < calibration[1])]
+    # An LED-off recording uses its whole length for the flicker measurement.
+    idle = capture.adc[(times >= calibration[0]) & (times < calibration[1])] if signal else capture.adc
     tones, _ = fit_idle_tones(idle, capture.sample_hz)
     notes = [
         "Timestamps are derived from the logger sample counter at the nominal rate.",
-        "Frame scoring assumes one uninterrupted transmitter reset and frames 0–23 sent in full.",
-        "Frame matching uses numbers only. There is no independent transmitter timing trace; "
-        "plausible false detections can be counted as matches.",
+        "The fitted tones are searched between 70 and 200 Hz only; "
+        "strongest_frequency_hz searches the whole band from 5 Hz to the Nyquist frequency.",
         "The Phase 1 amplifier ceiling is a reference. Counts at or above it alone do not establish clipping.",
     ]
     if float(metadata["lux"]) == 0:
         notes.append("Check whether lux=0 represents a missing measurement.")
-    return {
+    report = {
         "file": path.name,
         "metadata": metadata,
         "sample_rows": int(capture.adc.size),
         "nominal_duration_s": capture.duration_s,
-        "designated_calibration_s": list(calibration),
-        "calibration_peak_to_peak_adc": int(np.ptp(idle)),
-        "calibration_candidate_tones_hz": [round(float(tone), 2) for tone in tones],
+        "flicker_window_s": list(calibration) if signal else [0.0, capture.duration_s],
+        "flicker_peak_to_peak_adc": int(np.ptp(idle)),
+        "flicker_mean_adc": round(float(idle.mean()), 2),
+        "flicker_fitted_tones_hz": [round(float(tone), 2) for tone in tones],
+        "strongest_frequency_hz": strongest_frequency(idle.astype(float), capture.sample_hz),
         "adc_min": int(capture.adc.min()),
         "adc_max": int(capture.adc.max()),
+        "samples_at_adc_zero": int(np.count_nonzero(capture.adc == 0)),
         "samples_at_adc_full_scale": int(np.count_nonzero(capture.adc == ADC_MAX)),
         "phase1_amplifier_ceiling_reference_adc": LM358_CEILING,
         "samples_at_or_above_phase1_ceiling": int(np.count_nonzero(capture.adc >= LM358_CEILING)),
-        "score": score_bench_frames(frames, capture.duration_s),
-        "notes": notes,
     }
+    if not signal:
+        # No light was sent, so every decoded frame is a false detection.
+        report["false_detections"] = len(frames)
+        report["false_detection_frame_numbers"] = [frame.number for frame in frames]
+        report["notes"] = notes
+        return report
+
+    swings = [frame.swing_adc for frame in frames]
+    first = min(frames, key=lambda frame: frame.start_s) if frames else None
+    report["designated_calibration_s"] = list(calibration)
+    report["led_swing_adc_median"] = round(float(np.median(swings)), 1) if swings else None
+    report["first_frame"] = (None if first is None else
+                             {"frame_number": first.number, "start_s": round(first.start_s, 6)})
+    # The LED is first switched on at the leading 1 of frame 0's preamble. Light
+    # inside the calibration window would also raise its peak-to-peak range.
+    report["calibration_led_off_check"] = bool(
+        first is not None and first.number == 0 and first.start_s >= calibration[1]
+        and np.ptp(idle) < 0.5 * np.median(swings))
+    report["score"] = score_bench_frames(frames, capture.duration_s)
+    notes[1:1] = [
+        "Frame scoring assumes one uninterrupted transmitter reset and frames 0–23 sent in full.",
+        "Frame matching uses numbers only. There is no independent transmitter timing trace; "
+        "plausible false detections can be counted as matches.",
+        "calibration_led_off_check requires frame 0 to be the first detection, to start after the "
+        "calibration window, and the window's peak-to-peak range to be below half the median LED swing. "
+        "The decoder only searches after the window, so a frame inside it would show up as a missed frame 0.",
+    ]
+    report["notes"] = notes
+    return report
 
 
 def main():
@@ -173,7 +220,7 @@ def main():
     parser.add_argument("capture", type=Path)
     parser.add_argument("--seconds", type=float, default=20, help="logger's requested duration")
     parser.add_argument("--calibration", nargs=2, type=float, default=(0.0, 0.75),
-                        metavar=("START_S", "END_S"), help="designated LED-off interval")
+                        metavar=("START_S", "END_S"), help="designated LED-off interval (signal captures)")
     args = parser.parse_args()
     if not math.isfinite(args.seconds) or not 0 < args.seconds <= 86400:
         parser.error("seconds must be positive and at most 86400")

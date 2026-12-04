@@ -4,10 +4,19 @@
 
 // WaveSync Phase 2: optical transmitter for the two-board experiment.
 // White LED: D3 -> 100 ohm resistor -> LED anode. LED cathode -> GND.
-// The transmitter starts on power-up. A nonzero FRAME_LIMIT ends in LED-off idle.
+// The transmitter starts on power-up or reset. A nonzero FRAME_LIMIT ends in LED-off idle.
 // Match BIT_RATE to --bit-rate in the Python logger and the offline decoder.
-constexpr uint16_t BIT_RATE = 250;  // 250 or 500 for the first pilot.
-constexpr uint16_t FRAME_LIMIT = 0;  // Continuous at 0; use 24 for a finite pilot.
+// Build flags override the defaults without editing this file, for example
+// arduino-cli compile --build-property "compiler.cpp.extra_flags=-DWAVESYNC_BIT_RATE=500 -DWAVESYNC_FRAME_LIMIT=24"
+// USB serial at 115200 baud reports the settings at start and the frame count when done.
+#ifndef WAVESYNC_BIT_RATE
+#define WAVESYNC_BIT_RATE 250
+#endif
+#ifndef WAVESYNC_FRAME_LIMIT
+#define WAVESYNC_FRAME_LIMIT 0
+#endif
+constexpr uint16_t BIT_RATE = WAVESYNC_BIT_RATE;  // 250 or 500 for the first pilot.
+constexpr uint16_t FRAME_LIMIT = WAVESYNC_FRAME_LIMIT;  // Continuous at 0; 24 for a finite pilot.
 static_assert(F_CPU == 16000000UL && (BIT_RATE == 250 || BIT_RATE == 500),
               "Use a 16 MHz Uno and a 250 or 500 bps pilot setting.");
 
@@ -24,6 +33,8 @@ constexpr uint16_t PRBS_SEED = 0x5A3D;
 
 uint8_t symbolInFrame = 0;
 uint16_t frameNumber = 0;
+volatile bool finished = false;
+volatile uint16_t framesSent = 0;  // Copied once when a finite run ends.
 uint16_t prbs = PRBS_SEED;
 
 uint8_t nextOpticalBit() {
@@ -57,6 +68,8 @@ ISR(TIMER1_COMPA_vect) {
     // The final payload symbol has just completed its full bit period.
     setLed(0);
     TIMSK1 &= ~_BV(OCIE1A);
+    framesSent = frameNumber;
+    finished = true;
     return;
   }
   setLed(nextOpticalBit());
@@ -64,6 +77,14 @@ ISR(TIMER1_COMPA_vect) {
 
 void setup() {
   pinMode(3, OUTPUT);
+  setLed(0);
+  // Report before the timer starts, so serial output never overlaps the frames.
+  Serial.begin(115200);
+  Serial.print(F("WSTX start bit_rate="));
+  Serial.print(BIT_RATE);
+  Serial.print(F(" frame_limit="));
+  Serial.println(FRAME_LIMIT);
+  Serial.flush();
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
     TCCR1A = 0;
     TCCR1B = 0;
@@ -76,4 +97,11 @@ void setup() {
   }
 }
 
-void loop() {}
+void loop() {
+  static bool reported = false;
+  if (finished && !reported) {
+    reported = true;
+    Serial.print(F("WSTX done frames="));
+    Serial.println(framesSent);
+  }
+}

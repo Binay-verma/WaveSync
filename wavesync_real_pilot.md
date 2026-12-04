@@ -33,7 +33,7 @@ Send original raw files outside Git. If a recording has missing samples, resets,
 
 ## First bench check
 
-1. Upload [the raw logger sketch](hardware/WaveSync_RawLogger/WaveSync_RawLogger.ino) to the receiver Uno. Keep its 10-bit ADC and 500,000-baud defaults. Upload [the PRBS transmitter sketch](hardware/WaveSync_PRBS_TX/WaveSync_PRBS_TX.ino) to the other Uno with `BIT_RATE = 500` and `FRAME_LIMIT = 24`, then power that board off. Close the Arduino Serial Monitor.
+1. Upload [the raw logger sketch](hardware/WaveSync_RawLogger/WaveSync_RawLogger.ino) to the receiver Uno. Keep its 10-bit ADC and 500,000-baud defaults. Upload [the PRBS transmitter sketch](hardware/WaveSync_PRBS_TX/WaveSync_PRBS_TX.ino) to the other Uno with `BIT_RATE = 500` and `FRAME_LIMIT = 24`, then power that board off. Set these with build flags instead of editing the sketch: `arduino-cli compile --fqbn arduino:avr:uno --build-property "compiler.cpp.extra_flags=-DWAVESYNC_BIT_RATE=500 -DWAVESYNC_FRAME_LIMIT=24" hardware/WaveSync_PRBS_TX`. The transmitter reports its settings at 115200 baud when it starts and `WSTX done frames=24` when it finishes. Close the Arduino Serial Monitor.
 2. From the repository root, run the following on Windows. Set the COM port to the receiver and replace the fixture, lux, distance, and session example values with the actual measurements and labels.
 
 ```powershell
@@ -50,7 +50,7 @@ Use `adc` for ADC counts and `time_us` for nominal receiver time in microseconds
 py wavesync_offline.py first-two-uno.csv --adc-column adc --time-column time_us --time-unit us --calibration 0 0.75 > decoded-first-two-uno.csv
 ```
 
-Install NumPy from `requirements.txt` for the offline decoder. Use the recorded calibration boundaries. The decoder presently supports 500 bps. Preserve 250 bps recordings for label checks and subsequent validation.
+Install NumPy from `requirements.txt` for the offline decoder. Use the recorded calibration boundaries. The decoder supports 250 and 500 bps; pass `--bit-rate 250` for 250 bps recordings. `time_us` is now the default time column.
 
 ### First-capture intake
 
@@ -63,7 +63,7 @@ python wavesync_pilot_intake.py first-two-uno.csv --calibration 0 0.75 > first-t
 
 Use `.venv/bin/python` on macOS if you followed the Mac guide, or `py` on Windows. Use the actual designated LED-off bounds. If the logger requested a duration other than 20 seconds, pass it as `--seconds`.
 
-The intake accepts the original 500 bps, 10-bit raw signal CSV and checks the row count, unchanged settings, contiguous sample indices, nominal timestamp cadence, and ADC range. A failed integrity check reports an error and preserves the input. The report records calibration swing and candidate flicker frequencies, ADC rail counts, and how many samples reach the Phase 1 amplifier-ceiling reference. Sample timestamps come from the counter and nominal sample rate, so these checks do not estimate the actual oscillator error.
+The intake accepts the original 250 or 500 bps, 10-bit raw signal or LED-off CSV, reads the bit rate from the CSV, and checks the row count, unchanged settings, contiguous sample indices, nominal timestamp cadence, and ADC range. A failed integrity check reports an error and preserves the input. The report records the flicker peak-to-peak range and frequencies (the calibration window for signal runs, the whole file for LED-off runs), the decoder's median LED swing, a check that the LED stayed off through the calibration window, ADC rail counts, and how many samples reach the Phase 1 amplifier-ceiling reference. Sample timestamps come from the counter and nominal sample rate, so these checks do not estimate the actual oscillator error.
 
 After confirming the separate note documents one transmitter reset and frames 0–23 sent in full, use the frame scores. The intake compares recovered payloads with the expected PRBS sequence. It matches by frame number before checking payloads. An independent transmitter timing trace is unavailable for this procedure. The report counts missing or corrupt expected frames in FER, gives BER on matched payloads, and lists unexpected and duplicate frame numbers separately. Goodput includes the entire capture. A CSV can pass integrity checks and still have frame errors. Keep the original CSV and the capture note outside Git.
 

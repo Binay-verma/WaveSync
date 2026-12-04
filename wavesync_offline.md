@@ -10,7 +10,7 @@
 
 ## Decoder and reproduction
 
-The decoder reads one receiver ADC column and, by default, a monotonic timestamp column. The defaults are `adc` and `t_us`. Set the column names and timestamp unit to match the logger. If the CSV has no timestamps, supply its measured cadence with `--sample-hz`. The calibration bounds and returned start times are seconds relative to the first logged sample. Supply a designated LED-off interval of at least 0.2 s before the frames of interest.
+The decoder reads one receiver ADC column and, by default, a monotonic timestamp column. The defaults are `adc` and `time_us`, matching `hardware/wavesync_log.py` (the default was `t_us` until the Phase 2 pilot preparation). `--bit-rate` selects 250 or 500 bps; the default is 500, which every result on this page uses. Set the column names and timestamp unit to match the logger. If the CSV has no timestamps, supply its measured cadence with `--sample-hz`. The calibration bounds and returned start times are seconds relative to the first logged sample. Supply a designated LED-off interval of at least 0.2 s before the frames of interest.
 
 ```sh
 python wavesync_offline.py capture.csv --adc-column adc_raw --time-column micros \

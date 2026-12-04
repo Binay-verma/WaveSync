@@ -1,4 +1,4 @@
-"""Acquire and decode 500 bps no-pause OOK frames from a raw ADC CSV."""
+"""Acquire and decode 250 or 500 bps no-pause OOK frames from a raw ADC CSV."""
 
 import argparse
 import csv
@@ -11,7 +11,8 @@ import numpy as np
 from wavesync_baselines import fit_idle_tones, tone_design
 from wavesync_synth import FRAME_BITS, PAYLOAD_START, PREAMBLE
 
-BIT_RATE = 500
+BIT_RATE = 500  # Default; the Phase 1 synthetic experiment uses this rate.
+BIT_RATES = (250, 500)
 CLOCK_TOLERANCE = 0.002
 IDLE_CHECK_BITS = 3
 PREAMBLE_OFF = PREAMBLE == 0
@@ -32,9 +33,12 @@ class Frame:
     number: int
     payload: np.ndarray
     score: float
+    # High minus low level of the two-level fit after flicker removal, in ADC counts.
+    swing_adc: float = float("nan")
 
 
-def load_capture(path, *, adc_column="adc", time_column="t_us", time_unit="us", sample_hz=None):
+def load_capture(path, *, adc_column="adc", time_column="time_us", time_unit="us", sample_hz=None,
+                 bit_rate=BIT_RATE):
     """Read named columns and put timestamped samples on a uniform time grid."""
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
@@ -55,7 +59,7 @@ def load_capture(path, *, adc_column="adc", time_column="t_us", time_unit="us", 
     if len(adc) < 2 or not np.all(np.isfinite(adc) & (adc >= 0) & (adc <= 1023)):
         raise ValueError("expected at least two finite 10-bit ADC samples")
     if sample_hz is not None:
-        if not np.isfinite(sample_hz) or sample_hz < 4 * BIT_RATE:
+        if not np.isfinite(sample_hz) or sample_hz < 4 * bit_rate:
             raise ValueError("sample rate must be at least four samples per bit")
         return Capture(adc, sample_hz, len(adc) / sample_hz)
 
@@ -70,7 +74,7 @@ def load_capture(path, *, adc_column="adc", time_column="t_us", time_unit="us", 
     # Endpoints estimate the long-run cadence even if timestamps are quantized.
     grid = np.linspace(0, time_s[-1], len(adc))
     sample_hz = (len(adc) - 1) / time_s[-1]
-    if sample_hz < 4 * BIT_RATE:
+    if sample_hz < 4 * bit_rate:
         raise ValueError("sample rate must be at least four samples per bit")
     return Capture(np.interp(grid, time_s, adc), sample_hz, time_s[-1] + 1 / sample_hz)
 
@@ -124,10 +128,10 @@ def refine(integral, start, period, sample_hz):
         return None
     number = int("".join(map(str, hard[best, PREAMBLE.size:PAYLOAD_START].astype(int))), 2)
     return Frame(float(starts[best] / sample_hz), number, hard[best, PAYLOAD_START:],
-                 float(cost[best]))
+                 float(cost[best]), float(high[best] - low[best]))
 
 
-def sequence(candidates):
+def sequence(candidates, bit_rate=BIT_RATE):
     """Prefer the longest time-feasible modulo frame-number progression."""
     lengths = [1] * len(candidates)
     scores = [frame.score for frame in candidates]
@@ -137,7 +141,7 @@ def sequence(candidates):
             advance = (frame.number - previous.number) % 65536
             elapsed = frame.start_s - previous.start_s
             # Missing frames need at least their own airtime. Gaps may be arbitrary.
-            if not 0 < advance <= (elapsed + 0.001) * BIT_RATE / (FRAME_BITS * (1 - CLOCK_TOLERANCE)):
+            if not 0 < advance <= (elapsed + 0.001) * bit_rate / (FRAME_BITS * (1 - CLOCK_TOLERANCE)):
                 continue
             proposal = (lengths[j] + 1, -(scores[j] + frame.score))
             if proposal > (lengths[i], -scores[i]):
@@ -152,8 +156,10 @@ def sequence(candidates):
     return frames[::-1]
 
 
-def decode_capture(capture, calibration):
+def decode_capture(capture, calibration, bit_rate=BIT_RATE):
     """Return frames using only capture samples and an LED-off interval in seconds."""
+    if bit_rate not in BIT_RATES:
+        raise ValueError(f"bit rate must be one of {BIT_RATES}")
     begin, end = calibration
     if not 0 <= begin < end <= capture.duration_s:
         raise ValueError("calibration must lie inside the capture")
@@ -166,7 +172,7 @@ def decode_capture(capture, calibration):
     origin = time_s[np.searchsorted(time_s, begin)]
     corrected = capture.adc - tone_design(time_s - origin, tones) @ coefficients
     integral = np.r_[0.0, np.cumsum(corrected)]
-    period = sample_hz / BIT_RATE
+    period = sample_hz / bit_rate
     # The preamble is short enough to scan at the nominal period, then
     # refine the full frame over candidate start offsets and periods.
     offset = np.arange(-IDLE_CHECK_BITS, PREAMBLE.size)
@@ -183,12 +189,12 @@ def decode_capture(capture, calibration):
     # distinct preambles for frame-number consistency checks.
     candidates = []
     for start, _ in sorted(peaks, key=lambda peak: peak[1]):
-        if any(abs(start / sample_hz - frame.start_s) < 1 / BIT_RATE for frame in candidates):
+        if any(abs(start / sample_hz - frame.start_s) < 1 / bit_rate for frame in candidates):
             continue
         frame = refine(integral, start, period, sample_hz)
         if frame is not None:
             candidates.append(frame)
-    return sequence(sorted(candidates, key=lambda frame: frame.start_s))
+    return sequence(sorted(candidates, key=lambda frame: frame.start_s), bit_rate)
 
 
 def write_frames(file, frames):
@@ -203,7 +209,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
     parser.add_argument("--adc-column", default="adc")
-    parser.add_argument("--time-column", default="t_us")
+    parser.add_argument("--time-column", default="time_us")
+    parser.add_argument("--bit-rate", type=int, choices=BIT_RATES, default=BIT_RATE)
     parser.add_argument("--time-unit", choices=TIME_UNITS, default="us")
     parser.add_argument("--sample-hz", type=float, help="use a supplied cadence in place of timestamps")
     parser.add_argument("--calibration", type=float, nargs=2, required=True, metavar=("START_S", "END_S"),
@@ -211,8 +218,9 @@ def main():
     args = parser.parse_args()
     try:
         capture = load_capture(args.capture, adc_column=args.adc_column, time_column=args.time_column,
-                               time_unit=args.time_unit, sample_hz=args.sample_hz)
-        write_frames(sys.stdout, decode_capture(capture, args.calibration))
+                               time_unit=args.time_unit, sample_hz=args.sample_hz,
+                               bit_rate=args.bit_rate)
+        write_frames(sys.stdout, decode_capture(capture, args.calibration, args.bit_rate))
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 

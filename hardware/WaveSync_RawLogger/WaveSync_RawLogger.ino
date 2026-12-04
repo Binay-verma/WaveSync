@@ -3,6 +3,7 @@
 #include <util/atomic.h>
 #include <util/crc16.h>
 #include <string.h>
+#include <Wire.h>
 
 // WaveSync Phase 2: raw receiver for the two-Uno optical test.
 // LM358 pin 1 -> A0. The receiver circuit and this Uno share GND.
@@ -160,8 +161,111 @@ void sendBlock(uint8_t slot) {
   Serial.write(packet, sizeof(packet));
 }
 
+// Idle-only room sensors on the receiver Uno. 'L' and 'U' are answered only
+// when no capture is running, so they never touch the sample timing.
+// BH1750: SDA A4, SCL A5, address 0x23. HC-SR04: Trig D9, Echo D10.
+// Reply: 'W' 'R' 0xA5 0x5A, type, payload, CRC-16/XMODEM (little-endian).
+//   'L' payload: status (1 = ok), raw (uint16). lux = raw / 1.2.
+//   'U' payload: valid echoes (0-5), median echo us, median distance mm (uint16s).
+constexpr uint8_t BH1750_ADDRESS = 0x23;
+constexpr uint8_t BH1750_POWER_DOWN = 0x00;
+constexpr uint8_t BH1750_POWER_ON = 0x01;
+constexpr uint8_t BH1750_CONTINUOUS_HIGH_RES = 0x10;
+constexpr uint8_t SONAR_TRIG = 9;
+constexpr uint8_t SONAR_ECHO = 10;
+constexpr uint8_t SONAR_READINGS = 5;
+
+void sendReply(uint8_t type, const uint8_t* payload, uint8_t length) {
+  uint8_t packet[4 + 1 + 5 + 2];
+  uint8_t* out = packet;
+  *out++ = 'W';
+  *out++ = 'R';
+  *out++ = 0xA5;
+  *out++ = 0x5A;
+  *out++ = type;
+  memcpy(out, payload, length);
+  out += length;
+  uint16_t crc = 0xFFFF;
+  for (const uint8_t* byte = packet; byte != out; ++byte) {
+    crc = _crc_xmodem_update(crc, *byte);
+  }
+  append16(out, crc);
+  Serial.write(packet, out - packet);
+}
+
+bool bh1750Command(uint8_t command) {
+  Wire.beginTransmission(BH1750_ADDRESS);
+  Wire.write(command);
+  return Wire.endTransmission() == 0;
+}
+
+void replyLux() {
+  uint16_t raw = 0;
+  bool ok = bh1750Command(BH1750_POWER_ON) && bh1750Command(BH1750_CONTINUOUS_HIGH_RES);
+  if (ok) {
+    delay(200);  // Longer than the 180 ms maximum high-resolution measurement time.
+    ok = Wire.requestFrom(BH1750_ADDRESS, uint8_t(2)) == 2;
+    if (ok) {
+      raw = uint16_t(Wire.read()) << 8;
+      raw |= uint8_t(Wire.read());
+    }
+  }
+  bh1750Command(BH1750_POWER_DOWN);  // Keep the sensor quiet during captures.
+  uint8_t payload[3];
+  uint8_t* out = payload;
+  *out++ = ok ? 1 : 0;
+  append16(out, raw);
+  sendReply('L', payload, sizeof(payload));
+}
+
+uint16_t echoMicros() {
+  digitalWrite(SONAR_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(SONAR_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(SONAR_TRIG, LOW);
+  return pulseIn(SONAR_ECHO, HIGH, 30000UL);  // 0 when there is no echo.
+}
+
+void replyDistance() {
+  uint16_t echoes[SONAR_READINGS];
+  uint8_t valid = 0;
+  for (uint8_t i = 0; i < SONAR_READINGS; ++i) {
+    const uint16_t echo = echoMicros();
+    if (echo != 0) {
+      // Insertion sort keeps the valid echoes in order.
+      uint8_t j = valid++;
+      for (; j > 0 && echoes[j - 1] > echo; --j) {
+        echoes[j] = echoes[j - 1];
+      }
+      echoes[j] = echo;
+    }
+    delay(60);  // Let the previous ping die away.
+  }
+  uint16_t median = 0;
+  if (valid % 2) {
+    median = echoes[valid / 2];
+  } else if (valid) {
+    median = (uint32_t(echoes[valid / 2 - 1]) + echoes[valid / 2]) / 2;
+  }
+  // 343 m/s (about 20 C): distance in mm = echo us * 0.343 / 2.
+  const uint16_t millimetres = uint32_t(median) * 343UL / 2000UL;
+  uint8_t payload[5];
+  uint8_t* out = payload;
+  *out++ = valid;
+  append16(out, median);
+  append16(out, millimetres);
+  sendReply('U', payload, sizeof(payload));
+}
+
 void setup() {
   Serial.begin(SERIAL_BAUD);
+  pinMode(SONAR_TRIG, OUTPUT);
+  digitalWrite(SONAR_TRIG, LOW);
+  pinMode(SONAR_ECHO, INPUT);
+  Wire.begin();
+  Wire.setWireTimeout(25000, true);  // Do not hang if the BH1750 is missing.
+  bh1750Command(BH1750_POWER_DOWN);
 }
 
 void loop() {
@@ -171,6 +275,10 @@ void loop() {
       stopCapture();
     } else if (!running && (command == 'S' || command == 'D')) {
       startCapture(command == 'D');
+    } else if (!running && command == 'L') {
+      replyLux();
+    } else if (!running && command == 'U') {
+      replyDistance();
     }
   }
   if (running && readSlot != writeSlot) {

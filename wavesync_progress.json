@@ -39,7 +39,7 @@
         "wavesync_offline.md"
       ],
       "reproduce": [
-        "python -m unittest -v test_wavesync_offline",
+        "python -m unittest -v test_wavesync_offline test_wavesync_pilot_intake test_wavesync_log",
         "python wavesync_offline_experiment.py -o /tmp/wavesync-offline-check.csv",
         "cmp wavesync_offline.csv /tmp/wavesync-offline-check.csv"
       ],
@@ -48,7 +48,16 @@
         "Synthetic 500 bps OOK only; physical logger schema and link performance await Phase 2.",
         "At 25 ADC counts with late interference onset, 41 of 120 frames were missed and five matched frames were corrupt."
       ],
-      "evidence_commit": "8fb154179445f2c208ea196c512d98006c404f6c"
+      "evidence_commit": "8fb154179445f2c208ea196c512d98006c404f6c",
+      "revisions": [
+        {
+          "change": "Decoder bit rate is a parameter (250 or 500 bps, default 500); default time column is time_us to match the logger.",
+          "check": "wavesync_offline_experiment.py output is byte-identical to the committed wavesync_offline.csv (sha256 5fc95108...). 250 bps clean and one-bit-corrupted logger fixtures decode 24/24 and score one bit error respectively.",
+          "limitations": [
+            "250 bps decoding is verified on synthetic logger fixtures only."
+          ]
+        }
+      ]
     },
     {
       "id": 2,
@@ -66,14 +75,22 @@
         "hardware/WaveSync_PRBS_TX/WaveSync_PRBS_TX.ino",
         "hardware/wavesync_log.py",
         "wavesync_pilot_intake.py",
-        "test_wavesync_pilot_intake.py"
+        "test_wavesync_pilot_intake.py",
+        "test_wavesync_log.py"
       ],
       "blockers": [
         "The first physical two-Uno 500 bps capture with a designated LED-off calibration interval and separate transmitter truth is pending.",
         "The remaining pilot recordings and blocked-light controls are pending."
       ],
       "next_action": "Collect the first original 500 bps two-Uno CSV with a separate bench note. Run python wavesync_pilot_intake.py first-two-uno.csv --calibration 0 0.75, review the result, and then collect the full pilot matrix.",
-      "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified."
+      "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
+      "preparation": [
+        "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
+        "Transmitter BIT_RATE/FRAME_LIMIT and single-Uno BIT_RATE are set by build flags (WAVESYNC_BIT_RATE, WAVESYNC_FRAME_LIMIT); defaults unchanged. The transmitter reports its settings at start and its sent frame count at the end on USB serial.",
+        "Receiver sketches answer 'L' (BH1750, continuous high-resolution mode, lux = raw / 1.2) and 'U' (median of five HC-SR04 echoes) with CRC-checked replies, only when no capture runs.",
+        "Timer1 capture interrupts of both receiver sketches compile to the same 123/143 instructions as at 822fe7a; only RAM addresses differ. Sample packet code is unchanged.",
+        "Intake reads 250 or 500 bps from the CSV and accepts two-Uno LED-off captures (every detection counts as false)."
+      ]
     },
     {
       "id": 3,
