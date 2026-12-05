@@ -17,7 +17,10 @@ D  Once per condition (lamp, session, distance, rate): the same-session 10 cm si
    agree with the 10 cm recording's labels on at least D_MIN_AGREEMENT of its certain
    samples, and predict every switch within D_MAX_ERROR_SAMPLES. Needs an LED-off
    recording long enough for the whole burst (25 s from revision v3.3; 10 s LED-off
-   recordings only cover 500 bps).
+   recordings only cover 500 bps). With --ledoff-from S1=S2 (user decision 2026-12-05), a
+   condition whose own LED-off recording is too short uses the 25 s LED-off recording of
+   the same lamp, distance and rate from the named session (same room); the substitute
+   and both orientations are reported.
 
 Also reported, without a threshold: the same alignment on recordings with no LED light
 reaching A0 (LED-off, blocked-light controls), whose correlation must stay at noise level;
@@ -126,6 +129,17 @@ def check_abc(row, flicker):
     return result
 
 
+def burst_fits(strong_row, ledoff_row, crop_start_s=1.5):
+    """True if the LED-off recording covers the strong recording's whole burst."""
+    rate = int(strong_row["bit_rate_bps"])
+    offset = int(crop_start_s * RATE)
+    strong_size = int(float(strong_row["seconds"]) * RATE)
+    ledoff_size = int(float(ledoff_row["seconds"]) * RATE)
+    length = min(ledoff_size, strong_size - offset)
+    burst_end = int((float(strong_row["led_off_before_tx_start_s"]) + 0.05) * RATE) +         burst_template(BITS, RATE, 1 / rate).size
+    return offset + length >= burst_end
+
+
 def check_d(strong_row, ledoff_row, target_swing, flicker, crop_start_s=1.5):
     rate = int(strong_row["bit_rate_bps"])
     strong = load(strong_row["file"])
@@ -158,6 +172,8 @@ def check_d(strong_row, ledoff_row, target_swing, flicker, crop_start_s=1.5):
         "rule_payloads_reproduced": report["payloads_reproduced"],
         "rule_residual_rms_samples": report["residual_rms_samples"],
         "D_pass": bool(agreement >= D_MIN_AGREEMENT and error < D_MAX_ERROR_SAMPLES),
+        "ledoff_orientation": ledoff_row.get("orientation", ""),
+        "strong_orientation": strong_row.get("orientation", ""),
     }
 
 
@@ -184,6 +200,8 @@ def main():
     parser.add_argument("--no-light-extra", nargs=2, action="append", default=[], metavar=("KEY", "ATTEMPT"),
                         help="a recording known to have no LED light at A0")
     parser.add_argument("--flicker", choices=("idle", "burst"), default="idle")
+    parser.add_argument("--ledoff-from", nargs="*", default=[], metavar="SESSION=OTHER",
+                        help="use OTHER's same-lamp, same-room LED-off recording when SESSION's is too short")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -200,6 +218,8 @@ def main():
                               "B_range_ms": B_RANGE_MS, "C_max_samples": C_MAX_SAMPLES,
                               "D_min_agreement": D_MIN_AGREEMENT, "D_max_error_samples": D_MAX_ERROR_SAMPLES},
                "abc": [], "d": [], "no_light": []}
+    mapping = dict(item.split("=", 1) for item in args.ledoff_from)
+    results["ledoff_from"] = mapping
     swings = {}
     for row in signals:
         result = check_abc(row, args.flicker)
@@ -213,10 +233,20 @@ def main():
                   and row["lamp"] == lamp and row["ruler_distance_cm"] == "10" and row["bit_rate_bps"] == rate
                   and "check-" not in row["key"]]
         ledoff = [row for row in kept if row["capture"] == "led_off" and condition(row) == cond]
+        substitute = None
+        if strong and ledoff and not burst_fits(strong[-1], ledoff[-1]) and session in mapping:
+            other = (mapping[session], lamp, distance, rate)
+            room = ledoff[-1].get("room", "")
+            candidates = [row for row in kept if row["capture"] == "led_off" and condition(row) == other
+                          and row.get("room", "") == room and burst_fits(strong[-1], row)]
+            if candidates:
+                substitute = candidates[-1]
         if not strong or not ledoff:
             outcome = {"D_status": "not run: no 10 cm signal or no LED-off recording"}
         else:
-            outcome = check_d(strong[-1], ledoff[-1], swing, args.flicker)
+            outcome = check_d(strong[-1], substitute or ledoff[-1], swing, args.flicker)
+            if substitute:
+                outcome["ledoff_substituted_from_session"] = mapping[session]
         outcome = {"condition": "|".join(cond), **outcome}
         results["d"].append(outcome)
         print(json.dumps(outcome), flush=True)

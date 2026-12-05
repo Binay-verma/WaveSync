@@ -167,6 +167,13 @@
           "limitation": "E1 and E2 share the day (mains, lamp unit, room); the rebuild makes the geometry independent but day-to-day variation is not sampled.",
           "decided_by": "user, 2026-12-05",
           "superseded_wording": "First version (same day, before any recording): S2 and E2 both tonight, L1 20 then 10 cm (wrongly assumed one room), table lamp 10 then 20 cm, then L3 20 then 10 cm."
+        },
+        {
+          "version": "v3.6",
+          "date": "2026-12-06",
+          "status": "decided by the user",
+          "change": "Before any Phase 4 result: (1) timing fairness: report (a) bit decisions with identical timing for all receivers and (b) end-to-end with each receiver's own sync (ML with a sync front end such as the classical preamble search); (2) selection bias: try a constrained alignment using the transmitter start report and the stable clock (about -321 ppm) as priors, validate on check D and the strong recordings, re-run unchanged A-C, and report excluded recordings by condition in every result; (3) subtraction-only normalisation as an ablation; (4) revisit the CNN settings later. Phase 3 first.",
+          "note": "v3.5 is reserved for the L4 plan, decided after Phase 3."
         }
       ],
       "limitations": [
@@ -464,7 +471,8 @@
         "limitations": [
           "Phase 3 (classical benchmark on real interference) and the Phase 2 pilot (S2) are not complete; Phase 4 results must wait for them.",
           "Label cache (per-recording .npz) is kept outside Git in C:/Users/Binay/WaveSync_ml_cache.",
-          "With the approved label method both L3 20 cm 250 bps recordings are excluded; adopting --flicker burst would change the selection."
+          "With the approved label method both L3 20 cm 250 bps recordings are excluded; adopting --flicker burst would change the selection.",
+          "Protocol revision v3.6 applies: two evaluation levels (identical timing; end to end with a sync front end), constrained alignment for the excluded recordings, excluded recordings reported by condition, subtraction-only normalisation ablation, CNN settings to revisit. No Phase 4 result before Phase 3."
         ]
       }
     },

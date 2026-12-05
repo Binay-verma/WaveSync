@@ -178,6 +178,25 @@ With the burst method all 18 signal recordings pass A, B and C, and D passes for
 
 **Limitation.** E1 and E2 share the day: the same mains conditions, the same lamp unit and its warm-up state, and the same room. The rebuild makes the geometry independent, but day-to-day variation is not sampled between E1 and E2.
 
+## Protocol revision v3.6 (2026-12-06): evaluation rules before any Phase 4 result
+
+**Status.** Decided by the user on 2026-12-06. The number v3.5 stays reserved for the L4 plan, which is decided after Phase 3.
+
+**Order.** Phase 3 (classical benchmark, including the stronger classical receiver) comes first. No Phase 4 result is reported before it.
+
+**1. Timing fairness.** ML windows are placed with oracle timing from the label alignment, while the classical decoder finds its own timing. Results are therefore reported at two levels:
+- (a) *Bit decisions with identical timing:* every receiver, classical and ML, gets the same bit timing and decides the bits.
+- (b) *End to end:* each receiver does its own synchronisation. The ML receivers get a synchronisation front end (for example the classical preamble search).
+
+**2. Selection bias.** The recordings excluded by the label checks are the hard ones (L3, 20 cm, 250 bps in E1 and E2), so results on the remaining recordings are biased toward easy conditions.
+- A constrained alignment is tried: the transmitter's start report and the stable transmitter clock (about -321 ppm) are used as priors to narrow the search.
+- It is validated on the semi-synthetic test (check D) and the strong recordings, then the unchanged A-C checks are re-run.
+- Every result reports the excluded recordings by condition.
+
+**3. Ablation.** Subtraction-only window normalisation (running mean subtracted, no division by the running standard deviation) is added as an ablation of the Phase 4 pipeline.
+
+**4. CNN settings.** The tiny CNN's settings are revisited later (its training loss stayed higher than the MLP's in the pipeline check).
+
 ## What to provide
 
 Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.
