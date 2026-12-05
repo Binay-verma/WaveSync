@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "Record L3 session E1 at 10 and 20 cm (12 recordings). S2 (24 recordings) is not recorded yet and follows later; then E2 on another day.",
+      "next_action": "Record L3 session E1 at 20 cm (6 recordings). The user is reviewing a proposed label-validation method for weak recordings (no rule changed). S2 (24 recordings) is not recorded yet; then E2 on another day.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -218,7 +218,16 @@
       ],
       "expansion_L3": {
         "data": "C:/Users/Binay/WaveSync_L3_data (outside Git), settings: lamp L3-Philips18W, distances 10 and 20 cm, sessions E1 and E2",
-        "thirty_cm_test": "E1 30 cm 500 bps signal, 2026-12-05. Attempt 1 rejected as a setup fault: no LED light reached A0 (whole-burst r 0.042, LED on-minus-off 1.3 counts). The LED was re-aimed with a slow-blink live check (steady jump about 45 counts). Attempt 2: LED swing 48.6 counts, no clipping (ADC 5-161), decoder 5/24 frames; label alignment 3/24 payloads reproduced and crossing residual 1.58 samples RMS (switches 1676/1912, r 0.595, start 2.538 s, clock -320 ppm). The rule needs 24/24 and below 0.5, so 30 cm is excluded from E1 and E2 (protocol v3 decision 1). Both attempts stay in the metadata as rejected with the reason."
+        "thirty_cm_test": "E1 30 cm 500 bps signal, 2026-12-05. Attempt 1 rejected as a setup fault: no LED light reached A0 (whole-burst r 0.042, LED on-minus-off 1.3 counts). The LED was re-aimed with a slow-blink live check (steady jump about 45 counts). Attempt 2: LED swing 48.6 counts, no clipping (ADC 5-161), decoder 5/24 frames; label alignment 3/24 payloads reproduced and crossing residual 1.58 samples RMS (switches 1676/1912, r 0.595, start 2.538 s, clock -320 ppm). The rule needs 24/24 and below 0.5, so 30 cm is excluded from E1 and E2 (protocol v3 decision 1). Both attempts stay in the metadata as rejected with the reason.",
+        "kept_recordings": [
+          "E1|L3-Philips18W|10cm|500bps|two_uno|signal attempt 2: 24/24, BER 0, swing 154.6 counts, L3 flicker 93 counts p-p, calibration check pass, 24.2 lx (attempt 1 failed only because its intake subprocess was stopped by an interrupted tool call; its file passes the intake by hand)",
+          "E1|L3-Philips18W|10cm|500bps|two_uno|led_off attempt 1: 0 false detections, flicker 96 counts p-p",
+          "E1|L3-Philips18W|10cm|500bps|two_uno|blocked_light attempt 2: 0 frames, r 0.030; the barrier shaded the sensors by about 17% (attempt 1, 28% shading, rejected by the user)",
+          "E1|L3-Philips18W|10cm|250bps|two_uno|signal attempt 1: 24/24, BER 0, swing 151.6 counts, calibration check pass",
+          "E1|L3-Philips18W|10cm|250bps|two_uno|led_off attempt 1: 0 false detections, flicker 97 counts p-p",
+          "E1|L3-Philips18W|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.023; barrier shading about 18%"
+        ],
+        "lamp_position": "not yet recorded (the user's message contained a template placeholder)"
       }
     },
     {
