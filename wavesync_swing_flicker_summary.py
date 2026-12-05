@@ -18,7 +18,7 @@ import csv
 import json
 from pathlib import Path
 
-COLUMNS = ("session", "lamp", "room", "ruler_distance_cm", "bit_rate_bps", "attempt", "status", "check",
+COLUMNS = ("session", "lamp", "room", "orientation", "ruler_distance_cm", "bit_rate_bps", "attempt", "status", "check",
            "led_swing_adc", "flicker_peak_to_peak_adc", "swing_to_flicker_ratio",
            "correct_frames", "missed_frames", "corrupt_frames", "matched_ber", "fer", "goodput_bps")
 
@@ -28,6 +28,7 @@ def summary_row(row):
     score = report["score"]
     return {
         "session": row["session"], "lamp": row["lamp"], "room": row.get("room", ""),
+        "orientation": row.get("orientation", ""),
         "ruler_distance_cm": f"{float(row['ruler_distance_cm']):g}", "bit_rate_bps": row["bit_rate_bps"],
         "attempt": row["attempt"], "status": row["status"],
         "check": row["key"].split("|")[6] if row["key"].count("|") >= 6 else "",
@@ -67,7 +68,8 @@ def main():
              "Ratio = LED swing (median over decoded frames) / lamp flicker peak-to-peak in the 0-0.75 s "
              "LED-off calibration window of the same recording. Frames are out of 24. "
              "L1-CFL is a lamp ID only: L1 is a tube light (room A); lamp and room are confounded "
-             "(L1 and L2 in room A, L3 in room B).", "",
+             "(L1 and L2 in room A, L3 in room B). The receiver's orientation is in the CSV; it changes "
+             "the lamp light at the sensor (L3 about 2.5x after the table was turned).", "",
              "## By recording, ordered by ratio", "",
              "| Ratio | Lamp | Room | Session | Distance (cm) | Rate (bps) | Swing | Flicker p-p | Correct | Missed | Corrupt | BER (matched) | Status |",
              "| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]

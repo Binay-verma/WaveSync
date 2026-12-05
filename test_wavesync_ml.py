@@ -15,7 +15,7 @@ from wavesync_ml import (
 
 def fake_recording(session, number, rate=500):
     return Recording(recording_id=f"{session}|L|10cm|{rate}bps|two_uno|signal#{number}", session=session,
-                     lamp="L", room="A", distance_cm=10.0, bit_rate=rate, file=f"{session}_{number}.csv")
+                     lamp="L", room="A", orientation="", distance_cm=10.0, bit_rate=rate, file=f"{session}_{number}.csv")
 
 
 def fake_data(rate=500, seed=0):

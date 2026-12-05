@@ -174,7 +174,8 @@
         "Single-Uno capture (open firmware fault, root cause not found). With the committed sketch, which starts ADC conversions automatically from Timer1 compare B, the board sent no sample packets. With conversions started from a compare B interrupt it dropped 3-8 sample blocks per 60 s, or produced shifted labels, only while transmitting. A diagnostic build measured a shortest gap of 56 us between sampling interrupts (expected about 250 us), also with D3 never driven high. The unfinished rework is kept in git stash, not committed.",
         "Raw logger timing: one 60 s diagnostic run on the receiver Uno gave exactly the expected number of sampling interrupts (239,563), no gap over 260 us and no dropped blocks. This is one run, not a long-term guarantee.",
         "Offline labels are validated on one strong recording (10 cm, 500 bps, swing about 168 counts) only.",
-        "Lamp and room are confounded: L1 and L2 recordings are all from room A, L3 recordings all from room B, so differences between S1 and E1/E2 can come from the lamp or the room."
+        "Lamp and room are confounded: L1 and L2 recordings are all from room A, L3 recordings all from room B, so differences between S1 and E1/E2 can come from the lamp or the room.",
+        "Receiver orientation changes the lamp interference at the sensor (L3 about 2.5x). E1/E2 orientation details (lamp faced, angle, photo) and S1's orientation are not recorded."
       ],
       "label_method_check": {
         "recording": "S1_L1-CFL_10cm_500bps_two_uno_signal_a5.csv (outside Git)",
@@ -360,8 +361,19 @@
         },
         "findings": [
           "With both lamps on, mean level and flicker are close to the two lamps added (mean 9.1 + 18.6 + 47.2 = 74.9 vs 79; 100 Hz parts add partly in step).",
-          "L3 alone gave 10.8 lx and 44 counts p-p, while every E1/E2 LED-off recording and the 19:45 L3 check gave 21.7-30.8 lx and 90-122 counts p-p. Cause not known; asked the user whether the sensor or bench was turned or moved, or L3 changed."
+          "L3 alone gave 10.8 lx and 44 counts p-p versus 21.7-30.8 lx and 90-122 counts p-p in E1/E2. Cause (user, 2026-12-05): the table was turned after E2 so the receiver faces L4 with its back to L3."
         ]
+      },
+      "orientation": {
+        "date": "2026-12-05",
+        "cause_of_L3_drop": "After E2 the user turned the table so the receiver faces the L4 tube light with its back to L3. L3 did not change; L4 was off during E1 and E2.",
+        "recorded": {
+          "S1": "not recorded (room A)",
+          "E1, E2": "original orientation (before turning); facing lamp, angle and photo reference not given",
+          "room B checks 2026-12-05 (all off, L4 alone, L3 alone, L3+L4)": "turned toward L4 (window faces L4, back to L3); angle and photo reference not given"
+        },
+        "finding": "Orientation changed L3's interference at the sensor by about 2.5x (L3 alone at 10 cm: 10.8 lx and 43-44 counts p-p turned away, vs 21.7-30.8 lx and 90-122 counts p-p in E1/E2).",
+        "rule": "Orientation (lamp faced, rough angle, photo reference) is a field of every recording; it must stay fixed within each lamp's sessions and be reported in every result. wavesync_pilot_run.py refuses settings without it; neither settings file has one yet, so it must be entered before the next session."
       }
     },
     {

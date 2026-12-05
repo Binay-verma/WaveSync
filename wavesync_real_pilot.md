@@ -23,6 +23,19 @@
 
 **Limitation.** Lamp and room are confounded: every L1 and L2 recording is from room A and every L3 recording from room B. A difference between L1/L2 and L3 results (flicker, background, decoder errors) can come from the lamp or from the room (other light sources, surfaces, distances to the lamp). Comparisons between S1 and E1/E2 must say so. Comparing L4 (room B tube light) with L1 (room A tube light) and with L3 (room B) can partly separate lamp type from room.
 
+## Receiver orientation (recorded 2026-12-05)
+
+**What happened.** After E2 the user turned the table so the receiver window faces the L4 tube light, with its back to L3. The Philips bulb (L3) did not change, and L4 was off during E1 and E2.
+
+**Orientations.**
+- S1 (room A): not recorded.
+- E1 and E2 (room B): the original orientation, before the table was turned. The lamp it faced, the angle and a photo reference have not been given.
+- Tonight's room B checks (all lamps off, L4 alone, L3 alone, L3 + L4): turned toward L4, window facing L4 and back to L3. Angle and photo reference not given.
+
+**Effect.** With the receiver turned away, L3 alone gave 10.8 lx and 43-44 counts of flicker peak-to-peak at the 10 cm position, against 21.7-30.8 lx and 90-122 counts in E1 and E2: orientation changed L3's interference at the sensor by about 2.5 times.
+
+**Rule.** Every recording now carries an `orientation` field (the lamp the receiver window faces, the rough angle and a photo reference). The pilot script refuses settings without one. Orientation must stay fixed within each lamp's sessions and be reported with every result.
+
 ## Protocol revision v2 (2026-12-05)
 
 This revision replaces the single-Uno recordings. The v1 text below is kept unchanged for the record. Where it conflicts with this section, this section applies to recordings tagged `plan_version` v2 in the metadata.

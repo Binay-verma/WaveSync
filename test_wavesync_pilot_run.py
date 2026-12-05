@@ -148,11 +148,13 @@ class SingleQuickLookTests(unittest.TestCase):
 class RoomTests(unittest.TestCase):
     def test_every_planned_recording_carries_the_room(self):
         config = {"lamps": [{"id": "L1", "description": "tube light"}], "distances_cm": [10.0],
-                  "sessions": ["S2"], "room": "A"}
+                  "sessions": ["S2"], "room": "A", "orientation": "faces L1, about 0 degrees, photo P1"}
         plan = build_plan(config)
         self.assertTrue(plan)
         self.assertTrue(all(item["room"] == "A" for item in plan))
+        self.assertTrue(all(item["orientation"] == config["orientation"] for item in plan))
         self.assertIn("room", FIELDS)
+        self.assertIn("orientation", FIELDS)
 
 
 class SwingToFlickerTests(unittest.TestCase):
