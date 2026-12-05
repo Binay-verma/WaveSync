@@ -83,11 +83,11 @@
         "test_wavesync_labels.py"
       ],
       "blockers": [
-        "The L2-table lamp must be recharged before further L2-table recordings, and its battery behaviour needs a recorded procedure (charge state, lux limit). The user to decide whether to redo the S1 L2-table 20 cm set (recordings 19-23) at full charge.",
+        "The L2-table lamp is battery powered; its type and a charging procedure (start each L2-table block fully charged, stop if lux falls more than about 10%) must be recorded before S2.",
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
-        "25 of the 48 plan v2 recordings are pending: S1 L2-table 20 cm 250 bps blocked-light (recording 24), and all of S2."
+        "24 of the 48 plan v2 recordings are pending: all of S2 (another day, setup rebuilt)."
       ],
-      "next_action": "Recharge the L2-table lamp and confirm its type; decide whether to redo the S1 L2-table 20 cm recordings at full charge; then record S1 L2-table 20 cm 250 bps blocked-light (recording 24), placing the barrier only at the script's prompt.",
+      "next_action": "Record the L2-table lamp type and charging procedure, then run S2 on another day with the setup rebuilt (24 recordings), placing the blocked-light barrier only at the script's prompt.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -163,11 +163,12 @@
           "S1|L2-table|10cm|250bps|two_uno|signal attempt 4: 24/24, BER 0, swing 165.7 counts, 19.2 lx (attempt 1 swing 82.7 and attempt 3 BER 4.2% were rejected by the user)",
           "S1|L2-table|10cm|250bps|two_uno|led_off attempt 1: 0 false detections, ADC 32-42, 19.2 lx",
           "S1|L2-table|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.030, 17.5 lx",
-          "S1|L2-table|20cm|500bps|two_uno|signal attempt 4: 24/24, BER 0, swing 68.9 counts, 14.2 lx, HC-SR04 23.6 cm (card further behind the LED; ruler 20 cm); attempts 1-3 also 24/24, rejected by the user",
-          "S1|L2-table|20cm|500bps|two_uno|led_off attempt 1: 0 false detections, 13.3 lx",
-          "S1|L2-table|20cm|500bps|two_uno|blocked_light attempt 2: 0 frames, r 0.023, 11.7 lx (attempt 1 failed: barrier was in place during the distance reading)",
-          "S1|L2-table|20cm|250bps|two_uno|signal attempt 1: 24/24, BER 0, swing 71.3 counts, 10.0 lx",
-          "S1|L2-table|20cm|250bps|two_uno|led_off attempt 1: 0 false detections, 5.0 lx"
+          "S1|L2-table|20cm|500bps|two_uno|signal attempt 5: 24/24, BER 0, swing 75.7 counts, 25.0 lx (lamp recharged; HC-SR04 24.6 cm, card further behind the LED, ruler 20 cm)",
+          "S1|L2-table|20cm|500bps|two_uno|led_off attempt 2: 0 false detections, 25.0-24.2 lx",
+          "S1|L2-table|20cm|500bps|two_uno|blocked_light attempt 3: 0 frames, r 0.026, 24.2 lx",
+          "S1|L2-table|20cm|250bps|two_uno|signal attempt 2: 24/24, BER 0, swing 75.7 counts, 25.0 lx",
+          "S1|L2-table|20cm|250bps|two_uno|led_off attempt 2: 0 false detections, ADC 36-49, 25.0 lx",
+          "S1|L2-table|20cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.017, 24.2 lx"
         ],
         "metadata": "C:/Users/Binay/WaveSync_pilot_data/pilot_metadata.csv (outside Git; failed, invalid and rejected attempts kept)",
         "room_light": "Lux fell during S1 at 10 cm (27.5 -> 17.5 -> 15.0 lx); the user reported laptop screen auto-dimming as the likely cause and turned the screen away from the bench at about 01:20; nothing else changed. 20 cm 500 bps signal attempt 1 is invalid: the background stepped down mid-recording (37.5 -> 7.5 lx). A 60 s idle check then showed steady light (38.3-39.2 lx). An extra 10 cm 500 bps signal check under the final room light is planned after the 20 cm recordings. The cause of the step during 20 cm 500 bps attempt 1 (about 01:22) is unexplained.",
@@ -191,7 +192,9 @@
           "status": "Observed receiver limitation; the decoder and its evaluation are unchanged. Relevant for Phase 3 (changing interference) and for choosing harder conditions."
         },
         "The L2-table lamp is battery powered and discharged during the 2026-12-05 evening recordings (user report): lux at the BH1750 fell steadily from 21.7 to 5.0 lx between 18:34 and 19:09 with the setup otherwise unchanged. The L2-table 10 cm recordings were at 16.7-20.8 lx and the 20 cm recordings at 14.2-5.0 lx, so for this lamp the distance comparison is mixed with lamp brightness. Each metadata row carries its lux and a note.",
-        "Procedure error, corrected: for S1 L2-table 10 cm blocked-light recordings (15 and 18) the barrier was placed before the HC-SR04 reading, against the script procedure, so their distance readings (about 240 cm) measured the barrier path. The controls themselves are unaffected; the metadata notes say so."
+        "Procedure error, corrected: for S1 L2-table 10 cm blocked-light recordings (15 and 18) the barrier was placed before the HC-SR04 reading, against the script procedure, so their distance readings (about 240 cm) measured the barrier path. The controls themselves are unaffected; the metadata notes say so.",
+        "The S1 L2-table 20 cm set recorded on a discharging lamp (14.2-5.0 lx) was redone by the user's decision after recharging (24.2-25.0 lx); the earlier attempts stay in the metadata as rejected_by_user with the reason. The L2-table 10 cm set was recorded at 16.7-20.8 lx, so the two distances still differ by about 4-8 lx in room light for this lamp.",
+        "S1 is complete: all 24 recordings kept. The two S1 L1-CFL 10 cm 500 bps signal and LED-off recordings carry plan_version v1 because they were recorded before plan v2 was decided; they use the same two-Uno setup."
       ]
     },
     {
