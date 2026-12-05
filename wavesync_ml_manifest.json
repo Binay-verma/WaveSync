@@ -1,0 +1,276 @@
+{
+ "label_method": "wavesync_labels.py default (--flicker idle)",
+ "label_checks": "A, B and C pass (wavesync_label_validation_idle.json)",
+ "selected": [
+  {
+   "recording_id": "S1|L1-CFL|10cm|500bps|two_uno|signal#5",
+   "session": "S1",
+   "lamp": "L1-CFL",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "S1_L1-CFL_10cm_500bps_two_uno_signal_a5.csv",
+   "led_off_files": [
+    "S1_L1-CFL_10cm_500bps_two_uno_led_off_a2.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L1-CFL_10cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L1-CFL|10cm|250bps|two_uno|signal#1",
+   "session": "S1",
+   "lamp": "L1-CFL",
+   "distance_cm": 10.0,
+   "bit_rate": 250,
+   "file": "S1_L1-CFL_10cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S1_L1-CFL_10cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L1-CFL_10cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L1-CFL|20cm|500bps|two_uno|signal#2",
+   "session": "S1",
+   "lamp": "L1-CFL",
+   "distance_cm": 20.0,
+   "bit_rate": 500,
+   "file": "S1_L1-CFL_20cm_500bps_two_uno_signal_a2.csv",
+   "led_off_files": [
+    "S1_L1-CFL_20cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L1-CFL_20cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L1-CFL|20cm|250bps|two_uno|signal#1",
+   "session": "S1",
+   "lamp": "L1-CFL",
+   "distance_cm": 20.0,
+   "bit_rate": 250,
+   "file": "S1_L1-CFL_20cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S1_L1-CFL_20cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L1-CFL_20cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2",
+   "session": "S1",
+   "lamp": "L1-CFL",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "S1_L1-CFL_10cm_500bps_two_uno_signal_check-light-stability_a2.csv",
+   "led_off_files": [
+    "S1_L1-CFL_10cm_500bps_two_uno_led_off_a2.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L1-CFL_10cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L2-table|10cm|500bps|two_uno|signal#4",
+   "session": "S1",
+   "lamp": "L2-table",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "S1_L2-table_10cm_500bps_two_uno_signal_a4.csv",
+   "led_off_files": [
+    "S1_L2-table_10cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L2-table_10cm_500bps_two_uno_blocked_light_a2.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L2-table|10cm|250bps|two_uno|signal#4",
+   "session": "S1",
+   "lamp": "L2-table",
+   "distance_cm": 10.0,
+   "bit_rate": 250,
+   "file": "S1_L2-table_10cm_250bps_two_uno_signal_a4.csv",
+   "led_off_files": [
+    "S1_L2-table_10cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L2-table_10cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L2-table|20cm|500bps|two_uno|signal#5",
+   "session": "S1",
+   "lamp": "L2-table",
+   "distance_cm": 20.0,
+   "bit_rate": 500,
+   "file": "S1_L2-table_20cm_500bps_two_uno_signal_a5.csv",
+   "led_off_files": [
+    "S1_L2-table_20cm_500bps_two_uno_led_off_a2.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L2-table_20cm_500bps_two_uno_blocked_light_a3.csv"
+   ]
+  },
+  {
+   "recording_id": "S1|L2-table|20cm|250bps|two_uno|signal#2",
+   "session": "S1",
+   "lamp": "L2-table",
+   "distance_cm": 20.0,
+   "bit_rate": 250,
+   "file": "S1_L2-table_20cm_250bps_two_uno_signal_a2.csv",
+   "led_off_files": [
+    "S1_L2-table_20cm_250bps_two_uno_led_off_a2.csv"
+   ],
+   "blocked_light_files": [
+    "S1_L2-table_20cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|10cm|500bps|two_uno|signal#2",
+   "session": "E1",
+   "lamp": "L3-Philips18W",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "E1_L3-Philips18W_10cm_500bps_two_uno_signal_a2.csv",
+   "led_off_files": [
+    "E1_L3-Philips18W_10cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E1_L3-Philips18W_10cm_500bps_two_uno_blocked_light_a2.csv"
+   ]
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|10cm|250bps|two_uno|signal#1",
+   "session": "E1",
+   "lamp": "L3-Philips18W",
+   "distance_cm": 10.0,
+   "bit_rate": 250,
+   "file": "E1_L3-Philips18W_10cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E1_L3-Philips18W_10cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E1_L3-Philips18W_10cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|20cm|500bps|two_uno|signal#1",
+   "session": "E1",
+   "lamp": "L3-Philips18W",
+   "distance_cm": 20.0,
+   "bit_rate": 500,
+   "file": "E1_L3-Philips18W_20cm_500bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E1_L3-Philips18W_20cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E1_L3-Philips18W_20cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1",
+   "session": "E2",
+   "lamp": "L3-Philips18W",
+   "distance_cm": 20.0,
+   "bit_rate": 500,
+   "file": "E2_L3-Philips18W_20cm_500bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E2_L3-Philips18W_20cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E2_L3-Philips18W_20cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1",
+   "session": "E2",
+   "lamp": "L3-Philips18W",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "E2_L3-Philips18W_10cm_500bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E2_L3-Philips18W_10cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E2_L3-Philips18W_10cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1",
+   "session": "E2",
+   "lamp": "L3-Philips18W",
+   "distance_cm": 10.0,
+   "bit_rate": 250,
+   "file": "E2_L3-Philips18W_10cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E2_L3-Philips18W_10cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E2_L3-Philips18W_10cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "recording_id": "E1|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "reason": "labels pending"
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "reason": "label check(s) AC failed"
+  }
+ ],
+ "model_sizes": {
+  "500": {
+   "mlp": {
+    "window_samples": 12,
+    "parameters": 684,
+    "uno_memory_estimate": {
+     "flash_int8_bytes": 816,
+     "flash_float32_bytes": 2736,
+     "sram_sample_ring_bytes": 184,
+     "sram_activation_bytes_int8": 32,
+     "sram_total_bytes_int8": 216
+    }
+   },
+   "cnn": {
+    "window_samples": 12,
+    "parameters": 385,
+    "uno_memory_estimate": {
+     "flash_int8_bytes": 436,
+     "flash_float32_bytes": 1540,
+     "sram_sample_ring_bytes": 184,
+     "sram_activation_bytes_int8": 192,
+     "sram_total_bytes_int8": 376
+    }
+   }
+  },
+  "250": {
+   "mlp": {
+    "window_samples": 24,
+    "parameters": 1080,
+    "uno_memory_estimate": {
+     "flash_int8_bytes": 1248,
+     "flash_float32_bytes": 4320,
+     "sram_sample_ring_bytes": 208,
+     "sram_activation_bytes_int8": 40,
+     "sram_total_bytes_int8": 248
+    }
+   },
+   "cnn": {
+    "window_samples": 24,
+    "parameters": 673,
+    "uno_memory_estimate": {
+     "flash_int8_bytes": 724,
+     "flash_float32_bytes": 2692,
+     "sram_sample_ring_bytes": 208,
+     "sram_activation_bytes_int8": 384,
+     "sram_total_bytes_int8": 592
+    }
+   }
+  }
+ }
+}

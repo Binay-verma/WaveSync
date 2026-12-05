@@ -1,0 +1,234 @@
+{
+ "status": "PIPELINE CHECK ONLY - not a result; no tuning, one seed, fixed settings",
+ "train_sessions": [
+  "E1"
+ ],
+ "test_sessions": [
+  "E2"
+ ],
+ "threads": 12,
+ "by_rate": {
+  "500": {
+   "window_samples": 12,
+   "train_recordings": [
+    "E1|L3-Philips18W|10cm|500bps|two_uno|signal#2",
+    "E1|L3-Philips18W|20cm|500bps|two_uno|signal#1"
+   ],
+   "test_recordings": [
+    "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1",
+    "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1"
+   ],
+   "train_windows": 8064,
+   "test_windows": 8064,
+   "models": {
+    "mlp": {
+     "parameters": 684,
+     "uno_memory_estimate": {
+      "flash_int8_bytes": 816,
+      "flash_float32_bytes": 2736,
+      "sram_sample_ring_bytes": 184,
+      "sram_activation_bytes_int8": 32,
+      "sram_total_bytes_int8": 216
+     },
+     "train_seconds": 1.7,
+     "loss_first_epoch": 0.4009,
+     "loss_last_epoch": 0.0165,
+     "test": {
+      "bits": 8064,
+      "bit_errors": 63,
+      "bit_error_rate": 0.0078125,
+      "certain_sample_agreement": 0.9898006775001227,
+      "per_recording": {
+       "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1": {
+        "bits": 4032,
+        "bit_errors": 15
+       },
+       "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1": {
+        "bits": 4032,
+        "bit_errors": 48
+       }
+      }
+     },
+     "shuffled_label_control": {
+      "train_seconds": 0.7,
+      "loss_first_epoch": 0.6902,
+      "loss_last_epoch": 0.6853,
+      "test": {
+       "bits": 8064,
+       "bit_errors": 3691,
+       "bit_error_rate": 0.45771329365079366,
+       "certain_sample_agreement": 0.5476704796504492,
+       "per_recording": {
+        "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1": {
+         "bits": 4032,
+         "bit_errors": 1842
+        },
+        "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1": {
+         "bits": 4032,
+         "bit_errors": 1849
+        }
+       }
+      }
+     }
+    },
+    "cnn": {
+     "parameters": 385,
+     "uno_memory_estimate": {
+      "flash_int8_bytes": 436,
+      "flash_float32_bytes": 1540,
+      "sram_sample_ring_bytes": 184,
+      "sram_activation_bytes_int8": 192,
+      "sram_total_bytes_int8": 376
+     },
+     "train_seconds": 1.8,
+     "loss_first_epoch": 0.3559,
+     "loss_last_epoch": 0.1307,
+     "test": {
+      "bits": 8064,
+      "bit_errors": 351,
+      "bit_error_rate": 0.04352678571428571,
+      "certain_sample_agreement": 0.9482178801119348,
+      "per_recording": {
+       "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1": {
+        "bits": 4032,
+        "bit_errors": 35
+       },
+       "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1": {
+        "bits": 4032,
+        "bit_errors": 316
+       }
+      }
+     },
+     "shuffled_label_control": {
+      "train_seconds": 2.0,
+      "loss_first_epoch": 0.6902,
+      "loss_last_epoch": 0.6878,
+      "test": {
+       "bits": 8064,
+       "bit_errors": 3680,
+       "bit_error_rate": 0.45634920634920634,
+       "certain_sample_agreement": 0.5485173548038687,
+       "per_recording": {
+        "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1": {
+         "bits": 4032,
+         "bit_errors": 1840
+        },
+        "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1": {
+         "bits": 4032,
+         "bit_errors": 1840
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "250": {
+   "window_samples": 24,
+   "train_recordings": [
+    "E1|L3-Philips18W|10cm|250bps|two_uno|signal#1"
+   ],
+   "test_recordings": [
+    "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1"
+   ],
+   "train_windows": 4032,
+   "test_windows": 4032,
+   "models": {
+    "mlp": {
+     "parameters": 1080,
+     "uno_memory_estimate": {
+      "flash_int8_bytes": 1248,
+      "flash_float32_bytes": 4320,
+      "sram_sample_ring_bytes": 208,
+      "sram_activation_bytes_int8": 40,
+      "sram_total_bytes_int8": 248
+     },
+     "train_seconds": 0.3,
+     "loss_first_epoch": 0.561,
+     "loss_last_epoch": 0.0115,
+     "test": {
+      "bits": 4032,
+      "bit_errors": 8,
+      "bit_error_rate": 0.001984126984126984,
+      "certain_sample_agreement": 0.9975539148582842,
+      "per_recording": {
+       "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1": {
+        "bits": 4032,
+        "bit_errors": 8
+       }
+      }
+     },
+     "shuffled_label_control": {
+      "train_seconds": 0.4,
+      "loss_first_epoch": 0.6926,
+      "loss_last_epoch": 0.6811,
+      "test": {
+       "bits": 4032,
+       "bit_errors": 1788,
+       "bit_error_rate": 0.44345238095238093,
+       "certain_sample_agreement": 0.556013105630484,
+       "per_recording": {
+        "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1": {
+         "bits": 4032,
+         "bit_errors": 1788
+        }
+       }
+      }
+     }
+    },
+    "cnn": {
+     "parameters": 673,
+     "uno_memory_estimate": {
+      "flash_int8_bytes": 724,
+      "flash_float32_bytes": 2692,
+      "sram_sample_ring_bytes": 208,
+      "sram_activation_bytes_int8": 384,
+      "sram_total_bytes_int8": 592
+     },
+     "train_seconds": 1.8,
+     "loss_first_epoch": 0.4642,
+     "loss_last_epoch": 0.1109,
+     "test": {
+      "bits": 4032,
+      "bit_errors": 118,
+      "bit_error_rate": 0.029265873015873016,
+      "certain_sample_agreement": 0.9693678328583291,
+      "per_recording": {
+       "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1": {
+        "bits": 4032,
+        "bit_errors": 118
+       }
+      }
+     },
+     "shuffled_label_control": {
+      "train_seconds": 1.8,
+      "loss_first_epoch": 0.6959,
+      "loss_last_epoch": 0.6882,
+      "test": {
+       "bits": 4032,
+       "bit_errors": 1840,
+       "bit_error_rate": 0.45634920634920634,
+       "certain_sample_agreement": 0.5468346760620273,
+       "per_recording": {
+        "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1": {
+         "bits": 4032,
+         "bit_errors": 1840
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "excluded_recordings": [
+  {
+   "recording_id": "E1|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "reason": "labels pending"
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "reason": "label check(s) AC failed"
+  }
+ ]
+}

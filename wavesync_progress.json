@@ -319,7 +319,39 @@
     {
       "id": 4,
       "name": "Learned receivers and held-out evaluation",
-      "status": "pending"
+      "status": "pending",
+      "pipeline_preparation": {
+        "date": "2026-12-05",
+        "status": "prepared; no final model trained, no result reported",
+        "code": [
+          "wavesync_ml.py",
+          "test_wavesync_ml.py"
+        ],
+        "data_rule": "Kept two-Uno signal recordings whose labels pass checks A, B and C (frozen thresholds) with the approved label method (--flicker idle; wavesync_label_validation_idle.json); labels 'pending' excluded. LED-off and blocked-light recordings of each condition are listed as metadata only. Manifest: wavesync_ml_manifest.json (15 selected; excluded: E1 L3 20 cm 250 bps, labels pending; E2 L3 20 cm 250 bps, checks A and C fail).",
+        "split_rule": "By whole session (e.g. train E1, test E2 and the reverse; train S1, test S2 when S2 exists); windows are made per recording after the split. Enforced by split_by_session/assert_disjoint and tested (test_wavesync_ml.SplitTests).",
+        "windows": "One per transmitted bit: 1.5 bit periods of raw samples centred on the bit centre from the label alignment (12 samples at 500 bps, 24 at 250 bps; one model per bit rate); normalised by the mean and standard deviation of the previous 20 ms (80 samples), so only past samples are used; per-sample LED targets, uncertain samples (within one sample of a switch) masked out of the loss; bit decision = output at the centre sample.",
+        "models": {
+          "500 bps": {
+            "TinyMLP": "684 parameters; estimated Uno: flash 816 B int8 weights+int32 biases, SRAM 216 B",
+            "TinyCNN": "385 parameters (kernel 5); flash 436 B, SRAM 376 B"
+          },
+          "250 bps": {
+            "TinyMLP": "1080 parameters; flash 1248 B, SRAM 248 B",
+            "TinyCNN": "673 parameters (kernel 9); flash 724 B, SRAM 592 B"
+          },
+          "note": "Memory figures are estimates from layer sizes (weights, an 80+window sample ring buffer, int8 activations), excluding code, runtime and the logger; Phase 5 measures them on the ATmega328P."
+        },
+        "pipeline_check": "wavesync_ml_pipeline_check.json: E1 -> E2, one seed, 30 epochs, fixed settings, no tuning; each model trains in under 3 s on the laptop CPU. Shuffled-label controls give test bit error rates of 0.44-0.46, so the pipeline can produce errors. This is a pipeline check, not a result.",
+        "reproduce": [
+          "python wavesync_ml.py manifest --out wavesync_ml_manifest.json",
+          "python wavesync_ml.py sanity --train E1 --test E2 --out wavesync_ml_pipeline_check.json"
+        ],
+        "limitations": [
+          "Phase 3 (classical benchmark on real interference) and the Phase 2 pilot (S2) are not complete; Phase 4 results must wait for them.",
+          "Label cache (per-recording .npz) is kept outside Git in C:/Users/Binay/WaveSync_ml_cache.",
+          "With the approved label method both L3 20 cm 250 bps recordings are excluded; adopting --flicker burst would change the selection."
+        ]
+      }
     },
     {
       "id": 5,
