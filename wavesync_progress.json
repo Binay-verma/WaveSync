@@ -83,10 +83,11 @@
         "test_wavesync_labels.py"
       ],
       "blockers": [
-        "Receiver BH1750 lux read stopped replying before S1 L2-table 10 cm 500 bps blocked-light (about 04:30, 2026-12-05). The lux read for the previous recording worked; the receiver sketch was unchanged. The HC-SR04 and sampling still work. Cause not yet found; next step is a diagnostic sketch (reset cause, supply voltage, I2C scan, step-by-step lux read).",
-        "34 of the 48 plan v2 recordings are pending: 10 of S1 L2-table, and all of S2."
+        "The L2-table lamp must be recharged before further L2-table recordings, and its battery behaviour needs a recorded procedure (charge state, lux limit). The user to decide whether to redo the S1 L2-table 20 cm set (recordings 19-23) at full charge.",
+        "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
+        "25 of the 48 plan v2 recordings are pending: S1 L2-table 20 cm 250 bps blocked-light (recording 24), and all of S2."
       ],
-      "next_action": "Diagnose the BH1750 lux read on the receiver, then continue S1 L2-table with the blocked-light control at 10 cm 500 bps (recording 15).",
+      "next_action": "Recharge the L2-table lamp and confirm its type; decide whether to redo the S1 L2-table 20 cm recordings at full charge; then record S1 L2-table 20 cm 250 bps blocked-light (recording 24), placing the barrier only at the script's prompt.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -157,7 +158,16 @@
           "S1|L1-CFL|20cm|250bps|two_uno|led_off attempt 1: 0 false detections, flicker 51 counts p-p",
           "S1|L1-CFL|20cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.022, on-minus-off 0.53 counts",
           "S1|L2-table|10cm|500bps|two_uno|signal attempt 4: 24/24, BER 0, swing 175.7 counts, flicker 8 counts p-p (noise only), 17.5 lx",
-          "S1|L2-table|10cm|500bps|two_uno|led_off attempt 1: 0 false detections, ADC 19-28"
+          "S1|L2-table|10cm|500bps|two_uno|led_off attempt 1: 0 false detections, ADC 19-28",
+          "S1|L2-table|10cm|500bps|two_uno|blocked_light attempt 2: 0 frames, r 0.022, on-minus-off 0.07 counts, 20.8 lx (18:31, about 14 h after recording 14; setup untouched overnight per the user)",
+          "S1|L2-table|10cm|250bps|two_uno|signal attempt 4: 24/24, BER 0, swing 165.7 counts, 19.2 lx (attempt 1 swing 82.7 and attempt 3 BER 4.2% were rejected by the user)",
+          "S1|L2-table|10cm|250bps|two_uno|led_off attempt 1: 0 false detections, ADC 32-42, 19.2 lx",
+          "S1|L2-table|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.030, 17.5 lx",
+          "S1|L2-table|20cm|500bps|two_uno|signal attempt 4: 24/24, BER 0, swing 68.9 counts, 14.2 lx, HC-SR04 23.6 cm (card further behind the LED; ruler 20 cm); attempts 1-3 also 24/24, rejected by the user",
+          "S1|L2-table|20cm|500bps|two_uno|led_off attempt 1: 0 false detections, 13.3 lx",
+          "S1|L2-table|20cm|500bps|two_uno|blocked_light attempt 2: 0 frames, r 0.023, 11.7 lx (attempt 1 failed: barrier was in place during the distance reading)",
+          "S1|L2-table|20cm|250bps|two_uno|signal attempt 1: 24/24, BER 0, swing 71.3 counts, 10.0 lx",
+          "S1|L2-table|20cm|250bps|two_uno|led_off attempt 1: 0 false detections, 5.0 lx"
         ],
         "metadata": "C:/Users/Binay/WaveSync_pilot_data/pilot_metadata.csv (outside Git; failed, invalid and rejected attempts kept)",
         "room_light": "Lux fell during S1 at 10 cm (27.5 -> 17.5 -> 15.0 lx); the user reported laptop screen auto-dimming as the likely cause and turned the screen away from the bench at about 01:20; nothing else changed. 20 cm 500 bps signal attempt 1 is invalid: the background stepped down mid-recording (37.5 -> 7.5 lx). A 60 s idle check then showed steady light (38.3-39.2 lx). An extra 10 cm 500 bps signal check under the final room light is planned after the 20 cm recordings. The cause of the step during 20 cm 500 bps attempt 1 (about 01:22) is unexplained.",
@@ -179,7 +189,9 @@
           "observation": "The offline decoder missed the last frame (23) of the 20 cm 250 bps signal recording. Its preamble cost was 0.227, above the 0.22 acceptance limit; frames 21-22 scored 0.19-0.20. Light was steady and the burst alignment found all switches.",
           "cause_evidence": "The preamble cost rises through every burst (20 cm 250 bps: 0.014 for frames 0-5, 0.196 for frames 18-23). On flicker-only recordings the residual after subtracting the tones fitted on 0-0.75 s grows from about 1.4 counts std to up to 19.5 counts after 18 s, because the 0.75 s window estimates the lamp frequency only to about +/-0.2 Hz and the phase error accumulates. Longer bursts (250 bps) and weaker swings (20 cm) are affected most.",
           "status": "Observed receiver limitation; the decoder and its evaluation are unchanged. Relevant for Phase 3 (changing interference) and for choosing harder conditions."
-        }
+        },
+        "The L2-table lamp is battery powered and discharged during the 2026-12-05 evening recordings (user report): lux at the BH1750 fell steadily from 21.7 to 5.0 lx between 18:34 and 19:09 with the setup otherwise unchanged. The L2-table 10 cm recordings were at 16.7-20.8 lx and the 20 cm recordings at 14.2-5.0 lx, so for this lamp the distance comparison is mixed with lamp brightness. Each metadata row carries its lux and a note.",
+        "Procedure error, corrected: for S1 L2-table 10 cm blocked-light recordings (15 and 18) the barrier was placed before the HC-SR04 reading, against the script procedure, so their distance readings (about 240 cm) measured the barrier path. The controls themselves are unaffected; the metadata notes say so."
       ]
     },
     {
