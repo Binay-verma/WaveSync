@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "Record the L2-table lamp type and charging procedure, then record S2 (24 recordings) on another day with the setup rebuilt, placing the blocked-light barrier only at the script's prompt. After the pilot is verified, record the L3 lamp position and start L3 session E1 (protocol revision v3).",
+      "next_action": "Record L3 session E1 now (protocol revision v3.1): first the 30 cm 500 bps test under the agreed rule, then the E1 recordings. S2 (24 recordings) is not recorded yet and follows later, after the L2-table lamp type and charging procedure are recorded; then E2 on another day.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -135,6 +135,13 @@
             "30 cm: at the start of E1 record one 30 cm 500 bps signal test under L3; include 30 cm in E1 and E2 only if there is no clipping and wavesync_labels.py aligns the burst with 24/24 payloads reproduced and a crossing residual below 0.5 samples RMS; otherwise record why and keep 10 and 20 cm only.",
             "Calibration LED-off check (v2.1) unchanged for L3. Its warnings are accepted; L3 label usability is judged by the label alignment quality (correlation and crossing residual) and the frame-0 conditions. Every warning stays in its metadata row, and the L3 report counts them per condition."
           ]
+        },
+        {
+          "version": "v3.1",
+          "date": "2026-12-05",
+          "change": "Order only: L3 session E1 is recorded now, before pilot session S2. S2 has not been recorded and remains required for the pilot. E2 follows on another day. Recordings, checks, the 30 cm rule, the calibration-check decision and the evaluation rules are unchanged. The 30 cm 500 bps test is recorded as E1's 30 cm 500 bps signal recording; kept if it passes the rule, otherwise rejected with the reason and 30 cm removed.",
+          "reason": "The bench is set up and S1 verified the recording pipeline (24/24 S1 recordings kept).",
+          "decided_by": "user, 2026-12-05"
         }
       ],
       "limitations": [

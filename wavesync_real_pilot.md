@@ -79,6 +79,14 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 
 **Note for Phase 3.** L3's sharp flicker needs a stronger classical baseline for a fair comparison with the learned receivers: a flicker model with more harmonics, re-fitted during the burst. The current receiver fits at most two tones on the first 0.75 s. This is planned, not yet implemented or tested.
 
+## Protocol revision v3.1 (2026-12-05): L3 session E1 before S2
+
+**Change.** Only the order changes. L3 session E1 is recorded now, before pilot session S2. S2 has not been recorded yet; it stays part of the pilot and is still required before the pilot is complete. E2 follows on another day, with the setup rebuilt. Everything else in v2 and v3 is unchanged: recordings, checks, the 30 cm rule, the calibration-check decision and the evaluation rules.
+
+**Reason.** The bench is set up and S1 has verified the recording pipeline (all 24 S1 recordings kept), so E1 can be recorded now without changing anything else.
+
+**E1 settings.** Data folder `WaveSync_L3_data` (outside Git) with lamp `L3-Philips18W` (18 W white mains LED bulb, Philips, fixed position), distances 10, 20 and 30 cm, and sessions E1 and E2. The 30 cm, 500 bps test is recorded first as E1's 30 cm, 500 bps signal recording. If it passes the 30 cm rule, it is kept as that recording. If it fails, it is marked as rejected with the reason, and 30 cm is removed from the settings.
+
 ## What to provide
 
 Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.
