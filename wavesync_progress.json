@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "Record L3 session E1 at 20 cm (6 recordings). The user is reviewing a proposed label-validation method for weak recordings (no rule changed). S2 (24 recordings) is not recorded yet; then E2 on another day.",
+      "next_action": "L3 session E1 is complete. Pending user decisions: the proposed label-validation method for weak recordings (checks A-D, nothing changed yet) and whether the E1 20 cm 250 bps labels are usable. S2 (24 recordings) is not recorded yet; then E2 on another day.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -225,9 +225,21 @@
           "E1|L3-Philips18W|10cm|500bps|two_uno|blocked_light attempt 2: 0 frames, r 0.030; the barrier shaded the sensors by about 17% (attempt 1, 28% shading, rejected by the user)",
           "E1|L3-Philips18W|10cm|250bps|two_uno|signal attempt 1: 24/24, BER 0, swing 151.6 counts, calibration check pass",
           "E1|L3-Philips18W|10cm|250bps|two_uno|led_off attempt 1: 0 false detections, flicker 97 counts p-p",
-          "E1|L3-Philips18W|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.023; barrier shading about 18%"
+          "E1|L3-Philips18W|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.023; barrier shading about 18%",
+          "E1|L3-Philips18W|20cm|500bps|two_uno|signal attempt 1: decoder 22/24, BER 0.068%, swing 97.9 counts, L3 flicker 106 counts p-p, calibration check warning (accepted); labels: r 0.886, 1912/1912 switches, residual 0.457 samples RMS, 24/24 payloads",
+          "E1|L3-Philips18W|20cm|500bps|two_uno|led_off attempt 1: 0 false detections, flicker 105 counts p-p",
+          "E1|L3-Philips18W|20cm|500bps|two_uno|blocked_light attempt 1: 0 frames, r 0.024 (BH1750 partly shaded, BPW34 not)",
+          "E1|L3-Philips18W|20cm|250bps|two_uno|signal attempt 1: decoder 8/24, BER 0.94%, swing 98.1 counts, calibration check warning (accepted); labels: r 0.705, 1810/1912 switches, residual 2.50 samples RMS, 12/24 payloads",
+          "E1|L3-Philips18W|20cm|250bps|two_uno|led_off attempt 1: 0 false detections, flicker 122 counts p-p",
+          "E1|L3-Philips18W|20cm|250bps|two_uno|blocked_light attempt 2: 0 frames, r 0.021 (attempt 1 failed: transmitter program fault, fixed by a fresh upload)"
         ],
-        "lamp_position": "Wall-mounted holder on the back wall, about 1.8 m above the table top, about 1.2 m behind the bench and slightly to the left; photo taken by the user (reported 2026-12-05 after the E1 10 cm recordings; also in WaveSync_L3_data/L3_lamp_position.txt)"
+        "lamp_position": "Wall-mounted holder on the back wall, about 1.8 m above the table top, about 1.2 m behind the bench and slightly to the left; photo taken by the user (reported 2026-12-05 after the E1 10 cm recordings; also in WaveSync_L3_data/L3_lamp_position.txt)",
+        "status": "E1 complete (12 recordings kept, 10 and 20 cm); E2 pending",
+        "findings": [
+          "Under L3 the decoder (two-tone flicker model fitted once on 0-0.75 s) decoded 24/24 at 10 cm at both rates, 22/24 at 20 cm 500 bps and 8/24 at 20 cm 250 bps, where the burst lasts about 16 s and the flicker model drifts out of step.",
+          "Room light at the bench rose during the E1 20 cm recordings (lux 27.5 to 30.8, L3 flicker 105 to 122 counts p-p); cause not identified.",
+          "Blocked-light barriers partly shaded the sensors from L3 at 10 cm (about 17-18% lux drop with lower flicker at A0); noted on each row."
+        ]
       }
     },
     {
