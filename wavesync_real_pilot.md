@@ -243,7 +243,7 @@ The constrained alignment uses two priors to narrow the coarse search: the burst
 
 **What the pilot shows:**
 - **Pilot decoder errors:** only where the swing-to-flicker ratio is below about 1.1, which is L3 at 20 cm. There, correct frames were 22 and 16 out of 24 at 500 bps, and 8 and 9 at 250 bps.
-- **Smallest error:** S1 L1 20 cm 250 bps, 23/24 at ratio 1.07.
+- **Smallest error:** S1 L1 20 cm 250 bps, 23/24 at ratio 1.406. (Corrected 2026-12-06: this line first gave ratio 1.07, which is the S1 L1 20 cm 500 bps recording; 1.406 is the value in `wavesync_swing_flicker_summary.csv`.)
 - **Everything else:** 24/24.
 - **Where classical and learned receivers can differ:** near ratio 1.
 
