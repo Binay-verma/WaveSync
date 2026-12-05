@@ -72,6 +72,20 @@ class AlignmentTests(unittest.TestCase):
         report, _ = align(adc, 4000, 250, (0, 0.75), flicker="burst")
         self.assertLess(abs(report["coarse_correlation_r"]), 0.1)
 
+    def test_constrained_alignment_recovers_labels_with_the_start_report(self):
+        # Burst at sample 9137 (2.284 s); the transmitter reports its start 15 ms earlier.
+        adc, truth = synthetic(250, -320, 9137, 100_000, swing=45, seed=3)
+        report, columns = align(adc, 4000, 250, (0, 0.75), tx_start_s=9137 / 4000 - 0.015)
+        self.assertTrue(report["constrained"])
+        certain = columns["label_uncertain"] == 0
+        np.testing.assert_array_equal(columns["label_bit"][certain], truth[certain])
+        self.assertAlmostEqual(report["transmitter_clock_error_ppm"], -320, delta=30)
+
+    def test_constrained_alignment_does_not_create_a_burst_without_led_light(self):
+        adc = np.rint(sharp_flicker(100_000)).astype(int)
+        report, _ = align(adc, 4000, 250, (0, 0.75), tx_start_s=2.27)
+        self.assertLess(abs(report["coarse_correlation_r"]), 0.1)
+
 
 if __name__ == "__main__":
     unittest.main()

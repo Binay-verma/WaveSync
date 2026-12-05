@@ -197,6 +197,65 @@ With the burst method all 18 signal recordings pass A, B and C, and D passes for
 
 **4. CNN settings.** The tiny CNN's settings are revisited later (its training loss stayed higher than the MLP's in the pipeline check).
 
+## Label method decision and pilot review (2026-12-06)
+
+### Through-burst label method: validated and adopted
+
+The user's rule was: validate first, and apply the method to all recordings only if it passes. Thresholds stayed frozen.
+- **Semi-synthetic test (check D):** passes in all 24 conditions. The largest switch error is 0.008 samples and the label agreement is 1.0 (`wavesync_label_validation_burst.json`). The 250 bps conditions of S1 and E1 use the 25 s LED-off recording of the same lamp and room from S2 or E2 (user decision; `--ledoff-from S1=S2 E1=E2`). The orientation may differ between those sessions.
+- **Strong recordings unchanged:** 22 of 22 (`wavesync_label_method_check.json`). Strong means the original method reproduces all 24 payloads and passes A, B and C. On these recordings both methods agree on every certain sample, and the switch times differ by at most 0.057 samples.
+- **Checks A-C, all signal recordings:** none fail with the through-burst method. With the original method, E1 and E2 at 20 cm / 250 bps fail, as does the E1 30 cm check recording.
+- **Result:** the through-burst method (`--flicker burst`) is now the label method for all recordings. `wavesync_ml.py` uses it.
+
+**Inclusion count** (two-Uno signal recordings eligible for labels, out of 25: 24 planned plus the S1 light-stability check):
+
+| Method | Included | Excluded, by condition |
+| --- | ---: | --- |
+| Original (idle) | 23 | E1 L3 20 cm 250 bps (A); E2 L3 20 cm 250 bps (A, C) |
+| Through-burst (adopted) | 25 | none |
+
+### Constrained alignment (revision v3.6, item 2)
+
+The constrained alignment uses two priors to narrow the coarse search: the burst must start 10-20 ms after the transmitter's start report, and the clock must be within ±50 ppm of -321.5 ppm. The final fit is unconstrained.
+- **Tests:** 2 new unit tests pass. It recovers the labels of a weak synthetic burst, and finds no burst in flicker alone.
+- **Original method:** with or without constraints, the same three recordings fail A-C. D passes everywhere when constrained (it failed for E2 20 cm / 250 bps without).
+- **Through-burst method:** all checks pass, with or without constraints.
+- **Conclusion:** the constraints do not change which recordings are included. The selection bias is removed by the flicker method, not by the priors. Results are in `wavesync_label_validation_*_constrained.json`. The constrained alignment is kept as an option and not used for labels.
+
+### Pilot review
+
+**Data:** 73 kept recordings, out of 110 attempts. The other attempts are 16 failed, 18 rejected by the user and 3 marked invalid; all are kept in the metadata.
+- **S1** (room A): 25 kept, including the light-stability check.
+- **S2** (room A): 24 kept.
+- **E1, E2** (room B, L3): 12 each.
+
+**Checks:**
+
+| Check | Result |
+| --- | --- |
+| Dropped samples | every kept recording has exactly the expected row count |
+| Clipping | no sample at 1023 or at/above the Phase 1 ceiling (715) |
+| LED swing and flicker | in the metadata and `wavesync_swing_flicker_summary.md` |
+| False detections in LED-off runs | 0 |
+| Blocked-light controls | 0 frames decoded; r 0.005-0.039 (noise about 0.04). One S2 attempt at r 0.18 (light around the barrier) was rejected and redone |
+| Labels | all 25 pass A-C (through-burst method); D passes in all 24 conditions |
+| Metadata on every row | fixture, session, room, orientation, lux and method, ruler distance, rate, sample rate, ADC bits, calibration window |
+
+**What the pilot shows:**
+- **Pilot decoder errors:** only where the swing-to-flicker ratio is below about 1.1, which is L3 at 20 cm. There, correct frames were 22 and 16 out of 24 at 500 bps, and 8 and 9 at 250 bps.
+- **Smallest error:** S1 L1 20 cm 250 bps, 23/24 at ratio 1.07.
+- **Everything else:** 24/24.
+- **Where classical and learned receivers can differ:** near ratio 1.
+
+**Limitations:**
+- Lamp and room are confounded.
+- S1 and E1/E2 orientation was not recorded; the E1/E2 photo has not been identified. Orientation changes L3's interference about 2.5x.
+- Swings differ between sessions by up to about 30%, because aiming is by hand.
+- The HC-SR04 readings are unreliable at 20 cm.
+- Three lamps only.
+
+**Expansion:** decided by the user. L4 is decided after Phase 3 (v3.5 reserved). The pilot suggests that more recordings near ratio 1 (L3 or L4 at 20 cm, fixed orientation) would give the benchmark more information than more strong conditions would.
+
 ## What to provide
 
 Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.

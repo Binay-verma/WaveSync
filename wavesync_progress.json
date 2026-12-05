@@ -62,7 +62,7 @@
     {
       "id": 2,
       "name": "Real pilot and dataset",
-      "status": "blocked",
+      "status": "pilot complete (checks pass, 2026-12-06); expansion to be decided by the user after Phase 3",
       "inputs": [
         "Single-Uno labeled signal and LED-off captures",
         "Two-Uno raw test captures",
@@ -86,7 +86,7 @@
         "The L2-table lamp is battery powered; its type and a charging procedure (start each L2-table block fully charged, stop if lux falls more than about 10%) must be recorded before S2.",
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found."
       ],
-      "next_action": "Run the frozen label checks (A-C; D per condition, now possible at 250 bps with 25 s LED-off) on S2 and update the swing-to-flicker summary; then the pilot review (Phase 2 completion) and Phase 3. Open decisions: label method (idle vs burst); D for S1/E1 250 bps; v3.5 (L4) not written.",
+      "next_action": "Phase 3 classical benchmark. Open: E1/E2 orientation photo name; v3.5 (L4) after Phase 3.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -277,10 +277,9 @@
           "E2 repeats E1's pattern under L3: the pilot decoder loses frames at 20 cm (16/24 at 500 bps, 9/24 at 250 bps) and 3 frames at 10 cm 250 bps; the swing at 10 cm is about 1.5x E1's after the rebuild (230 vs 153). Decoder results against the swing-to-flicker ratio: wavesync_swing_flicker_summary.md. Every recording with ratio below 1 is L3 at 20 cm (or the rejected 30 cm test), so ratio and lamp/distance cannot be separated in these data."
         ],
         "label_status": {
-          "E1|L3-Philips18W|20cm|250bps|two_uno|signal a1": "pending: idle method fails A (-311.1 ppm); burst method passes A (-316.8), B (15.77 ms), C (0.116); D cannot run (10 s LED-off). Kept as test data.",
-          "E2|L3-Philips18W|20cm|250bps|two_uno|signal a1": "idle method fails A (-304.1 ppm) and C (1.031) and D (switch error 0.867); burst method passes A (-316.5), B (14.926 ms), C (0.064) and D (agreement 1.0, error 0.002). Usable only if the user adopts the burst method for labels.",
-          "E2 other three signal recordings": "A, B, C pass with both methods; D passes with both methods.",
-          "all 250 bps conditions of S1 and E1": "D not run (10 s LED-off recordings); A, B and C pass with the burst method."
+          "E1|L3-Philips18W|20cm|250bps|two_uno|signal a1": "resolved 2026-12-06 by adopting the burst method: burst passes A (-316.8 ppm), B (15.77 ms), C (0.116) and D (E2 LED-off substitute, user decision); idle method still fails A (-311.1 ppm).",
+          "E2|L3-Philips18W|20cm|250bps|two_uno|signal a1": "burst method passes A, B, C and D; idle method fails A, C and D. Included under the adopted burst method.",
+          "note": "Label method adopted 2026-12-06: --flicker burst for all recordings (wavesync_label_method_check.json: 22/22 strong recordings unchanged; check D passes in all 24 conditions)."
         },
         "kept_recordings_E2": [
           "20 cm 500 bps signal: 16/24 (missed 7, corrupt 1), BER 0.046%, swing 102.1, L3 flicker 111 p-p, 30.8 lx; slow-blink jump about 100 (best 102.4) before it",
@@ -428,6 +427,36 @@
           "S2|L2-table|10cm|250bps|blocked_light a1: rows 100,000; decoded frames 0; correlation with sent bits r = 0.0275 (noise about 0.04); LED-o"
         ],
         "label_checks": "not yet run on S2"
+      },
+      "label_method": {
+        "adopted": "--flicker burst, 2026-12-06, for all recordings",
+        "evidence": [
+          "wavesync_label_validation_burst.json (A-C pass 25/25 signal recordings + extra; D pass 24/24 conditions)",
+          "wavesync_label_method_check.json (22/22 strong recordings unchanged)"
+        ],
+        "inclusion": {
+          "idle": "23 of 25; excluded E1 L3 20cm 250bps (A), E2 L3 20cm 250bps (A,C)",
+          "burst": "25 of 25"
+        },
+        "d_ledoff_substitution": "S1 250 bps conditions use S2 LED-off, E1 250 bps use E2 LED-off (user decision 2026-12-06); orientation may differ",
+        "constrained_alignment": "v3.6 item 2: tested (wavesync_label_validation_{idle,burst}_constrained.json); same inclusion as unconstrained under both methods; kept as an option, not used"
+      },
+      "pilot_review": {
+        "date": "2026-12-06",
+        "kept": 73,
+        "attempts": 110,
+        "dropped_samples": "none (row counts exact)",
+        "clipping": "none",
+        "led_off_false_detections": 0,
+        "blocked_light": "0 frames; r 0.005-0.039",
+        "labels": "all pass (burst method)",
+        "decoder_errors": "only at swing-to-flicker ratio below about 1.1 (L3 20 cm; S1 L1 20 cm 250 bps 23/24)",
+        "evidence": [
+          "wavesync_real_pilot.md (Label method decision and pilot review)",
+          "wavesync_swing_flicker_summary.md",
+          "wavesync_label_validation_burst.json"
+        ],
+        "expansion": "user decision; L4 after Phase 3 (v3.5 reserved)"
       }
     },
     {

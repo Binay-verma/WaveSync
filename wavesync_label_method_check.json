@@ -1,0 +1,428 @@
+{
+ "strong_recordings": 22,
+ "unchanged": 22,
+ "thresholds": {
+  "min_agreement": 0.999,
+  "max_switch_difference_samples": 0.5
+ },
+ "results": [
+  {
+   "key": "S1|L1-CFL|10cm|500bps|two_uno|signal",
+   "attempt": "5",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.016,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.288,
+    "burst": 0.284
+   },
+   "clock_ppm": {
+    "idle": -327.6,
+    "burst": -327.3
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L1-CFL|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.015,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.285,
+    "burst": 0.274
+   },
+   "clock_ppm": {
+    "idle": -321.7,
+    "burst": -321.4
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L1-CFL|20cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.011,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.291,
+    "burst": 0.285
+   },
+   "clock_ppm": {
+    "idle": -319.7,
+    "burst": -319.6
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L1-CFL|20cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.014,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.307,
+    "burst": 0.273
+   },
+   "clock_ppm": {
+    "idle": -320.5,
+    "burst": -320.2
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability",
+   "attempt": "2",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.012,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.279,
+    "burst": 0.276
+   },
+   "clock_ppm": {
+    "idle": -329.6,
+    "burst": -329.9
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L2-table|10cm|500bps|two_uno|signal",
+   "attempt": "4",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.028,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.282,
+    "burst": 0.278
+   },
+   "clock_ppm": {
+    "idle": -322.0,
+    "burst": -321.6
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L2-table|10cm|250bps|two_uno|signal",
+   "attempt": "4",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.02,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.286,
+    "burst": 0.282
+   },
+   "clock_ppm": {
+    "idle": -321.5,
+    "burst": -321.1
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L2-table|20cm|500bps|two_uno|signal",
+   "attempt": "5",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.018,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.279,
+    "burst": 0.276
+   },
+   "clock_ppm": {
+    "idle": -321.6,
+    "burst": -322.2
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S1|L2-table|20cm|250bps|two_uno|signal",
+   "attempt": "2",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.017,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.287,
+    "burst": 0.283
+   },
+   "clock_ppm": {
+    "idle": -320.9,
+    "burst": -320.6
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L1-CFL|10cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.013,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.281,
+    "burst": 0.278
+   },
+   "clock_ppm": {
+    "idle": -322.4,
+    "burst": -322.1
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L1-CFL|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.019,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.298,
+    "burst": 0.282
+   },
+   "clock_ppm": {
+    "idle": -324.6,
+    "burst": -324.3
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L1-CFL|20cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.007,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.286,
+    "burst": 0.282
+   },
+   "clock_ppm": {
+    "idle": -323.4,
+    "burst": -323.2
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L1-CFL|20cm|250bps|two_uno|signal",
+   "attempt": "2",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.013,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.298,
+    "burst": 0.281
+   },
+   "clock_ppm": {
+    "idle": -326.2,
+    "burst": -326.5
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L2-table|20cm|500bps|two_uno|signal",
+   "attempt": "4",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.021,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.28,
+    "burst": 0.278
+   },
+   "clock_ppm": {
+    "idle": -322.0,
+    "burst": -322.5
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L2-table|20cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.018,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.278,
+    "burst": 0.273
+   },
+   "clock_ppm": {
+    "idle": -321.6,
+    "burst": -321.3
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L2-table|10cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.02,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.287,
+    "burst": 0.283
+   },
+   "clock_ppm": {
+    "idle": -322.6,
+    "burst": -322.1
+   },
+   "unchanged": true
+  },
+  {
+   "key": "S2|L2-table|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.023,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.28,
+    "burst": 0.277
+   },
+   "clock_ppm": {
+    "idle": -322.0,
+    "burst": -321.6
+   },
+   "unchanged": true
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.028,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.298,
+    "burst": 0.277
+   },
+   "clock_ppm": {
+    "idle": -319.2,
+    "burst": -319.8
+   },
+   "unchanged": true
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.016,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.302,
+    "burst": 0.272
+   },
+   "clock_ppm": {
+    "idle": -319.8,
+    "burst": -319.6
+   },
+   "unchanged": true
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.057,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.457,
+    "burst": 0.278
+   },
+   "clock_ppm": {
+    "idle": -318.8,
+    "burst": -317.6
+   },
+   "unchanged": true
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.018,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.29,
+    "burst": 0.279
+   },
+   "clock_ppm": {
+    "idle": -319.0,
+    "burst": -319.3
+   },
+   "unchanged": true
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "label_agreement": 1.0,
+   "max_switch_difference_samples": 0.035,
+   "payloads": {
+    "idle": 24,
+    "burst": 24
+   },
+   "residual_rms_samples": {
+    "idle": 0.34,
+    "burst": 0.282
+   },
+   "clock_ppm": {
+    "idle": -318.9,
+    "burst": -318.3
+   },
+   "unchanged": true
+  }
+ ]
+}

@@ -158,6 +158,134 @@
    "ABC_pass": true
   },
   {
+   "key": "S2|L1-CFL|10cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 145.2,
+   "coarse_r": 0.9755,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.278,
+   "A_clock_ppm": -322.1,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.629,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.171,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L1-CFL|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 149.0,
+   "coarse_r": 0.9728,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.282,
+   "A_clock_ppm": -324.3,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.876,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.058,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L1-CFL|20cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "status": "ok",
+   "swing_adc": 71.9,
+   "coarse_r": 0.9755,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.282,
+   "A_clock_ppm": -323.2,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 14.9,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.179,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L1-CFL|20cm|250bps|two_uno|signal",
+   "attempt": "2",
+   "status": "ok",
+   "swing_adc": 76.7,
+   "coarse_r": 0.9741,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.281,
+   "A_clock_ppm": -326.5,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.142,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.114,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L2-table|20cm|500bps|two_uno|signal",
+   "attempt": "4",
+   "status": "ok",
+   "swing_adc": 78.5,
+   "coarse_r": 0.9526,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.278,
+   "A_clock_ppm": -322.5,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.268,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.126,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L2-table|20cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 81.3,
+   "coarse_r": 0.9769,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.273,
+   "A_clock_ppm": -321.3,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.035,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.064,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L2-table|10cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 215.4,
+   "coarse_r": 0.9705,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.283,
+   "A_clock_ppm": -322.1,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.965,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.214,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S2|L2-table|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 215.6,
+   "coarse_r": 0.975,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.277,
+   "A_clock_ppm": -321.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.501,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.086,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
    "key": "E1|L3-Philips18W|10cm|500bps|two_uno|signal",
    "attempt": "2",
    "status": "ok",
@@ -313,12 +441,24 @@
    "max_switch_error_samples": 0.002,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.284,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "S1|L1-CFL|10|250",
-   "D_status": "not run: the LED-off recording is too short for the whole burst",
-   "ledoff_seconds": 10.0
+   "strong": "S1|L1-CFL|10cm|250bps|two_uno|signal a1",
+   "ledoff": "S2|L1-CFL|10cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 179.4,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.274,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "ledoff_substituted_from_session": "S2"
   },
   {
    "condition": "S1|L1-CFL|20|500",
@@ -330,12 +470,24 @@
    "max_switch_error_samples": 0.006,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.284,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "S1|L1-CFL|20|250",
-   "D_status": "not run: the LED-off recording is too short for the whole burst",
-   "ledoff_seconds": 10.0
+   "strong": "S1|L1-CFL|10cm|250bps|two_uno|signal a1",
+   "ledoff": "S2|L1-CFL|20cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 69.9,
+   "scale": 0.39,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.004,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.275,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "ledoff_substituted_from_session": "S2"
   },
   {
    "condition": "S1|L2-table|10|500",
@@ -347,12 +499,24 @@
    "max_switch_error_samples": 0.002,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.278,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "S1|L2-table|10|250",
-   "D_status": "not run: the LED-off recording is too short for the whole burst",
-   "ledoff_seconds": 10.0
+   "strong": "S1|L2-table|10cm|250bps|two_uno|signal a4",
+   "ledoff": "S2|L2-table|10cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 165.2,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.001,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.282,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "ledoff_substituted_from_session": "S2"
   },
   {
    "condition": "S1|L2-table|20|500",
@@ -364,12 +528,136 @@
    "max_switch_error_samples": 0.007,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.279,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "S1|L2-table|20|250",
-   "D_status": "not run: the LED-off recording is too short for the whole burst",
-   "ledoff_seconds": 10.0
+   "strong": "S1|L2-table|10cm|250bps|two_uno|signal a4",
+   "ledoff": "S2|L2-table|20cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 75.5,
+   "scale": 0.457,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.004,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.282,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "not recorded (room A, S1): facing lamp not given; angle not given; photo not given",
+   "ledoff_substituted_from_session": "S2"
+  },
+  {
+   "condition": "S2|L1-CFL|10|500",
+   "strong": "S2|L1-CFL|10cm|500bps|two_uno|signal a1",
+   "ledoff": "S2|L1-CFL|10cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 145.2,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.001,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.278,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L1-CFL|10|250",
+   "strong": "S2|L1-CFL|10cm|250bps|two_uno|signal a1",
+   "ledoff": "S2|L1-CFL|10cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 149.0,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.283,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L1-CFL|20|500",
+   "strong": "S2|L1-CFL|10cm|500bps|two_uno|signal a1",
+   "ledoff": "S2|L1-CFL|20cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 71.9,
+   "scale": 0.495,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.003,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.279,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L1-CFL|20|250",
+   "strong": "S2|L1-CFL|10cm|250bps|two_uno|signal a1",
+   "ledoff": "S2|L1-CFL|20cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 76.7,
+   "scale": 0.515,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.003,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.283,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L2-table|20|500",
+   "strong": "S2|L2-table|10cm|500bps|two_uno|signal a1",
+   "ledoff": "S2|L2-table|20cm|500bps|two_uno|led_off a3",
+   "target_swing_adc": 78.5,
+   "scale": 0.364,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.004,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.284,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L2-table|20|250",
+   "strong": "S2|L2-table|10cm|250bps|two_uno|signal a1",
+   "ledoff": "S2|L2-table|20cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 81.3,
+   "scale": 0.377,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.005,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.278,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L2-table|10|500",
+   "strong": "S2|L2-table|10cm|500bps|two_uno|signal a1",
+   "ledoff": "S2|L2-table|10cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 215.4,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.001,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.283,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
+  },
+  {
+   "condition": "S2|L2-table|10|250",
+   "strong": "S2|L2-table|10cm|250bps|two_uno|signal a1",
+   "ledoff": "S2|L2-table|10cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 215.6,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.001,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.277,
+   "D_pass": true,
+   "ledoff_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "strong_orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory"
   },
   {
    "condition": "E1|L3-Philips18W|10|500",
@@ -381,12 +669,24 @@
    "max_switch_error_samples": 0.002,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.277,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "E1|L3-Philips18W|10|250",
-   "D_status": "not run: the LED-off recording is too short for the whole burst",
-   "ledoff_seconds": 10.0
+   "strong": "E1|L3-Philips18W|10cm|250bps|two_uno|signal a1",
+   "ledoff": "E2|L3-Philips18W|10cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 151.8,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.273,
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "ledoff_substituted_from_session": "E2"
   },
   {
    "condition": "E1|L3-Philips18W|20|500",
@@ -398,12 +698,24 @@
    "max_switch_error_samples": 0.008,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.279,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "E1|L3-Philips18W|20|250",
-   "D_status": "not run: the LED-off recording is too short for the whole burst",
-   "ledoff_seconds": 10.0
+   "strong": "E1|L3-Philips18W|10cm|250bps|two_uno|signal a1",
+   "ledoff": "E2|L3-Philips18W|20cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 95.8,
+   "scale": 0.631,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.274,
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "ledoff_substituted_from_session": "E2"
   },
   {
    "condition": "E2|L3-Philips18W|20|500",
@@ -415,7 +727,9 @@
    "max_switch_error_samples": 0.004,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.28,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "E2|L3-Philips18W|20|250",
@@ -427,7 +741,9 @@
    "max_switch_error_samples": 0.002,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.283,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "E2|L3-Philips18W|10|500",
@@ -439,7 +755,9 @@
    "max_switch_error_samples": 0.002,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.279,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given"
   },
   {
    "condition": "E2|L3-Philips18W|10|250",
@@ -451,7 +769,9 @@
    "max_switch_error_samples": 0.001,
    "rule_payloads_reproduced": 24,
    "rule_residual_rms_samples": 0.282,
-   "D_pass": true
+   "D_pass": true,
+   "ledoff_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "strong_orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given"
   }
  ],
  "no_light": [
@@ -550,6 +870,102 @@
    "attempt": "1",
    "coarse_r": 0.022,
    "start_s": 5.657
+  },
+  {
+   "key": "S2|L1-CFL|10cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0325,
+   "start_s": 5.393
+  },
+  {
+   "key": "S2|L1-CFL|10cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.029,
+   "start_s": 5.236
+  },
+  {
+   "key": "S2|L1-CFL|10cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0239,
+   "start_s": 2.899
+  },
+  {
+   "key": "S2|L1-CFL|10cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0211,
+   "start_s": 3.552
+  },
+  {
+   "key": "S2|L1-CFL|20cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0322,
+   "start_s": 16.497
+  },
+  {
+   "key": "S2|L1-CFL|20cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0338,
+   "start_s": 6.17
+  },
+  {
+   "key": "S2|L1-CFL|20cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0273,
+   "start_s": 2.127
+  },
+  {
+   "key": "S2|L1-CFL|20cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.024,
+   "start_s": 3.034
+  },
+  {
+   "key": "S2|L2-table|20cm|500bps|two_uno|led_off",
+   "attempt": "3",
+   "coarse_r": 0.0315,
+   "start_s": 9.731
+  },
+  {
+   "key": "S2|L2-table|20cm|500bps|two_uno|blocked_light",
+   "attempt": "2",
+   "coarse_r": 0.0294,
+   "start_s": 0.858
+  },
+  {
+   "key": "S2|L2-table|20cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0245,
+   "start_s": 1.005
+  },
+  {
+   "key": "S2|L2-table|20cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0221,
+   "start_s": 2.27
+  },
+  {
+   "key": "S2|L2-table|10cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0332,
+   "start_s": 9.895
+  },
+  {
+   "key": "S2|L2-table|10cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0365,
+   "start_s": 7.192
+  },
+  {
+   "key": "S2|L2-table|10cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0247,
+   "start_s": 3.362
+  },
+  {
+   "key": "S2|L2-table|10cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.025,
+   "start_s": 2.538
   },
   {
    "key": "E1|L3-Philips18W|10cm|500bps|two_uno|led_off",
@@ -653,5 +1069,9 @@
    "coarse_r": 0.0325,
    "start_s": 7.974
   }
- ]
+ ],
+ "ledoff_from": {
+  "S1": "S2",
+  "E1": "E2"
+ }
 }

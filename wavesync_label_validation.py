@@ -41,8 +41,17 @@ import numpy as np
 from wavesync_labels import (
     align, burst_template, coarse_align, find_crossings, fit_line, flicker_fundamental,
     placed_template, remove_flicker, remove_flicker_through_burst, transmitted_bits,
-    FLICKER_PASSES,
+    CLOCK_PRIOR_PPM, FLICKER_PASSES, START_PRIOR_S,
 )
+
+CONSTRAINED = False  # Set by --constrained (protocol revision v3.6).
+
+
+def priors(tx_start_s):
+    """Coarse-search limits for the constrained alignment, or (None, None)."""
+    if not CONSTRAINED or tx_start_s is None:
+        return None, None
+    return (tx_start_s + START_PRIOR_S[0], tx_start_s + START_PRIOR_S[1]), CLOCK_PRIOR_PPM
 
 # Frozen thresholds (revision v3.2). Do not change after seeing results.
 A_REFERENCE_PPM = -321.5
@@ -64,21 +73,22 @@ def load(path):
         return np.array([int(row["adc"]) for row in csv.DictReader(file)], dtype=float)
 
 
-def cleaned_signal(adc, bit_rate, flicker):
+def cleaned_signal(adc, bit_rate, flicker, tx_start_s=None):
     """The label tool's flicker removal and coarse alignment, for either method."""
+    window, clock = priors(tx_start_s)
     signal = remove_flicker(adc, RATE, CALIBRATION)
-    start_s, bit_s, r = coarse_align(signal, RATE, BITS, bit_rate)
+    start_s, bit_s, r = coarse_align(signal, RATE, BITS, bit_rate, window, clock)
     if flicker == "burst":
         fundamental = flicker_fundamental(adc, RATE)
         for _ in range(FLICKER_PASSES):
             led = placed_template(adc.size, RATE, BITS, start_s, bit_s)
             signal = remove_flicker_through_burst(adc, RATE, led, fundamental)
-            start_s, bit_s, r = coarse_align(signal, RATE, BITS, bit_rate)
+            start_s, bit_s, r = coarse_align(signal, RATE, BITS, bit_rate, window, clock)
     return signal, start_s, bit_s, r
 
 
-def line_fit(adc, bit_rate, flicker):
-    signal, start_s, bit_s, r = cleaned_signal(adc, bit_rate, flicker)
+def line_fit(adc, bit_rate, flicker, tx_start_s=None):
+    signal, start_s, bit_s, r = cleaned_signal(adc, bit_rate, flicker, tx_start_s)
     template = burst_template(BITS, RATE, bit_s)
     window = signal[int(round(start_s * RATE)):][:template.size]
     low = float(np.median(window[template[:window.size] == 0]))
@@ -109,7 +119,7 @@ def half_burst_difference(fit):
 
 def check_abc(row, flicker):
     rate = int(row["bit_rate_bps"])
-    fit = line_fit(load(row["file"]), rate, flicker)
+    fit = line_fit(load(row["file"]), rate, flicker, tx_start(row))
     clock = clock_ppm(fit, rate)
     start_ms = ((fit["rise"] + fit["fall"]) / 2 / RATE - float(row["led_off_before_tx_start_s"])) * 1e3
     half = half_burst_difference(fit)
@@ -151,13 +161,16 @@ def check_d(strong_row, ledoff_row, target_swing, flicker, crop_start_s=1.5):
     if offset + length < burst_end:
         return {"D_status": "not run: the LED-off recording is too short for the whole burst",
                 "ledoff_seconds": round(ledoff.size / RATE, 1)}
-    _, truth = align(strong, RATE, rate, CALIBRATION, flicker=flicker)
-    truth_fit = line_fit(strong, rate, flicker)
+    tx = tx_start(strong_row)
+    _, truth = align(strong, RATE, rate, CALIBRATION, flicker=flicker, tx_start_s=tx if CONSTRAINED else None)
+    truth_fit = line_fit(strong, rate, flicker, tx)
+    tx_synthetic = None if tx is None else tx - crop_start_s
     piece = strong[offset:offset + length]
     scale = target_swing / truth_fit["swing"]
     synthetic = np.rint(scale * (piece - piece[:int(CALIBRATION[1] * RATE)].mean()) + ledoff[:length])
-    report, columns = align(synthetic, RATE, rate, CALIBRATION, flicker=flicker)
-    weak_fit = line_fit(synthetic, rate, flicker)
+    report, columns = align(synthetic, RATE, rate, CALIBRATION, flicker=flicker,
+                            tx_start_s=tx_synthetic if CONSTRAINED else None)
+    weak_fit = line_fit(synthetic, rate, flicker, tx_synthetic)
     true_label = truth["label_bit"][offset:offset + length]
     true_certain = truth["label_uncertain"][offset:offset + length] == 0
     true_index = truth["bit_index"][offset:offset + length]
@@ -177,13 +190,18 @@ def check_d(strong_row, ledoff_row, target_swing, flicker, crop_start_s=1.5):
     }
 
 
+def tx_start(row):
+    value = row.get("led_off_before_tx_start_s")
+    return float(value) if value else None
+
+
 def no_light(row, flicker):
     rate = int(row["bit_rate_bps"])
     adc = load(row["file"])
     if burst_template(BITS, RATE, 1 / rate).size >= adc.size:
         return {"key": row["key"], "attempt": row["attempt"],
                 "coarse_r": None, "note": "recording shorter than one burst"}
-    _, start_s, _, r = cleaned_signal(adc, rate, flicker)
+    _, start_s, _, r = cleaned_signal(adc, rate, flicker, tx_start(row))
     return {"key": row["key"], "attempt": row["attempt"], "coarse_r": round(r, 4),
             "start_s": round(start_s, 3)}
 
@@ -202,8 +220,12 @@ def main():
     parser.add_argument("--flicker", choices=("idle", "burst"), default="idle")
     parser.add_argument("--ledoff-from", nargs="*", default=[], metavar="SESSION=OTHER",
                         help="use OTHER's same-lamp, same-room LED-off recording when SESSION's is too short")
+    parser.add_argument("--constrained", action="store_true",
+                        help="constrained alignment: transmitter start report and clock priors (v3.6)")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    global CONSTRAINED
+    CONSTRAINED = args.constrained
 
     rows = []
     for path in args.metadata:
@@ -214,6 +236,7 @@ def main():
     signals = [row for row in kept if row["capture"] == "signal"] + \
         [row for row in rows if (row["key"], row["attempt"]) in wanted]
     results = {"method": "wavesync_label_validation.py (protocol revision v3.2)", "flicker": args.flicker,
+               "constrained": args.constrained,
                "thresholds": {"A_reference_ppm": A_REFERENCE_PPM, "A_tolerance_ppm": A_TOLERANCE_PPM,
                               "B_range_ms": B_RANGE_MS, "C_max_samples": C_MAX_SAMPLES,
                               "D_min_agreement": D_MIN_AGREEMENT, "D_max_error_samples": D_MAX_ERROR_SAMPLES},

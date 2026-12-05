@@ -1,6 +1,25 @@
 {
- "label_method": "wavesync_labels.py default (--flicker idle)",
- "label_checks": "A, B and C pass (wavesync_label_validation_idle.json)",
+ "label_method": "wavesync_labels.py --flicker burst",
+ "label_checks": "A, B and C pass (wavesync_label_validation_burst.json)",
+ "inclusion_by_method": {
+  "idle": {
+   "included": 23,
+   "excluded": 2,
+   "excluded_by_condition": {
+    "E1 L3-Philips18W 20cm 250bps": [
+     "label check(s) A failed"
+    ],
+    "E2 L3-Philips18W 20cm 250bps": [
+     "label check(s) AC failed"
+    ]
+   }
+  },
+  "burst": {
+   "included": 25,
+   "excluded": 0,
+   "excluded_by_condition": {}
+  }
+ },
  "selected": [
   {
    "recording_id": "S1|L1-CFL|10cm|500bps|two_uno|signal#5",
@@ -147,6 +166,134 @@
    ]
   },
   {
+   "recording_id": "S2|L1-CFL|10cm|500bps|two_uno|signal#1",
+   "session": "S2",
+   "lamp": "L1-CFL",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "S2_L1-CFL_10cm_500bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S2_L1-CFL_10cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L1-CFL_10cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L1-CFL|10cm|250bps|two_uno|signal#1",
+   "session": "S2",
+   "lamp": "L1-CFL",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 10.0,
+   "bit_rate": 250,
+   "file": "S2_L1-CFL_10cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S2_L1-CFL_10cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L1-CFL_10cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L1-CFL|20cm|500bps|two_uno|signal#2",
+   "session": "S2",
+   "lamp": "L1-CFL",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 20.0,
+   "bit_rate": 500,
+   "file": "S2_L1-CFL_20cm_500bps_two_uno_signal_a2.csv",
+   "led_off_files": [
+    "S2_L1-CFL_20cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L1-CFL_20cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L1-CFL|20cm|250bps|two_uno|signal#2",
+   "session": "S2",
+   "lamp": "L1-CFL",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 20.0,
+   "bit_rate": 250,
+   "file": "S2_L1-CFL_20cm_250bps_two_uno_signal_a2.csv",
+   "led_off_files": [
+    "S2_L1-CFL_20cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L1-CFL_20cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L2-table|20cm|500bps|two_uno|signal#4",
+   "session": "S2",
+   "lamp": "L2-table",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 20.0,
+   "bit_rate": 500,
+   "file": "S2_L2-table_20cm_500bps_two_uno_signal_a4.csv",
+   "led_off_files": [
+    "S2_L2-table_20cm_500bps_two_uno_led_off_a3.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L2-table_20cm_500bps_two_uno_blocked_light_a2.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L2-table|20cm|250bps|two_uno|signal#1",
+   "session": "S2",
+   "lamp": "L2-table",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 20.0,
+   "bit_rate": 250,
+   "file": "S2_L2-table_20cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S2_L2-table_20cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L2-table_20cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L2-table|10cm|500bps|two_uno|signal#1",
+   "session": "S2",
+   "lamp": "L2-table",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 10.0,
+   "bit_rate": 500,
+   "file": "S2_L2-table_10cm_500bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S2_L2-table_10cm_500bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L2-table_10cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "S2|L2-table|10cm|250bps|two_uno|signal#1",
+   "session": "S2",
+   "lamp": "L2-table",
+   "room": "A",
+   "orientation": "S2: user said the receiver window 'faces' (direction not specified); angle not given; photo: WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg; S1 orientation was not recorded; the user set this as the best match to S1 from memory",
+   "distance_cm": 10.0,
+   "bit_rate": 250,
+   "file": "S2_L2-table_10cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "S2_L2-table_10cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "S2_L2-table_10cm_250bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
    "recording_id": "E1|L3-Philips18W|10cm|500bps|two_uno|signal#2",
    "session": "E1",
    "lamp": "L3-Philips18W",
@@ -195,6 +342,22 @@
    ]
   },
   {
+   "recording_id": "E1|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "session": "E1",
+   "lamp": "L3-Philips18W",
+   "room": "B",
+   "orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "distance_cm": 20.0,
+   "bit_rate": 250,
+   "file": "E1_L3-Philips18W_20cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E1_L3-Philips18W_20cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E1_L3-Philips18W_20cm_250bps_two_uno_blocked_light_a2.csv"
+   ]
+  },
+  {
    "recording_id": "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1",
    "session": "E2",
    "lamp": "L3-Philips18W",
@@ -208,6 +371,22 @@
    ],
    "blocked_light_files": [
     "E2_L3-Philips18W_20cm_500bps_two_uno_blocked_light_a1.csv"
+   ]
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "session": "E2",
+   "lamp": "L3-Philips18W",
+   "room": "B",
+   "orientation": "original (before the table was turned after E2): facing lamp not given; angle not given; photo not given",
+   "distance_cm": 20.0,
+   "bit_rate": 250,
+   "file": "E2_L3-Philips18W_20cm_250bps_two_uno_signal_a1.csv",
+   "led_off_files": [
+    "E2_L3-Philips18W_20cm_250bps_two_uno_led_off_a1.csv"
+   ],
+   "blocked_light_files": [
+    "E2_L3-Philips18W_20cm_250bps_two_uno_blocked_light_a1.csv"
    ]
   },
   {
@@ -243,16 +422,7 @@
    ]
   }
  ],
- "excluded": [
-  {
-   "recording_id": "E1|L3-Philips18W|20cm|250bps|two_uno|signal#1",
-   "reason": "labels pending"
-  },
-  {
-   "recording_id": "E2|L3-Philips18W|20cm|250bps|two_uno|signal#1",
-   "reason": "label check(s) AC failed"
-  }
- ],
+ "excluded": [],
  "model_sizes": {
   "500": {
    "mlp": {

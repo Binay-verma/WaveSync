@@ -133,7 +133,7 @@ class SelectionTests(unittest.TestCase):
                 writer = csv.DictWriter(file, fieldnames=fields)
                 writer.writeheader()
                 writer.writerows(rows)
-            (folder / "val.json").write_text(json.dumps({"flicker": "idle", "abc": abc}), encoding="utf-8")
+            (folder / "val.json").write_text(json.dumps({"flicker": "burst", "abc": abc}), encoding="utf-8")
             (folder / "progress.json").write_text(json.dumps({"phases": [{}, {}, {"expansion_L3": {"label_status": {
                 "E1|pend|20cm|250bps|two_uno|signal a1": "pending: ..."}}}]}), encoding="utf-8")
             selected, excluded = select_recordings([folder / "meta.csv"], folder / "val.json", folder / "progress.json")
@@ -142,7 +142,7 @@ class SelectionTests(unittest.TestCase):
             reasons = {e["recording_id"].split("|")[1]: e["reason"] for e in excluded}
             self.assertEqual(reasons, {"bad": "label check(s) A failed", "pend": "labels pending"})
 
-            (folder / "val.json").write_text(json.dumps({"flicker": "burst", "abc": abc}), encoding="utf-8")
+            (folder / "val.json").write_text(json.dumps({"flicker": "idle", "abc": abc}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 select_recordings([folder / "meta.csv"], folder / "val.json", folder / "progress.json")
 

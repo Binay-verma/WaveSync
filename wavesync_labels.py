@@ -47,6 +47,12 @@ FLICKER_BAND_HZ = (95.0, 105.0)
 FLICKER_HARMONICS = 10        # 100 Hz to about 1 kHz; the L3 lamp showed lines up to 1 kHz.
 FLICKER_SEGMENT_S = 0.25      # The mains frequency wanders slowly; re-fit phase and size often.
 FLICKER_PASSES = 2
+# Constrained alignment (protocol revision v3.6): priors narrow the coarse search only; the
+# final line fit through the switch crossings is unconstrained. Both windows are wider than
+# label checks A (+/-10 ppm) and B (13.5-17.0 ms) so the checks still test the result.
+CLOCK_PRIOR_PPM = (-321.5, 50.0)      # Median clock of the strong recordings, +/-50 ppm.
+CLOCK_PRIOR_STEPS = 21                # 5 ppm steps.
+START_PRIOR_S = (0.010, 0.020)        # Burst start after the transmitter's start report.
 
 
 def transmitted_bits(frames=FRAMES):
@@ -120,13 +126,22 @@ def remove_flicker_through_burst(adc, sample_hz, led, fundamental_hz,
     return cleaned
 
 
-def coarse_align(signal, sample_hz, bits, bit_rate, start_window_s=None):
-    """Best (start_s, bit_s, pearson_r) over integer-sample starts and clock rates."""
+def coarse_align(signal, sample_hz, bits, bit_rate, start_window_s=None, clock_prior_ppm=None):
+    """Best (start_s, bit_s, pearson_r) over integer-sample starts and clock rates.
+
+    clock_prior_ppm=(centre, half_width) limits the clock search to that range (constrained
+    alignment, protocol revision v3.6) in CLOCK_PRIOR_STEPS steps.
+    """
     x = signal - signal.mean()
     cumulative = np.r_[0.0, np.cumsum(x)]
     cumulative_sq = np.r_[0.0, np.cumsum(x * x)]
     best = (0.0, 1 / bit_rate, -np.inf)
-    for relative in np.linspace(-RATE_TOLERANCE, RATE_TOLERANCE, RATE_STEPS):
+    if clock_prior_ppm is None:
+        relatives = np.linspace(-RATE_TOLERANCE, RATE_TOLERANCE, RATE_STEPS)
+    else:
+        centre, half = clock_prior_ppm
+        relatives = np.linspace(centre - half, centre + half, CLOCK_PRIOR_STEPS) * 1e-6
+    for relative in relatives:
         bit_s = 1 / (bit_rate * (1 + relative))
         template = burst_template(bits, sample_hz, bit_s)
         template -= template.mean()
@@ -185,17 +200,22 @@ def fit_line(crossings):
 
 
 def align(adc, sample_hz, bit_rate, calibration, start_window_s=None, uncertain_samples=1.0,
-          flicker="idle"):
+          flicker="idle", tx_start_s=None):
+    """tx_start_s (the transmitter's start report) switches on the constrained alignment."""
     bits, payloads = transmitted_bits()
+    clock_prior = None
+    if tx_start_s is not None:
+        start_window_s = (tx_start_s + START_PRIOR_S[0], tx_start_s + START_PRIOR_S[1])
+        clock_prior = CLOCK_PRIOR_PPM
     signal = remove_flicker(adc.astype(float), sample_hz, calibration)
-    start_s, bit_s, r = coarse_align(signal, sample_hz, bits, bit_rate, start_window_s)
-    flicker_report = {"flicker_method": flicker}
+    start_s, bit_s, r = coarse_align(signal, sample_hz, bits, bit_rate, start_window_s, clock_prior)
+    flicker_report = {"flicker_method": flicker, "constrained": tx_start_s is not None}
     if flicker == "burst":
         fundamental = flicker_fundamental(adc.astype(float), sample_hz)
         for _ in range(FLICKER_PASSES):
             led = placed_template(adc.size, sample_hz, bits, start_s, bit_s)
             signal = remove_flicker_through_burst(adc, sample_hz, led, fundamental)
-            start_s, bit_s, r = coarse_align(signal, sample_hz, bits, bit_rate, start_window_s)
+            start_s, bit_s, r = coarse_align(signal, sample_hz, bits, bit_rate, start_window_s, clock_prior)
         flicker_report.update(flicker_fundamental_hz=round(fundamental, 4),
                               flicker_harmonics=FLICKER_HARMONICS, flicker_segment_s=FLICKER_SEGMENT_S)
     elif flicker != "idle":

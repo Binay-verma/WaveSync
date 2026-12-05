@@ -5,8 +5,11 @@ quick end-to-end pipeline check only.
 
 Data
   Only two-Uno signal recordings kept in the pilot metadata whose labels pass label checks
-  A, B and C (wavesync_label_validation.py, frozen thresholds) with the approved label
-  method (wavesync_labels.py default, --flicker idle) are used. Recordings whose labels are
+  A, B and C (wavesync_label_validation.py, frozen thresholds) are used. The label method
+  is the through-burst flicker method (--flicker burst), adopted for all recordings on
+  2026-12-06 after it passed the semi-synthetic test (check D) and left the labels of all
+  22 strong recordings unchanged (wavesync_label_method_check.json). The original method
+  (idle) stays available for comparison; inclusion is reported under both. Recordings whose labels are
   "pending" in wavesync_progress.json are left out. Each recording's LED-off and
   blocked-light recordings of the same condition are listed in the manifest as metadata
   only; they are not loaded for training.
@@ -52,7 +55,8 @@ PARAMETER_LIMIT = 2000
 
 DEFAULT_METADATA = (Path(r"C:\Users\Binay\WaveSync_pilot_data\pilot_metadata.csv"),
                     Path(r"C:\Users\Binay\WaveSync_L3_data\pilot_metadata.csv"))
-DEFAULT_VALIDATION = Path(__file__).with_name("wavesync_label_validation_idle.json")
+LABEL_METHOD = "burst"
+DEFAULT_VALIDATION = {m: Path(__file__).with_name(f"wavesync_label_validation_{m}.json") for m in ("idle", "burst")}
 DEFAULT_PROGRESS = Path(__file__).with_name("wavesync_progress.json")
 DEFAULT_CACHE = Path(r"C:\Users\Binay\WaveSync_ml_cache")  # Outside Git: labels per recording.
 
@@ -85,16 +89,17 @@ def pending_keys(progress_path):
             for key, text in status.items() if text.startswith("pending") and " a" in key}
 
 
-def select_recordings(metadata_paths=DEFAULT_METADATA, validation_path=DEFAULT_VALIDATION,
-                      progress_path=DEFAULT_PROGRESS):
+def select_recordings(metadata_paths=DEFAULT_METADATA, validation_path=None,
+                      progress_path=DEFAULT_PROGRESS, method=LABEL_METHOD):
     """Recordings eligible for training/testing, and the excluded ones with reasons."""
+    validation_path = validation_path or DEFAULT_VALIDATION[method]
     rows = []
     for path in metadata_paths:
         with Path(path).open(encoding="utf-8") as file:
             rows.extend(csv.DictReader(file))
     validation = json.loads(Path(validation_path).read_text(encoding="utf-8"))
-    if validation.get("flicker") != "idle":
-        raise ValueError("labels must be validated with the approved label method (--flicker idle)")
+    if validation.get("flicker") != method:
+        raise ValueError(f"validation results are for --flicker {validation.get('flicker')}, not {method}")
     checks = {(r["key"], r["attempt"]): r for r in validation["abc"]}
     pending = pending_keys(progress_path)
     kept = [row for row in rows if row["status"] == "ok" and row["setup"] == "two_uno"]
@@ -151,16 +156,16 @@ def load_adc(path):
         return np.array([int(row["adc"]) for row in csv.DictReader(file)], dtype=np.int16)
 
 
-def labelled_recording(recording, cache_dir=DEFAULT_CACHE):
+def labelled_recording(recording, cache_dir=DEFAULT_CACHE, method=LABEL_METHOD):
     """ADC samples, per-sample labels and bit centres; cached outside Git."""
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
-    cached = cache_dir / (Path(recording.file).stem + ".labels.npz")
+    cached = cache_dir / (Path(recording.file).stem + f".{method}.labels.npz")
     if cached.exists():
         data = np.load(cached)
         return {name: data[name] for name in data.files}
     adc = load_adc(recording.file)
-    report, columns = align(adc, SAMPLE_HZ, recording.bit_rate, CALIBRATION)
+    report, columns = align(adc, SAMPLE_HZ, recording.bit_rate, CALIBRATION, flicker=method)
     bits, _ = transmitted_bits()
     slope = report["bit_period_us"] * 1e-6 * SAMPLE_HZ
     first_bit = report["frame_preamble_starts_s"][0] * SAMPLE_HZ - slope * GUARD_BITS
@@ -357,6 +362,15 @@ def sanity(args):
 
 def manifest(args):
     recordings, excluded = select_recordings()
+    inclusion = {}
+    for method in ("idle", "burst"):
+        chosen, left_out = select_recordings(method=method)
+        by_condition = {}
+        for item in left_out:
+            parts = item["recording_id"].split("|")
+            by_condition.setdefault(f"{parts[0]} {parts[1]} {parts[2]} {parts[3]}", []).append(item["reason"])
+        inclusion[method] = {"included": len(chosen), "excluded": len(left_out),
+                             "excluded_by_condition": by_condition}
     sizes = {}
     for rate in (500, 250):
         length = window_length(rate)
@@ -364,8 +378,9 @@ def manifest(args):
         for name, model in build_models(length).items():
             sizes[str(rate)][name] = {"window_samples": length, "parameters": parameter_count(model),
                                       "uno_memory_estimate": uno_memory_estimate(name, model, length)}
-    data = {"label_method": "wavesync_labels.py default (--flicker idle)",
-            "label_checks": "A, B and C pass (wavesync_label_validation_idle.json)",
+    data = {"label_method": f"wavesync_labels.py --flicker {LABEL_METHOD}",
+            "label_checks": f"A, B and C pass (wavesync_label_validation_{LABEL_METHOD}.json)",
+            "inclusion_by_method": inclusion,
             "selected": [vars(r) | {"file": Path(r.file).name} for r in recordings],
             "excluded": excluded, "model_sizes": sizes}
     Path(args.out).write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
