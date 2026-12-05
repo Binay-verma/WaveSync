@@ -1,0 +1,7265 @@
+{
+ "crop_s": 1.5,
+ "results": [
+  {
+   "name": "ratio 1.0 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 44.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.8,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 35.2",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.6,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 26.4",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.5,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 22.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.4,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 17.6",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.3,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 13.2",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L1 tube 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.2,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 8.8",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 19,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 2,
+     "missed_frames": 22,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 1,
+     "missed_frames": 23,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    }
+   }
+  },
+  {
+   "name": "ratio 1.0 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 100.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.8,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 80.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 20,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.6,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 60.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 17,
+     "missed_frames": 0,
+     "bit_errors": 70,
+     "matched_ber": 0.022786458333333332
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 17,
+     "missed_frames": 5,
+     "bit_errors": 6,
+     "matched_ber": 0.0024671052631578946
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.5,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 50.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 11,
+     "missed_frames": 0,
+     "bit_errors": 206,
+     "matched_ber": 0.06705729166666667
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 15,
+     "matched_ber": 0.0048828125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 13,
+     "missed_frames": 8,
+     "bit_errors": 21,
+     "matched_ber": 0.01025390625
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.4,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 40.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 5,
+     "missed_frames": 0,
+     "bit_errors": 349,
+     "matched_ber": 0.11360677083333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 15,
+     "matched_ber": 0.0048828125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 12,
+     "bit_errors": 9,
+     "matched_ber": 0.005859375
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.3,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 30.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 2,
+     "missed_frames": 0,
+     "bit_errors": 583,
+     "matched_ber": 0.18977864583333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 15,
+     "matched_ber": 0.0048828125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 5,
+     "missed_frames": 19,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L3 Philips 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.2,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 20.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 1,
+     "missed_frames": 0,
+     "bit_errors": 852,
+     "matched_ber": 0.27734375
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 38,
+     "matched_ber": 0.012369791666666666
+    },
+    "idle two-tone | b": {
+     "correct_frames": 2,
+     "missed_frames": 21,
+     "bit_errors": 3,
+     "matched_ber": 0.0078125
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 16,
+     "missed_frames": 0,
+     "bit_errors": 21,
+     "matched_ber": 0.0068359375
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 15,
+     "missed_frames": 2,
+     "bit_errors": 27,
+     "matched_ber": 0.009588068181818182
+    }
+   }
+  },
+  {
+   "name": "ratio 1.0 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 113.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 37,
+     "matched_ber": 0.012044270833333334
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.8,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 90.4",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 36,
+     "matched_ber": 0.01171875
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.6,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 67.8",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 54,
+     "matched_ber": 0.017578125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 15,
+     "missed_frames": 6,
+     "bit_errors": 38,
+     "matched_ber": 0.016493055555555556
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 23,
+     "matched_ber": 0.007486979166666667
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.5,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 56.5",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 8,
+     "missed_frames": 0,
+     "bit_errors": 169,
+     "matched_ber": 0.055013020833333336
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 9,
+     "bit_errors": 42,
+     "matched_ber": 0.021875
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.4,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 45.2",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 5,
+     "missed_frames": 0,
+     "bit_errors": 360,
+     "matched_ber": 0.1171875
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 4,
+     "matched_ber": 0.0013020833333333333
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 11,
+     "bit_errors": 38,
+     "matched_ber": 0.02283653846153846
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.3,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 33.9",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 1,
+     "missed_frames": 0,
+     "bit_errors": 581,
+     "matched_ber": 0.18912760416666666
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 16,
+     "matched_ber": 0.005208333333333333
+    },
+    "idle two-tone | b": {
+     "correct_frames": 4,
+     "missed_frames": 20,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L3 Philips 20 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.2,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 22.6",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 919,
+     "matched_ber": 0.2991536458333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 16,
+     "matched_ber": 0.005208333333333333
+    },
+    "idle two-tone | b": {
+     "correct_frames": 2,
+     "missed_frames": 22,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 5,
+     "matched_ber": 0.0016276041666666667
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 5,
+     "matched_ber": 0.0016276041666666667
+    }
+   }
+  },
+  {
+   "name": "ratio 1.0 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 43.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 14,
+     "missed_frames": 0,
+     "bit_errors": 275,
+     "matched_ber": 0.08951822916666667
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 13,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.8,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 34.4",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 12,
+     "missed_frames": 0,
+     "bit_errors": 400,
+     "matched_ber": 0.13020833333333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 10,
+     "missed_frames": 14,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.6,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 25.8",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 9,
+     "missed_frames": 0,
+     "bit_errors": 527,
+     "matched_ber": 0.17154947916666666
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 8,
+     "missed_frames": 16,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.5,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 21.5",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 9,
+     "missed_frames": 0,
+     "bit_errors": 613,
+     "matched_ber": 0.19954427083333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 8,
+     "missed_frames": 16,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.4,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 17.2",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 7,
+     "missed_frames": 0,
+     "bit_errors": 729,
+     "matched_ber": 0.2373046875
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 7,
+     "missed_frames": 17,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.3,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 12.9",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 6,
+     "missed_frames": 0,
+     "bit_errors": 837,
+     "matched_ber": 0.2724609375
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 6,
+     "missed_frames": 18,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L1 tube 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.2,
+   "background": "L1 tube 10 cm",
+   "detail": "swing 8.6",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 4,
+     "missed_frames": 0,
+     "bit_errors": 955,
+     "matched_ber": 0.3108723958333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 17,
+     "matched_ber": 0.005533854166666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 1,
+     "missed_frames": 23,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    }
+   }
+  },
+  {
+   "name": "ratio 1.0 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 100.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 20,
+     "missed_frames": 3,
+     "bit_errors": 4,
+     "matched_ber": 0.001488095238095238
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.8,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 80.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 19,
+     "missed_frames": 0,
+     "bit_errors": 60,
+     "matched_ber": 0.01953125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 17,
+     "missed_frames": 5,
+     "bit_errors": 16,
+     "matched_ber": 0.006578947368421052
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.6,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 60.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 137,
+     "matched_ber": 0.044596354166666664
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 15,
+     "missed_frames": 7,
+     "bit_errors": 14,
+     "matched_ber": 0.006433823529411764
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.5,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 50.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 10,
+     "missed_frames": 0,
+     "bit_errors": 224,
+     "matched_ber": 0.07291666666666667
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 9,
+     "bit_errors": 22,
+     "matched_ber": 0.011458333333333333
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.4,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 40.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 5,
+     "missed_frames": 0,
+     "bit_errors": 346,
+     "matched_ber": 0.11263020833333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 8,
+     "missed_frames": 12,
+     "bit_errors": 22,
+     "matched_ber": 0.014322916666666666
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.3,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 30.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 2,
+     "missed_frames": 0,
+     "bit_errors": 515,
+     "matched_ber": 0.16764322916666666
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 4,
+     "missed_frames": 17,
+     "bit_errors": 26,
+     "matched_ber": 0.029017857142857144
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L3 Philips 10 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.2,
+   "background": "L3 Philips 10 cm",
+   "detail": "swing 20.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 853,
+     "matched_ber": 0.2776692708333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 15,
+     "matched_ber": 0.0048828125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 1,
+     "missed_frames": 19,
+     "bit_errors": 50,
+     "matched_ber": 0.078125
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 63,
+     "matched_ber": 0.0205078125
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 15,
+     "missed_frames": 5,
+     "bit_errors": 22,
+     "matched_ber": 0.009046052631578948
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 8,
+     "missed_frames": 0,
+     "bit_errors": 126,
+     "matched_ber": 0.041015625
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 5,
+     "missed_frames": 6,
+     "bit_errors": 107,
+     "matched_ber": 0.046440972222222224
+    }
+   }
+  },
+  {
+   "name": "ratio 1.0 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 111.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.8,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 88.8",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.6,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 66.6",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 18,
+     "missed_frames": 0,
+     "bit_errors": 48,
+     "matched_ber": 0.015625
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 20,
+     "missed_frames": 2,
+     "bit_errors": 2,
+     "matched_ber": 0.0007102272727272727
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.5,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 55.5",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 13,
+     "missed_frames": 0,
+     "bit_errors": 130,
+     "matched_ber": 0.042317708333333336
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 8,
+     "bit_errors": 17,
+     "matched_ber": 0.00830078125
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.4,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 44.4",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 4,
+     "missed_frames": 0,
+     "bit_errors": 237,
+     "matched_ber": 0.0771484375
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 6,
+     "missed_frames": 17,
+     "bit_errors": 4,
+     "matched_ber": 0.004464285714285714
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 28,
+     "matched_ber": 0.009114583333333334
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.3,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 33.3",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 489,
+     "matched_ber": 0.1591796875
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 2,
+     "missed_frames": 20,
+     "bit_errors": 5,
+     "matched_ber": 0.009765625
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L3 Philips 20 cm 250",
+   "scenario": "ratio",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.2,
+   "background": "L3 Philips 20 cm",
+   "detail": "swing 22.2",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 799,
+     "matched_ber": 0.2600911458333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 22,
+     "bit_errors": 23,
+     "matched_ber": 0.08984375
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 1.0 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 75.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 13,
+     "matched_ber": 0.004231770833333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 17,
+     "missed_frames": 7,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.8 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.8,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 60.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 122,
+     "matched_ber": 0.039713541666666664
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 14,
+     "matched_ber": 0.004557291666666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 13,
+     "missed_frames": 11,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.6 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.6,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 45.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 10,
+     "missed_frames": 0,
+     "bit_errors": 289,
+     "matched_ber": 0.09407552083333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 7,
+     "missed_frames": 16,
+     "bit_errors": 3,
+     "matched_ber": 0.0029296875
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.5 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.5,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 37.5",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 5,
+     "missed_frames": 0,
+     "bit_errors": 415,
+     "matched_ber": 0.13509114583333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 5,
+     "missed_frames": 17,
+     "bit_errors": 8,
+     "matched_ber": 0.008928571428571428
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.4 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.4,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 30.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 3,
+     "missed_frames": 0,
+     "bit_errors": 575,
+     "matched_ber": 0.18717447916666666
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 7,
+     "matched_ber": 0.0022786458333333335
+    },
+    "idle two-tone | b": {
+     "correct_frames": 4,
+     "missed_frames": 20,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "ratio 0.3 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.3,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 22.5",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 2,
+     "missed_frames": 0,
+     "bit_errors": 732,
+     "matched_ber": 0.23828125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 2,
+     "missed_frames": 21,
+     "bit_errors": 4,
+     "matched_ber": 0.010416666666666666
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    }
+   }
+  },
+  {
+   "name": "ratio 0.2 L3+L4 mix 10 cm 500",
+   "scenario": "ratio",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.2,
+   "background": "L3+L4 mix 10 cm",
+   "detail": "swing 15.0",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 957,
+     "matched_ber": 0.3115234375
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 3,
+     "matched_ber": 0.0009765625
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 23,
+     "bit_errors": 1,
+     "matched_ber": 0.0078125
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 5,
+     "missed_frames": 0,
+     "bit_errors": 257,
+     "matched_ber": 0.08365885416666667
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 7,
+     "missed_frames": 11,
+     "bit_errors": 101,
+     "matched_ber": 0.060697115384615384
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 7,
+     "missed_frames": 0,
+     "bit_errors": 184,
+     "matched_ber": 0.059895833333333336
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 7,
+     "missed_frames": 7,
+     "bit_errors": 117,
+     "matched_ber": 0.05376838235294118
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 2.0 L1 tube 10 cm 500",
+   "scenario": "switch_on",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 2.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 8,
+     "matched_ber": 0.0026041666666666665
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 9,
+     "matched_ber": 0.0029296875
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 5,
+     "matched_ber": 0.0016276041666666667
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 13,
+     "matched_ber": 0.004231770833333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 2.0 L1 tube 10 cm 500",
+   "scenario": "switch_off",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 2.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 9,
+     "matched_ber": 0.0029296875
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 12,
+     "matched_ber": 0.00390625
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 1.0 L1 tube 10 cm 500",
+   "scenario": "switch_on",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 21,
+     "matched_ber": 0.0068359375
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 43,
+     "matched_ber": 0.013997395833333334
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 12,
+     "matched_ber": 0.00390625
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 22,
+     "missed_frames": 2,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 20,
+     "matched_ber": 0.006510416666666667
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 22,
+     "missed_frames": 2,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 1.0 L1 tube 10 cm 500",
+   "scenario": "switch_off",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 14,
+     "matched_ber": 0.004557291666666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 15,
+     "matched_ber": 0.0048828125
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 62,
+     "matched_ber": 0.020182291666666668
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 57,
+     "matched_ber": 0.0185546875
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.3, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.6, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 9,
+     "matched_ber": 0.0029296875
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 28,
+     "matched_ber": 0.009114583333333334
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.9, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 37,
+     "matched_ber": 0.012044270833333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 9,
+     "matched_ber": 0.0029296875
+    },
+    "idle two-tone | b": {
+     "correct_frames": 21,
+     "missed_frames": 1,
+     "bit_errors": 39,
+     "matched_ber": 0.013247282608695652
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 30,
+     "matched_ber": 0.009765625
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.6, sigma 0.05 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 67,
+     "matched_ber": 0.021809895833333332
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 18,
+     "matched_ber": 0.005859375
+    },
+    "idle two-tone | b": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 68,
+     "matched_ber": 0.022135416666666668
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 20,
+     "matched_ber": 0.006510416666666667
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 2.0 L1 tube 10 cm 250",
+   "scenario": "switch_on",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 2.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 5,
+     "matched_ber": 0.0016276041666666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 33,
+     "matched_ber": 0.0107421875
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 19,
+     "matched_ber": 0.006184895833333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 2.0 L1 tube 10 cm 250",
+   "scenario": "switch_off",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 2.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 5,
+     "matched_ber": 0.0016276041666666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 6,
+     "matched_ber": 0.001953125
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 1.0 L1 tube 10 cm 250",
+   "scenario": "switch_on",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 15,
+     "matched_ber": 0.0048828125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 65,
+     "matched_ber": 0.021158854166666668
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 53,
+     "matched_ber": 0.017252604166666668
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 50,
+     "matched_ber": 0.016276041666666668
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 1.0 L1 tube 10 cm 250",
+   "scenario": "switch_off",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 11,
+     "matched_ber": 0.0035807291666666665
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 13,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 24,
+     "matched_ber": 0.0078125
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.3, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 11,
+     "missed_frames": 0,
+     "bit_errors": 305,
+     "matched_ber": 0.09928385416666667
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 12,
+     "bit_errors": 21,
+     "matched_ber": 0.013671875
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.6, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 11,
+     "missed_frames": 0,
+     "bit_errors": 327,
+     "matched_ber": 0.1064453125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 12,
+     "bit_errors": 38,
+     "matched_ber": 0.024739583333333332
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 22,
+     "matched_ber": 0.007161458333333333
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.9, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 11,
+     "missed_frames": 0,
+     "bit_errors": 359,
+     "matched_ber": 0.11686197916666667
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 13,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "depth 0.6, sigma 0.05 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 12,
+     "missed_frames": 0,
+     "bit_errors": 306,
+     "matched_ber": 0.099609375
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 11,
+     "missed_frames": 13,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 2.0 L3 Philips 10 cm 500",
+   "scenario": "switch_on",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 2.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 2.0 L3 Philips 10 cm 500",
+   "scenario": "switch_off",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 2.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 1.0 L3 Philips 10 cm 500",
+   "scenario": "switch_on",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 20,
+     "missed_frames": 0,
+     "bit_errors": 41,
+     "matched_ber": 0.013346354166666666
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 21,
+     "matched_ber": 0.0068359375
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 13,
+     "matched_ber": 0.004231770833333333
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 1.0 L3 Philips 10 cm 500",
+   "scenario": "switch_off",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 5.07 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 103,
+     "matched_ber": 0.033528645833333336
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 6,
+     "matched_ber": 0.001953125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 7,
+     "matched_ber": 0.0022786458333333335
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.3, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.6, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 9,
+     "matched_ber": 0.0029296875
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.9, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 14,
+     "matched_ber": 0.004557291666666667
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 22,
+     "missed_frames": 1,
+     "bit_errors": 12,
+     "matched_ber": 0.004076086956521739
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500",
+   "scenario": "shadow",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.6, sigma 0.05 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 3,
+     "matched_ber": 0.0009765625
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 1,
+     "matched_ber": 0.0003255208333333333
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 2.0 L3 Philips 10 cm 250",
+   "scenario": "switch_on",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 2.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 2.0 L3 Philips 10 cm 250",
+   "scenario": "switch_off",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 2.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_on ratio 1.0 L3 Philips 10 cm 250",
+   "scenario": "switch_on",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 3,
+     "matched_ber": 0.0009765625
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 7,
+     "matched_ber": 0.0022786458333333335
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 18,
+     "matched_ber": 0.005859375
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "switch_off ratio 1.0 L3 Philips 10 cm 250",
+   "scenario": "switch_off",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "switch at 9.10 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 19,
+     "missed_frames": 0,
+     "bit_errors": 31,
+     "matched_ber": 0.010091145833333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 4,
+     "matched_ber": 0.0013020833333333333
+    },
+    "idle two-tone | b": {
+     "correct_frames": 12,
+     "missed_frames": 12,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 23,
+     "missed_frames": 0,
+     "bit_errors": 4,
+     "matched_ber": 0.0013020833333333333
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.3, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 10,
+     "matched_ber": 0.0032552083333333335
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 20,
+     "missed_frames": 3,
+     "bit_errors": 4,
+     "matched_ber": 0.001488095238095238
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.6, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 20,
+     "missed_frames": 0,
+     "bit_errors": 16,
+     "matched_ber": 0.005208333333333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 19,
+     "missed_frames": 3,
+     "bit_errors": 12,
+     "matched_ber": 0.004464285714285714
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.9, sigma 0.25 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 19,
+     "missed_frames": 0,
+     "bit_errors": 25,
+     "matched_ber": 0.008138020833333334
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 18,
+     "missed_frames": 4,
+     "bit_errors": 20,
+     "matched_ber": 0.0078125
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250",
+   "scenario": "shadow",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "depth 0.6, sigma 0.05 s",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 20,
+     "missed_frames": 0,
+     "bit_errors": 11,
+     "matched_ber": 0.0035807291666666665
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 19,
+     "missed_frames": 3,
+     "bit_errors": 7,
+     "matched_ber": 0.0026041666666666665
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 137 Hz x0.5 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.633,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "137 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 9,
+     "missed_frames": 13,
+     "bit_errors": 13,
+     "matched_ber": 0.009232954545454546
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 137 Hz x1.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.899,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "137 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 655,
+     "matched_ber": 0.21321614583333334
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 731,
+     "matched_ber": 0.23795572916666666
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 752,
+     "matched_ber": 0.24479166666666666
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 137 Hz x2.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.473,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "137 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 4,
+     "missed_frames": 0,
+     "bit_errors": 63,
+     "matched_ber": 0.0205078125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1409,
+     "matched_ber": 0.4586588541666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 11,
+     "bit_errors": 29,
+     "matched_ber": 0.017427884615384616
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1391,
+     "matched_ber": 0.4527994791666667
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1381,
+     "matched_ber": 0.4495442708333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 437 Hz x0.5 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.633,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "437 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 437 Hz x1.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.899,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "437 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 155,
+     "matched_ber": 0.050455729166666664
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 252,
+     "matched_ber": 0.08203125
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 19,
+     "bit_errors": 31,
+     "matched_ber": 0.0484375
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 20,
+     "bit_errors": 72,
+     "matched_ber": 0.140625
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 293,
+     "matched_ber": 0.09537760416666667
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 22,
+     "bit_errors": 38,
+     "matched_ber": 0.1484375
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 274,
+     "matched_ber": 0.08919270833333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 22,
+     "bit_errors": 91,
+     "matched_ber": 0.35546875
+    }
+   }
+  },
+  {
+   "name": "pwm 437 Hz x2.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.473,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "437 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 886,
+     "matched_ber": 0.2884114583333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 894,
+     "matched_ber": 0.291015625
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 906,
+     "matched_ber": 0.294921875
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 905,
+     "matched_ber": 0.2945963541666667
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 1370 Hz x0.5 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.633,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1370 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 1370 Hz x1.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.899,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1370 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 1370 Hz x2.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.473,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1370 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 20,
+     "missed_frames": 0,
+     "bit_errors": 6,
+     "matched_ber": 0.001953125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 304,
+     "matched_ber": 0.09895833333333333
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 349,
+     "matched_ber": 0.11360677083333333
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 426,
+     "matched_ber": 0.138671875
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 1700 Hz x0.5 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 1.633,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1700 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 74,
+     "matched_ber": 0.024088541666666668
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 17,
+     "missed_frames": 3,
+     "bit_errors": 36,
+     "matched_ber": 0.013392857142857142
+    }
+   }
+  },
+  {
+   "name": "pwm 1700 Hz x1.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.899,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1700 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1264,
+     "matched_ber": 0.4114583333333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 1700 Hz x2.0 500",
+   "scenario": "pwm",
+   "rate": 500,
+   "first": 4147.859379200001,
+   "period": 8.0025776,
+   "ratio": 0.473,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1700 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1403,
+     "matched_ber": 0.4567057291666667
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 137 Hz x0.5 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.6,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "137 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 9,
+     "matched_ber": 0.0029296875
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 137 Hz x1.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.889,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "137 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 437,
+     "matched_ber": 0.14225260416666666
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 478,
+     "matched_ber": 0.15559895833333334
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 480,
+     "matched_ber": 0.15625
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 137 Hz x2.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.471,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "137 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1043,
+     "matched_ber": 0.3395182291666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1079,
+     "matched_ber": 0.3512369791666667
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1077,
+     "matched_ber": 0.3505859375
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "pwm 437 Hz x0.5 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.6,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "437 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 437 Hz x1.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.889,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "437 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 437 Hz x2.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.471,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "437 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 18,
+     "missed_frames": 3,
+     "bit_errors": 102,
+     "matched_ber": 0.03794642857142857
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 19,
+     "missed_frames": 2,
+     "bit_errors": 103,
+     "matched_ber": 0.036576704545454544
+    }
+   }
+  },
+  {
+   "name": "pwm 1370 Hz x0.5 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.6,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1370 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 1370 Hz x1.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.889,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1370 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 1370 Hz x2.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.471,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1370 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 7,
+     "missed_frames": 0,
+     "bit_errors": 56,
+     "matched_ber": 0.018229166666666668
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 18,
+     "bit_errors": 58,
+     "matched_ber": 0.07552083333333333
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 156,
+     "matched_ber": 0.05078125
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 16,
+     "bit_errors": 193,
+     "matched_ber": 0.1884765625
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 237,
+     "matched_ber": 0.0771484375
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 15,
+     "bit_errors": 307,
+     "matched_ber": 0.2664930555555556
+    }
+   }
+  },
+  {
+   "name": "pwm 1700 Hz x0.5 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 1.6,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1700 Hz square, p-p 0.5 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "pwm 1700 Hz x1.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.889,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1700 Hz square, p-p 1.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 626,
+     "matched_ber": 0.20377604166666666
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 2,
+     "missed_frames": 19,
+     "bit_errors": 26,
+     "matched_ber": 0.040625
+    }
+   }
+  },
+  {
+   "name": "pwm 1700 Hz x2.0 250",
+   "scenario": "pwm",
+   "rate": 250,
+   "first": 4146.0068192,
+   "period": 16.005147599999997,
+   "ratio": 0.471,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "1700 Hz square, p-p 2.0 x swing",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 1466,
+     "matched_ber": 0.4772135416666667
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 2.0 L2 table 20 cm (quiet)",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 2.0,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 1.0 L2 table 20 cm (quiet)",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 1.0,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 2,
+     "missed_frames": 22,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 23,
+     "bit_errors": 28,
+     "matched_ber": 0.21875
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.7 L2 table 20 cm (quiet)",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.7,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 3,
+     "matched_ber": 0.0009765625
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 21,
+     "missed_frames": 0,
+     "bit_errors": 4,
+     "matched_ber": 0.0013020833333333333
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 16,
+     "missed_frames": 0,
+     "bit_errors": 11,
+     "matched_ber": 0.0035807291666666665
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 13,
+     "missed_frames": 1,
+     "bit_errors": 15,
+     "matched_ber": 0.005095108695652174
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 11,
+     "missed_frames": 0,
+     "bit_errors": 22,
+     "matched_ber": 0.007161458333333333
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 8,
+     "missed_frames": 6,
+     "bit_errors": 23,
+     "matched_ber": 0.009982638888888888
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.5 L2 table 20 cm (quiet)",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.5,
+   "background": "L2 table 20 cm (quiet)",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 5,
+     "missed_frames": 0,
+     "bit_errors": 50,
+     "matched_ber": 0.016276041666666668
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 2,
+     "missed_frames": 0,
+     "bit_errors": 65,
+     "matched_ber": 0.021158854166666668
+    },
+    "idle two-tone | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 0,
+     "missed_frames": 24,
+     "bit_errors": 0,
+     "matched_ber": null
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 173,
+     "matched_ber": 0.056315104166666664
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 0,
+     "missed_frames": 16,
+     "bit_errors": 134,
+     "matched_ber": 0.130859375
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 0,
+     "missed_frames": 0,
+     "bit_errors": 190,
+     "matched_ber": 0.061848958333333336
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 0,
+     "missed_frames": 17,
+     "bit_errors": 63,
+     "matched_ber": 0.0703125
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 2.0 L1 tube 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 2.0,
+   "background": "L1 tube 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 1.0 L1 tube 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 1.0,
+   "background": "L1 tube 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.7 L1 tube 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.7,
+   "background": "L1 tube 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.5 L1 tube 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.5,
+   "background": "L1 tube 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 2.0 L3 Philips 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 2.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 1.0 L3 Philips 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 1.0,
+   "background": "L3 Philips 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 23,
+     "missed_frames": 1,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.7 L3 Philips 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.7,
+   "background": "L3 Philips 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 13,
+     "missed_frames": 0,
+     "bit_errors": 39,
+     "matched_ber": 0.0126953125
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 6,
+     "missed_frames": 18,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.5 L3 Philips 10 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.5,
+   "background": "L3 Philips 10 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 4,
+     "missed_frames": 0,
+     "bit_errors": 283,
+     "matched_ber": 0.09212239583333333
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 3,
+     "missed_frames": 21,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 2.0 L3 Philips 20 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 2.0,
+   "background": "L3 Philips 20 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 1.0 L3 Philips 20 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 1.0,
+   "background": "L3 Philips 20 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.7 L3 Philips 20 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.7,
+   "background": "L3 Philips 20 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 15,
+     "missed_frames": 0,
+     "bit_errors": 33,
+     "matched_ber": 0.0107421875
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "idle two-tone | b": {
+     "correct_frames": 8,
+     "missed_frames": 16,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  },
+  {
+   "name": "rate1000 ratio 0.5 L3 Philips 20 cm",
+   "scenario": "rate1000",
+   "rate": 1000,
+   "first": 3400.37,
+   "period": 4.001284,
+   "ratio": 0.5,
+   "background": "L3 Philips 20 cm",
+   "detail": "ideal edges",
+   "results": {
+    "idle two-tone | a": {
+     "correct_frames": 3,
+     "missed_frames": 0,
+     "bit_errors": 261,
+     "matched_ber": 0.0849609375
+    },
+    "through-burst harmonic | a": {
+     "correct_frames": 22,
+     "missed_frames": 0,
+     "bit_errors": 14,
+     "matched_ber": 0.004557291666666667
+    },
+    "idle two-tone | b": {
+     "correct_frames": 4,
+     "missed_frames": 20,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "through-burst harmonic | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 10 harmonics | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | a": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    },
+    "streaming 5 harmonics, alternate (Uno) | b": {
+     "correct_frames": 24,
+     "missed_frames": 0,
+     "bit_errors": 0,
+     "matched_ber": 0.0
+    }
+   }
+  }
+ ]
+}

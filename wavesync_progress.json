@@ -86,7 +86,7 @@
         "The L2-table lamp is battery powered; its type and a charging procedure (start each L2-table block fully charged, stop if lux falls more than about 10%) must be recorded before S2.",
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found."
       ],
-      "next_action": "Expansion decision with the user (Phase 3 shows the pilot conditions are all decoded by the through-burst receiver; v3.5/L4 is to be decided now that Phase 3 is done).",
+      "next_action": "User decision on the reframed question and the new recordings (wavesync_uno_feasibility.md section 3); B needs the PWM light source to use.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -566,5 +566,41 @@
       "name": "External validation and research report",
       "status": "pending"
     }
-  ]
+  ],
+  "offline_questions_2026_12_06": {
+    "request": "Before any new recording, answer offline: (1) Uno feasibility of the stronger receiver incl. a streaming version, vs the tiny MLP/CNN; (2) where the stronger receiver breaks (semi-synthetic stress tests from real recordings); then recommend a reframed question and the smallest new recording set. Phase 4 not started; Manchester simulation-only.",
+    "report": "wavesync_uno_feasibility.md",
+    "evidence": [
+      "wavesync_uno_feasibility.json",
+      "wavesync_stress.json",
+      "wavesync_stress.csv",
+      "wavesync_stress.md",
+      "hardware/ws_stream/ws_stream.h",
+      "hardware/ws_stream/ws_stream.ino",
+      "hardware/ws_stream_host/wavesync_stream_host.c",
+      "hardware/ws_stream_bench/",
+      "wavesync_stream.py",
+      "wavesync_avr_cycles.py",
+      "wavesync_stress.py",
+      "test_wavesync_stream.py"
+    ],
+    "answers": {
+      "feasibility": "Batch through-burst does not fit (one 0.25 s window = 2,000 bytes). Streaming decision-directed LMS version: 5 harmonics with alternate updates = 2,848 cycles/sample (+~90 interrupt) of 4,000 at 250 and 500 bps (simulated, about 75 %), 262 B state + 56 B stack, about 3.2 KB flash; decodes 600/600 pilot frames at both levels. 10 harmonics every update = 6,657 cycles (does not fit). Simulated AVR output equals the laptop build on 14,000 real samples. Tiny models in plain C int8 (unoptimised): MLP 41,357 cycles/bit at 500 bps (budget 32,000) and 60,541 at 250 bps (64,000); CNN 51,955 / 116,302: only the MLP at 250 bps is marginal.",
+      "stress": "Stronger receiver holds 22-24/24 down to swing/flicker about 0.3 (pilot worst real ratio 0.86); lamp switches and shadows cost at most 1-2 frames. Breaks on non-mains periodic interference at amplitude of about the swing (137 Hz, 437 Hz at 500 bps, 1,370 Hz at 2x: 0/24) where the idle two-tone fit can survive 137 Hz; at very small absolute swings (and the Phase 1 acquisition's 10-count minimum); at ratio about 0.2 on sharp/mixed flicker; streaming version fails when flicker grows between calibration and burst (4-7/24, synthetic); Uno variant aliases 1,700 Hz onto 300 Hz (0/24 from 1x).",
+      "recommendation": "Reframe: how far a model-based streaming canceller takes no-pause OOK on the ATmega328P under real indoor lighting, and whether a tiny learned receiver adds anything where the model is wrong (non-mains PWM interference, lamp changes) over an equally budgeted classical extension. Smallest recordings: A live Uno verification (1 benchmark + 2), B PWM-dimmed source (1 check + 12), C L3 at ratio about 0.4-0.5 (1 check + 12), D lamp switched after calibration / mid-burst (4). B needs the user's PWM light source; D needs a timed prompt in the pilot script."
+    },
+    "limitations": [
+      "Cycle counts are simulated, not measured on hardware.",
+      "The streaming receiver was revised five times after seeing failures on the real pilot recordings (also the Phase 3 evaluation data); stress tests were run once on the frozen design.",
+      "Stress tests are semi-synthetic (one LED source recording, ideal PWM squares, ideal 1,000 bps edges, no tube start-up transient, room-B dark background).",
+      "ML cycle counts are for unoptimised C with placeholder weights."
+    ],
+    "reproduce": [
+      "python -m pytest -q test_wavesync_stream.py test_wavesync_classical.py (needs gcc; WAVESYNC_BUILD = a scratch folder)",
+      "python wavesync_stress.py --out-json wavesync_stress.json --out-csv wavesync_stress.csv --out-md wavesync_stress.md",
+      "sh hardware/ws_stream_bench/count_cycles.sh BUILD_DIR first12000_E1_L3_10cm_500.u16 first12000_E1_L3_10cm_250.u16",
+      "arduino-cli compile -b arduino:avr:uno hardware/ws_stream"
+    ],
+    "status": "answered offline; awaiting the user's decision on the reframed question and the recordings"
+  }
 }

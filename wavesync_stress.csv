@@ -1,0 +1,969 @@
+case,scenario,rate,background,ratio,detail,receiver,level,correct_frames,missed_frames,bit_errors
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,idle two-tone,a,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,idle two-tone,b,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,1.0,swing 44.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,idle two-tone,a,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,through-burst harmonic,a,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,idle two-tone,b,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,through-burst harmonic,b,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.8,swing 35.2,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,idle two-tone,a,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,through-burst harmonic,a,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,idle two-tone,b,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,through-burst harmonic,b,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.6,swing 26.4,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,idle two-tone,a,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,through-burst harmonic,a,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,idle two-tone,b,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,through-burst harmonic,b,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.5,swing 22.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,idle two-tone,a,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,through-burst harmonic,a,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,idle two-tone,b,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,through-burst harmonic,b,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.4,swing 17.6,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,idle two-tone,a,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,through-burst harmonic,a,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,idle two-tone,b,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,through-burst harmonic,b,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.3 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.3,swing 13.2,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,idle two-tone,a,19,0,10
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,through-burst harmonic,a,24,0,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,idle two-tone,b,2,22,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,through-burst harmonic,b,1,23,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,streaming 10 harmonics,a,24,0,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,streaming 10 harmonics,b,24,0,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.2 L1 tube 10 cm 500,ratio,500,L1 tube 10 cm,0.2,swing 8.8,"streaming 5 harmonics, alternate (Uno)",b,23,0,1
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,idle two-tone,a,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,idle two-tone,b,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,1.0,swing 100.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,idle two-tone,a,23,0,10
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,through-burst harmonic,a,24,0,0
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,idle two-tone,b,20,0,10
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,through-burst harmonic,b,24,0,0
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.8,swing 80.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,idle two-tone,a,17,0,70
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,through-burst harmonic,a,24,0,0
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,idle two-tone,b,17,5,6
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,through-burst harmonic,b,23,1,0
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.6,swing 60.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,idle two-tone,a,11,0,206
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,through-burst harmonic,a,23,0,15
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,idle two-tone,b,13,8,21
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,through-burst harmonic,b,24,0,0
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.5,swing 50.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,idle two-tone,a,5,0,349
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,through-burst harmonic,a,23,0,15
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,idle two-tone,b,11,12,9
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,through-burst harmonic,b,24,0,0
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.4,swing 40.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,idle two-tone,a,2,0,583
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,through-burst harmonic,a,23,0,15
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,idle two-tone,b,5,19,0
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,through-burst harmonic,b,24,0,0
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.3 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.3,swing 30.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,idle two-tone,a,1,0,852
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,through-burst harmonic,a,22,0,38
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,idle two-tone,b,2,21,3
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,through-burst harmonic,b,24,0,0
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,streaming 10 harmonics,a,24,0,0
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,streaming 10 harmonics,b,24,0,0
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,"streaming 5 harmonics, alternate (Uno)",a,16,0,21
+ratio 0.2 L3 Philips 10 cm 500,ratio,500,L3 Philips 10 cm,0.2,swing 20.0,"streaming 5 harmonics, alternate (Uno)",b,15,2,27
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,idle two-tone,a,24,0,0
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,idle two-tone,b,23,0,37
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,1.0,swing 113.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,idle two-tone,a,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,through-burst harmonic,a,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,idle two-tone,b,23,0,36
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,through-burst harmonic,b,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.8,swing 90.4,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,idle two-tone,a,15,0,54
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,through-burst harmonic,a,24,0,0
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,idle two-tone,b,15,6,38
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,through-burst harmonic,b,23,0,23
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.6,swing 67.8,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,idle two-tone,a,8,0,169
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,through-burst harmonic,a,24,0,0
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,idle two-tone,b,12,9,42
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,through-burst harmonic,b,24,0,0
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.5,swing 56.5,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,idle two-tone,a,5,0,360
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,through-burst harmonic,a,23,0,4
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,idle two-tone,b,11,11,38
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,through-burst harmonic,b,24,0,0
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.4,swing 45.2,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,idle two-tone,a,1,0,581
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,through-burst harmonic,a,23,0,16
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,idle two-tone,b,4,20,0
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,through-burst harmonic,b,24,0,0
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.3 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.3,swing 33.9,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,idle two-tone,a,0,0,919
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,through-burst harmonic,a,23,0,16
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,idle two-tone,b,2,22,0
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,through-burst harmonic,b,24,0,0
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,streaming 10 harmonics,a,24,0,0
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,streaming 10 harmonics,b,24,0,0
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,"streaming 5 harmonics, alternate (Uno)",a,22,0,5
+ratio 0.2 L3 Philips 20 cm 500,ratio,500,L3 Philips 20 cm,0.2,swing 22.6,"streaming 5 harmonics, alternate (Uno)",b,21,0,5
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,idle two-tone,a,14,0,275
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,idle two-tone,b,11,13,0
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,1.0,swing 43.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,idle two-tone,a,12,0,400
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,through-burst harmonic,a,24,0,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,idle two-tone,b,10,14,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,through-burst harmonic,b,24,0,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.8,swing 34.4,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,idle two-tone,a,9,0,527
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,through-burst harmonic,a,24,0,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,idle two-tone,b,8,16,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,through-burst harmonic,b,24,0,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.6,swing 25.8,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,idle two-tone,a,9,0,613
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,through-burst harmonic,a,24,0,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,idle two-tone,b,8,16,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,through-burst harmonic,b,24,0,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.5,swing 21.5,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,idle two-tone,a,7,0,729
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,through-burst harmonic,a,24,0,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,idle two-tone,b,7,17,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,through-burst harmonic,b,24,0,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.4,swing 17.2,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,idle two-tone,a,6,0,837
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,through-burst harmonic,a,24,0,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,idle two-tone,b,6,18,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,through-burst harmonic,b,24,0,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.3 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.3,swing 12.9,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,idle two-tone,a,4,0,955
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,through-burst harmonic,a,22,0,17
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,idle two-tone,b,1,23,0
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,through-burst harmonic,b,0,24,0
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,streaming 10 harmonics,a,24,0,0
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,streaming 10 harmonics,b,24,0,0
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.2 L1 tube 10 cm 250,ratio,250,L1 tube 10 cm,0.2,swing 8.6,"streaming 5 harmonics, alternate (Uno)",b,23,0,1
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,idle two-tone,a,21,0,10
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,idle two-tone,b,20,3,4
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,1.0,swing 100.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,idle two-tone,a,19,0,60
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,through-burst harmonic,a,24,0,0
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,idle two-tone,b,17,5,16
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,through-burst harmonic,b,24,0,0
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.8,swing 80.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,idle two-tone,a,15,0,137
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,through-burst harmonic,a,24,0,0
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,idle two-tone,b,15,7,14
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,through-burst harmonic,b,24,0,0
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.6,swing 60.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,idle two-tone,a,10,0,224
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,through-burst harmonic,a,24,0,0
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,idle two-tone,b,12,9,22
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,through-burst harmonic,b,24,0,0
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.5,swing 50.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,idle two-tone,a,5,0,346
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,through-burst harmonic,a,24,0,0
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,idle two-tone,b,8,12,22
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,through-burst harmonic,b,24,0,0
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.4,swing 40.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,idle two-tone,a,2,0,515
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,through-burst harmonic,a,24,0,0
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,idle two-tone,b,4,17,26
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,through-burst harmonic,b,24,0,0
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.3 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.3,swing 30.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,idle two-tone,a,0,0,853
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,through-burst harmonic,a,23,0,15
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,idle two-tone,b,1,19,50
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,through-burst harmonic,b,24,0,0
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,streaming 10 harmonics,a,15,0,63
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,streaming 10 harmonics,b,15,5,22
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,"streaming 5 harmonics, alternate (Uno)",a,8,0,126
+ratio 0.2 L3 Philips 10 cm 250,ratio,250,L3 Philips 10 cm,0.2,swing 20.0,"streaming 5 harmonics, alternate (Uno)",b,5,6,107
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,idle two-tone,a,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,idle two-tone,b,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,1.0,swing 111.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,idle two-tone,a,23,0,1
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,through-burst harmonic,a,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,idle two-tone,b,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,through-burst harmonic,b,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.8,swing 88.8,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,idle two-tone,a,18,0,48
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,through-burst harmonic,a,24,0,0
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,idle two-tone,b,20,2,2
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,through-burst harmonic,b,24,0,0
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.6,swing 66.6,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,idle two-tone,a,13,0,130
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,through-burst harmonic,a,24,0,0
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,idle two-tone,b,12,8,17
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,through-burst harmonic,b,24,0,0
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.5,swing 55.5,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,idle two-tone,a,4,0,237
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,through-burst harmonic,a,24,0,0
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,idle two-tone,b,6,17,4
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,through-burst harmonic,b,23,0,28
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.4,swing 44.4,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,idle two-tone,a,0,0,489
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,through-burst harmonic,a,24,0,0
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,idle two-tone,b,2,20,5
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,through-burst harmonic,b,24,0,0
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.3 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.3,swing 33.3,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,idle two-tone,a,0,0,799
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,through-burst harmonic,a,24,0,0
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,idle two-tone,b,0,22,23
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,through-burst harmonic,b,24,0,0
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,streaming 10 harmonics,a,24,0,0
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,streaming 10 harmonics,b,24,0,0
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,"streaming 5 harmonics, alternate (Uno)",a,23,0,1
+ratio 0.2 L3 Philips 20 cm 250,ratio,250,L3 Philips 20 cm,0.2,swing 22.2,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,idle two-tone,a,22,0,13
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,through-burst harmonic,a,24,0,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,idle two-tone,b,17,7,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,through-burst harmonic,b,24,0,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,streaming 10 harmonics,a,24,0,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,streaming 10 harmonics,b,24,0,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 1.0 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,1.0,swing 75.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,idle two-tone,a,15,0,122
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,through-burst harmonic,a,23,0,14
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,idle two-tone,b,13,11,0
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,through-burst harmonic,b,24,0,0
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,streaming 10 harmonics,a,24,0,0
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,streaming 10 harmonics,b,24,0,0
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.8 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.8,swing 60.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,idle two-tone,a,10,0,289
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,through-burst harmonic,a,24,0,0
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,idle two-tone,b,7,16,3
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,through-burst harmonic,b,24,0,0
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,streaming 10 harmonics,a,24,0,0
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,streaming 10 harmonics,b,24,0,0
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.6 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.6,swing 45.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,idle two-tone,a,5,0,415
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,through-burst harmonic,a,24,0,0
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,idle two-tone,b,5,17,8
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,through-burst harmonic,b,24,0,0
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,streaming 10 harmonics,a,24,0,0
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,streaming 10 harmonics,b,24,0,0
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.5 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.5,swing 37.5,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,idle two-tone,a,3,0,575
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,through-burst harmonic,a,23,0,7
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,idle two-tone,b,4,20,0
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,through-burst harmonic,b,24,0,0
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,streaming 10 harmonics,a,24,0,0
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,streaming 10 harmonics,b,24,0,0
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+ratio 0.4 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.4,swing 30.0,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,idle two-tone,a,2,0,732
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,through-burst harmonic,a,24,0,0
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,idle two-tone,b,2,21,4
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,through-burst harmonic,b,24,0,0
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,streaming 10 harmonics,a,24,0,0
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,streaming 10 harmonics,b,24,0,0
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,"streaming 5 harmonics, alternate (Uno)",a,23,0,1
+ratio 0.3 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.3,swing 22.5,"streaming 5 harmonics, alternate (Uno)",b,23,0,1
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,idle two-tone,a,0,0,957
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,through-burst harmonic,a,23,0,3
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,idle two-tone,b,0,23,1
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,through-burst harmonic,b,24,0,0
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,streaming 10 harmonics,a,5,0,257
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,streaming 10 harmonics,b,7,11,101
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,"streaming 5 harmonics, alternate (Uno)",a,7,0,184
+ratio 0.2 L3+L4 mix 10 cm 500,ratio,500,L3+L4 mix 10 cm,0.2,swing 15.0,"streaming 5 harmonics, alternate (Uno)",b,7,7,117
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,idle two-tone,a,24,0,0
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,through-burst harmonic,a,23,0,8
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,idle two-tone,b,24,0,0
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,through-burst harmonic,b,23,0,9
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,a,23,0,5
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,b,23,1,0
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,23,0,13
+switch_on ratio 2.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,23,1,0
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,idle two-tone,a,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,through-burst harmonic,a,23,0,9
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,idle two-tone,b,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,through-burst harmonic,b,23,0,12
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,idle two-tone,a,24,0,0
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,through-burst harmonic,a,23,0,21
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,idle two-tone,b,12,12,0
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,through-burst harmonic,b,22,0,43
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,a,22,0,12
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,b,22,2,0
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,23,0,20
+switch_on ratio 1.0 L1 tube 10 cm 500,switch_on,500,L1 tube 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,22,2,0
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,idle two-tone,a,24,0,0
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,through-burst harmonic,a,23,0,14
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,idle two-tone,b,12,12,0
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,through-burst harmonic,b,23,0,15
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,a,23,0,62
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,b,23,1,0
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,23,0,57
+switch_off ratio 1.0 L1 tube 10 cm 500,switch_off,500,L1 tube 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,23,1,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,a,23,0,9
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,b,22,0,28
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,a,21,0,37
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,a,23,0,9
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,b,21,1,39
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,b,23,0,30
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,a,22,0,67
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,a,23,0,18
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,b,22,0,68
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,b,23,0,20
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 500,shadow,500,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,idle two-tone,a,24,0,0
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,through-burst harmonic,a,23,0,5
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,idle two-tone,b,24,0,0
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,through-burst harmonic,b,22,0,33
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,a,23,0,10
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,b,23,1,0
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,23,0,19
+switch_on ratio 2.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,23,1,0
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,idle two-tone,a,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,through-burst harmonic,a,23,0,5
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,idle two-tone,b,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,through-burst harmonic,b,23,0,6
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 2.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,idle two-tone,a,24,0,0
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,through-burst harmonic,a,23,0,15
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,idle two-tone,b,12,12,0
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,through-burst harmonic,b,22,0,65
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,a,23,0,53
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,b,23,1,0
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,23,0,50
+switch_on ratio 1.0 L1 tube 10 cm 250,switch_on,250,L1 tube 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,23,1,0
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,idle two-tone,a,24,0,0
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,through-burst harmonic,a,23,0,11
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,idle two-tone,b,11,13,0
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,through-burst harmonic,b,23,0,24
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 1.0 L1 tube 10 cm 250,switch_off,250,L1 tube 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,a,11,0,305
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,b,11,12,21
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.3 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,a,11,0,327
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,b,11,12,38
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,b,23,0,22
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,a,11,0,359
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,a,23,0,10
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,b,11,13,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,b,23,0,10
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.9 sigma 0.25 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,a,12,0,306
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,b,11,13,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.05 s L1 tube 10 cm 250,shadow,250,L1 tube 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,idle two-tone,a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,through-burst harmonic,a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,idle two-tone,b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,through-burst harmonic,b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,idle two-tone,a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,through-burst harmonic,a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,idle two-tone,b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,through-burst harmonic,b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,2.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,idle two-tone,a,20,0,41
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,through-burst harmonic,a,22,0,21
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,idle two-tone,b,12,12,0
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,through-burst harmonic,b,23,0,13
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,a,24,0,0
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,b,23,1,0
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_on ratio 1.0 L3 Philips 10 cm 500,switch_on,500,L3 Philips 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,23,1,0
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,idle two-tone,a,15,0,103
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,through-burst harmonic,a,23,0,6
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,idle two-tone,b,12,12,0
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,through-burst harmonic,b,23,0,7
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 1.0 L3 Philips 10 cm 500,switch_off,500,L3 Philips 10 cm,1.0,switch at 5.07 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,a,23,0,9
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,a,22,0,14
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,b,22,1,12
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,a,23,0,3
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,b,23,0,1
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 500,shadow,500,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,idle two-tone,a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,through-burst harmonic,a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,idle two-tone,b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,through-burst harmonic,b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,b,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_on ratio 2.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,idle two-tone,a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,through-burst harmonic,a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,idle two-tone,b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,through-burst harmonic,b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 2.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,2.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,idle two-tone,a,22,0,3
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,through-burst harmonic,a,23,0,7
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,idle two-tone,b,12,12,0
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,through-burst harmonic,b,22,0,18
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,a,24,0,0
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,b,23,1,0
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_on ratio 1.0 L3 Philips 10 cm 250,switch_on,250,L3 Philips 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,23,1,0
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,idle two-tone,a,19,0,31
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,through-burst harmonic,a,23,0,4
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,idle two-tone,b,12,12,0
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,through-burst harmonic,b,23,0,4
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,a,24,0,0
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,streaming 10 harmonics,b,24,0,0
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+switch_off ratio 1.0 L3 Philips 10 cm 250,switch_off,250,L3 Philips 10 cm,1.0,switch at 9.10 s,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,a,21,0,10
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",idle two-tone,b,20,3,4
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.3 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.3, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,a,20,0,16
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",idle two-tone,b,19,3,12
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,a,19,0,25
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,a,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",idle two-tone,b,18,4,20
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",through-burst harmonic,b,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.9 sigma 0.25 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.9, sigma 0.25 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,a,20,0,11
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",idle two-tone,b,19,3,7
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",through-burst harmonic,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,a,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s",streaming 10 harmonics,b,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+shadow depth 0.6 sigma 0.05 s L3 Philips 10 cm 250,shadow,250,L3 Philips 10 cm,1.0,"depth 0.6, sigma 0.05 s","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing",through-burst harmonic,b,9,13,13
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 137 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"137 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,23,1,0
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing",through-burst harmonic,a,0,0,655
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing",through-burst harmonic,b,0,24,0
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,0,0,731
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,0,24,0
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,752
+pwm 137 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"137 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing",idle two-tone,a,4,0,63
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing",through-burst harmonic,a,0,0,1409
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing",idle two-tone,b,0,11,29
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing",through-burst harmonic,b,0,24,0
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,0,0,1391
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,0,24,0
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,1381
+pwm 137 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"137 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing",through-burst harmonic,b,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 437 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"437 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing",idle two-tone,a,0,0,155
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing",through-burst harmonic,a,0,0,252
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing",idle two-tone,b,0,19,31
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing",through-burst harmonic,b,0,20,72
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,0,0,293
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,0,22,38
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,274
+pwm 437 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"437 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,22,91
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing",idle two-tone,a,0,0,886
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing",through-burst harmonic,a,0,0,894
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing",idle two-tone,b,0,24,0
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing",through-burst harmonic,b,0,24,0
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,0,0,906
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,0,24,0
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,905
+pwm 437 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"437 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing",through-burst harmonic,b,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 1370 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1370 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing",through-burst harmonic,a,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing",through-burst harmonic,b,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 1370 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1370 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing",idle two-tone,a,20,0,6
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing",through-burst harmonic,a,0,0,304
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing",idle two-tone,b,24,0,0
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing",through-burst harmonic,b,0,24,0
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,0,0,349
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,0,24,0
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,426
+pwm 1370 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1370 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing",through-burst harmonic,b,24,0,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,15,0,74
+pwm 1700 Hz x0.5 500,pwm,500,L2 table 20 cm (quiet),1.633,"1700 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,17,3,36
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing",through-burst harmonic,a,24,0,0
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing",through-burst harmonic,b,24,0,0
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,1264
+pwm 1700 Hz x1.0 500,pwm,500,L2 table 20 cm (quiet),0.899,"1700 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing",idle two-tone,a,24,0,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing",through-burst harmonic,a,24,0,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing",idle two-tone,b,24,0,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing",through-burst harmonic,b,24,0,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,1403
+pwm 1700 Hz x2.0 500,pwm,500,L2 table 20 cm (quiet),0.473,"1700 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing",through-burst harmonic,b,21,0,9
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 137 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"137 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing",through-burst harmonic,a,0,0,437
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing",through-burst harmonic,b,0,24,0
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,0,0,478
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,0,24,0
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,480
+pwm 137 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"137 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing",idle two-tone,a,24,0,0
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing",through-burst harmonic,a,0,0,1043
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing",idle two-tone,b,24,0,0
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing",through-burst harmonic,b,0,24,0
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,0,0,1079
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,0,24,0
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,1077
+pwm 137 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"137 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing",through-burst harmonic,b,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 437 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"437 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing",through-burst harmonic,a,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing",through-burst harmonic,b,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 437 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"437 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing",idle two-tone,a,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing",through-burst harmonic,a,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing",idle two-tone,b,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing",through-burst harmonic,b,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,18,3,102
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 437 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"437 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,19,2,103
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing",through-burst harmonic,b,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 1370 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1370 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing",through-burst harmonic,a,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing",through-burst harmonic,b,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 1370 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1370 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing",idle two-tone,a,24,0,0
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing",through-burst harmonic,a,7,0,56
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing",idle two-tone,b,24,0,0
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing",through-burst harmonic,b,0,18,58
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,0,0,156
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,0,16,193
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,237
+pwm 1370 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1370 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,15,307
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing",idle two-tone,a,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing",through-burst harmonic,a,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing",idle two-tone,b,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing",through-burst harmonic,b,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",a,24,0,0
+pwm 1700 Hz x0.5 250,pwm,250,L2 table 20 cm (quiet),1.6,"1700 Hz square, p-p 0.5 x swing","streaming 5 harmonics, alternate (Uno)",b,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing",idle two-tone,a,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing",through-burst harmonic,a,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing",idle two-tone,b,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing",through-burst harmonic,b,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,626
+pwm 1700 Hz x1.0 250,pwm,250,L2 table 20 cm (quiet),0.889,"1700 Hz square, p-p 1.0 x swing","streaming 5 harmonics, alternate (Uno)",b,2,19,26
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing",idle two-tone,a,24,0,0
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing",through-burst harmonic,a,24,0,0
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing",idle two-tone,b,24,0,0
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing",through-burst harmonic,b,24,0,0
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing",streaming 10 harmonics,a,24,0,0
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing",streaming 10 harmonics,b,24,0,0
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",a,0,0,1466
+pwm 1700 Hz x2.0 250,pwm,250,L2 table 20 cm (quiet),0.471,"1700 Hz square, p-p 2.0 x swing","streaming 5 harmonics, alternate (Uno)",b,0,24,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 2.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,idle two-tone,b,2,22,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,through-burst harmonic,b,0,23,28
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 1.0 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,idle two-tone,a,21,0,3
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,through-burst harmonic,a,21,0,4
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,idle two-tone,b,0,24,0
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,through-burst harmonic,b,0,24,0
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,streaming 10 harmonics,a,16,0,11
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,streaming 10 harmonics,b,13,1,15
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,11,0,22
+rate1000 ratio 0.7 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,8,6,23
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,idle two-tone,a,5,0,50
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,through-burst harmonic,a,2,0,65
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,idle two-tone,b,0,24,0
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,through-burst harmonic,b,0,24,0
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,streaming 10 harmonics,a,0,0,173
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,streaming 10 harmonics,b,0,16,134
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,0,0,190
+rate1000 ratio 0.5 L2 table 20 cm (quiet),rate1000,1000,L2 table 20 cm (quiet),0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,0,17,63
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 2.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 1.0 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 0.7 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 0.5 L1 tube 10 cm,rate1000,1000,L1 tube 10 cm,0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 2.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,idle two-tone,b,23,1,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 1.0 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,idle two-tone,a,13,0,39
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,idle two-tone,b,6,18,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 0.7 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,idle two-tone,a,4,0,283
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,idle two-tone,b,3,21,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 0.5 L3 Philips 10 cm,rate1000,1000,L3 Philips 10 cm,0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 2.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,2.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,idle two-tone,a,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,idle two-tone,b,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 1.0 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,1.0,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,idle two-tone,a,15,0,33
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,through-burst harmonic,a,24,0,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,idle two-tone,b,8,16,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 0.7 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.7,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,idle two-tone,a,3,0,261
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,through-burst harmonic,a,22,0,14
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,idle two-tone,b,4,20,0
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,through-burst harmonic,b,24,0,0
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,streaming 10 harmonics,a,24,0,0
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,streaming 10 harmonics,b,24,0,0
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",a,24,0,0
+rate1000 ratio 0.5 L3 Philips 20 cm,rate1000,1000,L3 Philips 20 cm,0.5,ideal edges,"streaming 5 harmonics, alternate (Uno)",b,24,0,0

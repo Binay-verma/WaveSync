@@ -1,0 +1,205 @@
+{
+ "method": "wavesync_avr_cycles.py: instruction-level simulation of avr-gcc 7.3.0 -Os code for the ATmega328P, datasheet cycle counts; input = first 12,000 samples of E1 L3 10 cm recordings (500 bps: spb 8; 250 bps: spb 16); ML: 2,000 calls, one inference per call. Not yet measured on hardware.",
+ "budget": {
+  "cycles_per_sample": 4000,
+  "cycles_per_bit_500bps": 32000,
+  "cycles_per_bit_250bps": 64000,
+  "sampling_isr_cycles_per_sample_estimate": 90
+ },
+ "equivalence_check": {
+  "samples": 14000,
+  "spb": 8,
+  "cycles_per_sample_mean": 6659.8,
+  "cycles_per_sample_p99": 6811,
+  "cycles_per_sample_max": 7298,
+  "budget_cycles_per_sample": 4000,
+  "stack_bytes_inside_call": 53,
+  "outputs_differing_from_laptop_build": 0,
+  "note": "NH=10, every update: 14,000 real samples, simulated AVR outputs equal the laptop build's outputs"
+ },
+ "streaming_receiver": {
+  "NH=10 split=1 spb=8": {
+   "samples": 12000,
+   "spb": 8,
+   "cycles_per_sample_mean": 6656.8,
+   "cycles_per_sample_p99": 6811,
+   "cycles_per_sample_max": 7298,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 53,
+   "outputs_differing_from_laptop_build": null
+  },
+  "NH=10 split=2 spb=8": {
+   "samples": 12000,
+   "spb": 8,
+   "cycles_per_sample_mean": 4818.1,
+   "cycles_per_sample_p99": 4959,
+   "cycles_per_sample_max": 5447,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 54,
+   "outputs_differing_from_laptop_build": null
+  },
+  "NH=6 split=1 spb=8": {
+   "samples": 12000,
+   "spb": 8,
+   "cycles_per_sample_mean": 4188.6,
+   "cycles_per_sample_p99": 4327,
+   "cycles_per_sample_max": 4829,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 56,
+   "outputs_differing_from_laptop_build": null
+  },
+  "NH=6 split=2 spb=8": {
+   "samples": 12000,
+   "spb": 8,
+   "cycles_per_sample_mean": 3260.0,
+   "cycles_per_sample_p99": 3395,
+   "cycles_per_sample_max": 3903,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 56,
+   "outputs_differing_from_laptop_build": null
+  },
+  "NH=5 split=2 spb=8": {
+   "samples": 12000,
+   "spb": 8,
+   "cycles_per_sample_mean": 2848.4,
+   "cycles_per_sample_p99": 3122,
+   "cycles_per_sample_max": 3632,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 56,
+   "outputs_differing_from_laptop_build": null
+  },
+  "NH=4 split=2 spb=8": {
+   "samples": 12000,
+   "spb": 8,
+   "cycles_per_sample_mean": 2467.2,
+   "cycles_per_sample_p99": 2602,
+   "cycles_per_sample_max": 3102,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 56,
+   "outputs_differing_from_laptop_build": null
+  }
+ },
+ "streaming_receiver_250bps": {
+  "NH=5 split=2 spb=16": {
+   "samples": 12000,
+   "spb": 16,
+   "cycles_per_sample_mean": 2847.9,
+   "cycles_per_sample_p99": 3098,
+   "cycles_per_sample_max": 3644,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 56,
+   "outputs_differing_from_laptop_build": null
+  },
+  "NH=6 split=2 spb=16": {
+   "samples": 12000,
+   "spb": 16,
+   "cycles_per_sample_mean": 3259.5,
+   "cycles_per_sample_p99": 3389,
+   "cycles_per_sample_max": 3903,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 56,
+   "outputs_differing_from_laptop_build": null
+  }
+ },
+ "uno_sketch_compile": {
+  "sketch": "hardware/ws_stream/ws_stream.ino (NH=10, Arduino core, Serial)",
+  "flash_bytes": 5704,
+  "global_sram_bytes": 619,
+  "note": "Uno: 32,256 flash, 2,048 SRAM"
+ },
+ "receiver_only_build": {
+  "NH=10": {
+   "text": 3206,
+   "bss_data": 368
+  },
+  "NH=6": {
+   "text": 3182,
+   "bss_data": 288
+  },
+  "NH=5": {
+   "text": 3190,
+   "bss_data": 268
+  },
+  "NH=4": {
+   "text": 3188,
+   "bss_data": 248
+  },
+  "note": "text includes the 512-byte sine table and C start-up; bss includes the receiver state"
+ },
+ "ml_inference_per_bit": {
+  "MLP 500 bps (L=12)": {
+   "samples": 2000,
+   "spb": 8,
+   "cycles_per_sample_mean": 41356.9,
+   "cycles_per_sample_p99": 41712,
+   "cycles_per_sample_max": 41718,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 70,
+   "outputs_differing_from_laptop_build": null
+  },
+  "MLP 250 bps (L=24)": {
+   "samples": 2000,
+   "spb": 8,
+   "cycles_per_sample_mean": 60540.6,
+   "cycles_per_sample_p99": 60945,
+   "cycles_per_sample_max": 60950,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 80,
+   "outputs_differing_from_laptop_build": null
+  },
+  "CNN centre-only 500 bps (L=12,k=5)": {
+   "samples": 2000,
+   "spb": 8,
+   "cycles_per_sample_mean": 51955.1,
+   "cycles_per_sample_p99": 52320,
+   "cycles_per_sample_max": 52326,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 82,
+   "outputs_differing_from_laptop_build": null
+  },
+  "CNN centre-only 250 bps (L=24,k=9)": {
+   "samples": 2000,
+   "spb": 8,
+   "cycles_per_sample_mean": 116302.2,
+   "cycles_per_sample_p99": 117431,
+   "cycles_per_sample_max": 117439,
+   "budget_cycles_per_sample": 4000,
+   "stack_bytes_inside_call": 126,
+   "outputs_differing_from_laptop_build": null
+  },
+  "sizes": {
+   "MLP 500": {
+    "text": 1996,
+    "bss": 197
+   },
+   "MLP 250": {
+    "text": 2196,
+    "bss": 221
+   },
+   "CNN 500": {
+    "text": 1904,
+    "bss": 197
+   },
+   "CNN 250": {
+    "text": 2242,
+    "bss": 221
+   }
+  },
+  "note": "Plain C int8 inference with int32 accumulators (library multiply calls), modulo indexing and an integer square root for the 80-sample normalisation; placeholder weights; not optimised. Field cycles_per_sample_* here means cycles per inference (one per bit)."
+ },
+ "decoding_on_real_recordings": {
+  "NH=10 split=1": "level (a) 600/600, (b) 599/600 (E1 L3 10 cm 500 bps frame 0 missed)",
+  "NH=10 split=2": "600/600, 600/600",
+  "NH=6 split=1": "600/600, 599/600",
+  "NH=6 split=2": "600/600, 600/600",
+  "NH=5 split=2": "600/600, 600/600",
+  "NH=4 split=2": "600/600, 600/600"
+ },
+ "design_history": [
+  "v1: per-sample LED decision, swing floor 6x mean |residual|: 600 (a) / 592 (b) on real data (frame 0 missed on all 8 L3 recordings)",
+  "v2: floor 2x max |residual|: 596 (b)",
+  "v3: delayed update with middle-half LED decision, floor from the smoothed residual: 597 (b)",
+  "v4: fast swing start: 598 (b)",
+  "v5 (frozen): 3 guard bits as Phase 1: 599 (b). All changes were made after seeing failures on the real pilot recordings (which are also the Phase 3 evaluation data); the stress tests were run once on v5."
+ ]
+}
