@@ -1,47 +1,38 @@
 {% extends "base.html" %}
-{% block title %}AI status and next steps{% endblock %}
+{% block title %}Uno & AI{% endblock %}
 {% block content %}
-{% set c = classical %}
-<h1>AI status and next steps</h1>
-<div class="keyresult"><b>Plain answer:</b> the AI part is <b>not yet shown to beat the classical receiver</b>. The AI receivers have
-not been trained and evaluated on held-out recordings yet. On the pilot data the best classical receiver already decodes
-{{ c.totals.level_a['through-burst harmonic'].correct }}/{{ c.frames }} and {{ c.totals.level_b['through-burst harmonic'].correct }}/{{ c.frames }}
-frames, so there is almost nothing left for an AI receiver to improve on this data.</div>
+{% set u = uno %}{% set c = classical %}
+<h1>Running on the Uno, and the AI part</h1>
 
-<h2>What is ready</h2>
-<ul>
-  <li><b>Labels:</b> every sample of the 25 signal recordings has a true LED state from aligning the known transmitted sequence (see
-    <a href="{{ page_url('how') }}">How it works</a>).</li>
-  <li><b>Pipeline:</b> <code>wavesync_ml.py</code> cuts windows around each bit, splits training and test data by whole session
-    (no window from a test recording is ever used for training), and trains a small MLP ({{ ml.mlp_params }} parameters) and a small 1D CNN
-    ({{ ml.cnn_params }} parameters).</li>
-  <li><b>A pipeline check ran end to end</b> (train on {{ ml.train }}, test on {{ ml.test }}). It is marked
-    "{{ ml.status }}", so its numbers are not reported as a result.</li>
-  <li><b>Uno budgets</b> for both models are estimated (simulated) on the <a href="{{ page_url('uno') }}">Uno page</a>.</li>
+<h2>Does the flicker canceller fit on the Uno? <span class="tag sim">SIMULATED</span></h2>
+<figure><img src="{{ asset('plots/uno_cycles.png') }}" alt="Cycles per sample for receiver variants against the 4,000-cycle budget">
+<figcaption>Simulated cycle counts from the compiled code, not measured on a board.</figcaption></figure>
+<ul class="tight">
+  <li>The Uno has 4,000 CPU cycles per sample (16 MHz ÷ 4,000 samples/s).</li>
+  <li>A streaming version with 5 harmonics needs about {{ '{:,}'.format(u.rows[4].mean) }} cycles per sample and {{ u.rows[4].ram }} bytes of RAM. It fits,
+    and it still decodes all 600 frames.</li>
+  <li>It has <b>not yet been run on the board</b>.</li>
 </ul>
 
-<h2>Why the AI isn't shown to win</h2>
-<ol>
-  <li><b>The classical receiver leaves little room on mains flicker.</b> Mains flicker is a regular, predictable wave (100 Hz and
-    its multiples). A model of exactly that shape, re-fitted every 0.25 s, removes it almost perfectly: 1 wrong frame in 600 at
-    level (a), 0 at level (b).</li>
-  <li><b>The hard cases are few.</b> Only 4 of the 25 recordings (L3 at 20 cm) cause any errors, so even a perfect AI receiver could only
-    differ from the classical one on a handful of frames. That is too few to show a real difference.</li>
-  <li><b>Where the classical model breaks, we have no real recordings yet.</b> In the semi-synthetic stress tests it fails with
-    interference that is <i>not</i> tied to the mains (PWM-dimmed light) at about the size of the LED step. That is where a learned
-    receiver might help, and it has not been recorded.</li>
-</ol>
+<h2>AI status</h2>
+<div class="keyresult"><b>The AI receiver is not yet shown to beat the classical one.</b>
+<ul class="tight">
+  <li><b>Ready:</b> labels, a train/test split by session, and a small MLP ({{ ml.mlp_params }} parameters) and 1D CNN ({{ ml.cnn_params }} parameters).</li>
+  <li><b>Not done:</b> training and testing on held-out recordings.</li>
+  <li><b>Why it's hard to win:</b> mains flicker is regular, and the classical canceller already gets {{ c.totals.level_a['through-burst harmonic'].correct }}–{{ c.totals.level_b['through-burst harmonic'].correct }}/{{ c.frames }}.</li>
+</ul></div>
+<figure><img src="{{ asset('plots/uno_ml.png') }}" alt="Cycles per bit for tiny MLP and CNN against the bit budget">
+<figcaption><span class="tag sim">SIMULATED</span> On the Uno, only the MLP at 250 bits/s fits the time budget, and only just.</figcaption></figure>
+
+<h2>Where AI might help <span class="tag semi">SEMI-SYNTHETIC</span></h2>
+<p>Real flicker recordings plus a scaled real LED signal (not new recordings). The canceller holds down to a ratio of about
+0.3, but it breaks on PWM-style interference that is not tied to 100 Hz. That is where a learned receiver might help.</p>
+<figure><img src="{{ asset('plots/stress_ratio.png') }}" alt="Semi-synthetic stress test: correct frames against ratio"></figure>
 
 <h2>Next steps</h2>
-<ol>
-  <li><b>PWM interference from an ESP32:</b> drive a light with PWM at frequencies that are not multiples of 100 Hz, record
-    signal, LED-off and blocked-light runs as in the pilot, and see whether the classical model fails on real light as it does
-    in the stress test.</li>
-  <li><b>Hybrid classical + AI receiver:</b> keep the harmonic canceller for mains flicker and let a tiny model decide the bits from
-    what is left, then compare it with the classical receiver alone on held-out recordings, with the same timing (level a) and end to
-    end (level b).</li>
-  <li><b>Live Uno test:</b> run <code>ws_stream.ino</code> on the receiver Uno with the real optical link, measure its cycles, memory and
-    live decoding rate, and check them against the simulated numbers.</li>
+<ol class="tight">
+  <li>Record real PWM interference (from an ESP32-driven light).</li>
+  <li>Test a hybrid: the classical canceller, then a tiny AI model.</li>
+  <li>Run the receiver live on the Uno and measure its real time and memory.</li>
 </ol>
-<p>If the held-out results show no gain, that is reported as the result.</p>
 {% endblock %}

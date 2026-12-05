@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Team and references{% endblock %}
 {% block content %}
-<h1>Team, acknowledgements and references</h1>
+<h1>Team and references</h1>
 
 <h2>Team</h2>
 <ul>{% for n in team %}<li>{{ n }}</li>{% endfor %}</ul>
@@ -11,9 +11,6 @@
 <ul>{% for a in acknowledgements %}<li>{{ a }}</li>{% endfor %}</ul>
 {% endif %}
 
-<h2>Software used</h2>
-<p>Arduino Uno sketches built and uploaded with arduino-cli; analysis in Python (NumPy, Matplotlib); this site in Flask.
-Source code, results and the progress record are in the project repository.</p>
 
 <h2>References</h2>
 <p>Sources cited in the project's research plan whose authors and venue could be confirmed.</p>

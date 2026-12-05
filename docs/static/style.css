@@ -72,3 +72,15 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .feed .t { color: #999; margin-right: .5rem; }
 .err { color: #b00020; font-weight: 600; min-height: 1.4em; }
 .testbox { font-size: 1.1rem; }
+/* simplified layout */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin: 1.2rem 0; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+.stat b { display: block; font-size: 2rem; line-height: 1.15; color: var(--blue); }
+.stat span { font-size: .9rem; color: var(--ink2); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; font-weight: 600; }
+.flow span { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .45rem .8rem; }
+.flow i { color: var(--ink2); font-style: normal; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .9rem; margin: 1rem 0; }
+details summary { cursor: pointer; font-weight: 600; color: var(--ink2); }
+details[open] summary { margin-bottom: .5rem; }
+ul.tight li { margin: .2rem 0; }

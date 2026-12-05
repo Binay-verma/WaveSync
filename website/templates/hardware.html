@@ -2,67 +2,23 @@
 {% block title %}Hardware{% endblock %}
 {% block content %}
 <h1>Hardware</h1>
-<p class="lead">Two Arduino Uno boards on a bench, both connected to the laptop by USB. One drives a white LED, the
-other reads a BPW34 photodiode through an LM358 amplifier.</p>
-
-<figure>
-  <img src="{{ asset('img/setup_bench.jpg') }}" alt="The two Arduino boards and breadboards on the bench, with the LED lit">
-  <figcaption>The two-Uno setup on the bench (cropped from a photo taken on 2026-12-05; cropped so that no people are
-  shown).</figcaption>
-</figure>
-
-<h2>Transmitter circuit</h2>
-<figure><img src="{{ asset('img/tx_circuit.svg') }}" alt="Transmitter circuit: Arduino D3 to a 100 ohm resistor to the white LED to ground"></figure>
-<p>Pin D3 goes high (5 V) for a 1 bit and low for a 0 bit. The 100 Ω resistor limits the current.</p>
-
-<h2>Receiver circuit</h2>
-<figure><img src="{{ asset('img/rx_circuit.svg') }}" alt="Receiver circuit: BPW34 from 5 V to a 10 kilo-ohm load, LM358 non-inverting amplifier with 10 kilo-ohm feedback and 1 kilo-ohm to ground, output to A0"></figure>
-
-<h3>Why the gain is 11</h3>
-<ol>
-  <li>Light makes the reverse-biased photodiode pass a small current <i>I</i>; more light, more current.</li>
-  <li>That current flows through the 10 kΩ load, so the voltage at pin 3 is <span class="eq">V3 = I × 10 kΩ</span> (Ohm's law).</li>
-  <li>The LM358 is a non-inverting amplifier. The 10 kΩ feedback and the 1 kΩ to ground divide the output, and
-    the op-amp adjusts its output until pin 2 equals pin 3:
-    <span class="eq">V3 = Vout × 1 kΩ / (1 kΩ + 10 kΩ)</span></li>
-  <li>So <span class="eq">Vout = V3 × (1 + 10 kΩ / 1 kΩ) = 11 × V3</span>.</li>
-</ol>
-<p>Vout goes to A0. The Uno's 10-bit ADC maps 0–5 V to 0–1023, so 1 count ≈ 4.9 mV. On a single 5 V supply
-the LM358 output can't rise above about 3.5 V (about 715 counts). If room light alone pushes the output up
-there, the amplifier is saturated and the LED can't add anything. No pilot recording reached that level.</p>
-<p class="src">Source: Phase 1 build guide, recorded in <code>hardware/demo/README.md</code>. Pilot clipping check:
-<code>wavesync_progress.json</code> (pilot review: clipping "none").</p>
-
-<h2>Components</h2>
-<div class="tablewrap"><table>
-<tr><th>Part</th><th>Used for</th></tr>
-<tr><td>Arduino Uno × 2</td><td>One transmitter, one receiver (ATmega328P, 16 MHz, 2 KB RAM, 32 KB flash)</td></tr>
-<tr><td>White LED + 100 Ω resistor</td><td>Light source on transmitter pin D3</td></tr>
-<tr><td>BPW34 photodiode</td><td>Light sensor</td></tr>
-<tr><td>LM358 op-amp</td><td>Amplifies the photodiode voltage 11 times</td></tr>
-<tr><td>Resistors 10 kΩ × 2, 1 kΩ × 1</td><td>Photodiode load, feedback, gain</td></tr>
-<tr><td>BH1750 light sensor</td><td>Measures room light in lux before and after each pilot recording</td></tr>
-<tr><td>HC-SR04 ultrasonic sensor</td><td>Measures the transmitter distance automatically (the ruler is the official measurement)</td></tr>
-<tr><td>Breadboards × 2, jumper wires, USB cables</td><td>Building and powering both boards</td></tr>
-</table></div>
-
-<h2>Sensor roles</h2>
 <div class="grid2">
-  <div class="card"><h3>BH1750 (lux)</h3>
-  On the receiver Uno, I²C on A4 (SDA) and A5 (SCL), address 0x23. It sits beside the BPW34, facing the same way,
-  and reads room light with the transmitter LED off, in continuous high-resolution mode (lux = raw ÷ 1.2). The
-  logger reads it before and after each recording, so a change in room light during a recording can be detected.</div>
-  <div class="card"><h3>HC-SR04 (distance)</h3>
-  On the receiver Uno, Trig on D9 and Echo on D10. Distance in cm = echo time in µs ÷ 58, because sound travels
-  about 0.0343 cm/µs and the echo covers the distance twice. In Phase 1 it was weak (mostly 8–9 of 10 valid echoes at
-  7–19 cm), so the <b>ruler distance is the official one</b> and the HC-SR04 value is recorded alongside it. The live demo
-  prints it after every message.</div>
+  <figure><img src="{{ asset('img/tx_circuit.svg') }}" alt="Transmitter: D3, 100 ohm, white LED, ground"><figcaption>Transmitter</figcaption></figure>
+  <figure><img src="{{ asset('img/rx_circuit.svg') }}" alt="Receiver: BPW34, 10k load, LM358 with 10k feedback and 1k to ground, output to A0"><figcaption>Receiver</figcaption></figure>
 </div>
 
-<h2>Sketches</h2>
-<div class="tablewrap"><table>
-<tr><th>Use</th><th>Transmitter Uno</th><th>Receiver Uno</th></tr>
-<tr><td>Live demo (Phase 1, text at 100 bits/s)</td><td><code>hardware/demo/WaveSync_TX</code></td><td><code>hardware/demo/WaveSync_RX</code> (decodes on the Uno)</td></tr>
-<tr><td>Pilot recordings (250/500 bits/s)</td><td><code>hardware/WaveSync_PRBS_TX</code></td><td><code>hardware/WaveSync_RawLogger</code> (samples A0 at 4,000/s and streams the raw values to the laptop; decoding is done offline)</td></tr>
-</table></div>
+<h2>Why the gain is 11</h2>
+<p>Light → photodiode current <i>I</i> → <span class="eq">V3 = I × 10 kΩ</span>. The LM358 is a non-inverting amplifier:</p>
+<p><span class="eq">Vout = V3 × (1 + 10 kΩ / 1 kΩ) = 11 × V3</span></p>
+<p>The Uno reads 0–5 V as 0–1023 (1 count ≈ 4.9 mV). The amplifier tops out at about 3.5 V (≈715 counts); no recording reached it.</p>
+
+<h2>Parts</h2>
+<table>
+<tr><th>Part</th><th>Role</th></tr>
+<tr><td>Arduino Uno × 2</td><td>Transmitter and receiver (16 MHz, 2 KB RAM)</td></tr>
+<tr><td>White LED + 100 Ω</td><td>Sends the bits (pin D3)</td></tr>
+<tr><td>BPW34 + LM358, 10 kΩ × 2, 1 kΩ</td><td>Light sensor and ×11 amplifier (to A0)</td></tr>
+<tr><td>BH1750</td><td>Room light in lux, recorded before and after each recording</td></tr>
+<tr><td>HC-SR04</td><td>Distance (Trig D9, Echo D10). The ruler is the official distance.</td></tr>
+</table>
 {% endblock %}

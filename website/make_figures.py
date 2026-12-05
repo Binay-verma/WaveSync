@@ -216,7 +216,7 @@ def fig_uno():
         ax.text(val + 80, v, f"{val:,.0f}" + ("  (over budget)" if val > budget else ""),
                 va="center", fontsize=8, color=INK)
     ax.axvline(budget, color=INK, linewidth=1.2, linestyle="--")
-    ax.text(budget + 60, -0.55, "budget: 4,000 cycles per sample", fontsize=8, color=INK)
+    ax.text(budget + 60, 0.5, "budget: 4,000 cycles per sample", fontsize=8, color=INK, va="center")
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], fontsize=9, color=INK)
     ax.set_xlim(0, 8400)

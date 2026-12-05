@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uno & AI · WaveSync</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">WaveSync</a>
+  <nav>
+    
+    <a href="index.html" class="">Home</a>
+    
+    <a href="how-it-works.html" class="">How it works</a>
+    
+    <a href="hardware.html" class="">Hardware</a>
+    
+    <a href="results.html" class="">Results</a>
+    
+    <a href="uno-and-ai.html" class="active">Uno &amp; AI</a>
+    
+    <a href="references.html" class="">References</a>
+    
+  </nav>
+</header>
+<main>
+
+
+<h1>Running on the Uno, and the AI part</h1>
+
+<h2>Does the flicker canceller fit on the Uno? <span class="tag sim">SIMULATED</span></h2>
+<figure><img src="static/plots/uno_cycles.png" alt="Cycles per sample for receiver variants against the 4,000-cycle budget">
+<figcaption>Simulated cycle counts from the compiled code, not measured on a board.</figcaption></figure>
+<ul class="tight">
+  <li>The Uno has 4,000 CPU cycles per sample (16 MHz ÷ 4,000 samples/s).</li>
+  <li>A streaming version with 5 harmonics needs about 2,848 cycles per sample and 268 bytes of RAM. It fits,
+    and it still decodes all 600 frames.</li>
+  <li>It has <b>not yet been run on the board</b>.</li>
+</ul>
+
+<h2>AI status</h2>
+<div class="keyresult"><b>The AI receiver is not yet shown to beat the classical one.</b>
+<ul class="tight">
+  <li><b>Ready:</b> labels, a train/test split by session, and a small MLP (684 parameters) and 1D CNN (385 parameters).</li>
+  <li><b>Not done:</b> training and testing on held-out recordings.</li>
+  <li><b>Why it's hard to win:</b> mains flicker is regular, and the classical canceller already gets 599–600/600.</li>
+</ul></div>
+<figure><img src="static/plots/uno_ml.png" alt="Cycles per bit for tiny MLP and CNN against the bit budget">
+<figcaption><span class="tag sim">SIMULATED</span> On the Uno, only the MLP at 250 bits/s fits the time budget, and only just.</figcaption></figure>
+
+<h2>Where AI might help <span class="tag semi">SEMI-SYNTHETIC</span></h2>
+<p>Real flicker recordings plus a scaled real LED signal (not new recordings). The canceller holds down to a ratio of about
+0.3, but it breaks on PWM-style interference that is not tied to 100 Hz. That is where a learned receiver might help.</p>
+<figure><img src="static/plots/stress_ratio.png" alt="Semi-synthetic stress test: correct frames against ratio"></figure>
+
+<h2>Next steps</h2>
+<ol class="tight">
+  <li>Record real PWM interference (from an ESP32-driven light).</li>
+  <li>Test a hybrid: the classical canceller, then a tiny AI model.</li>
+  <li>Run the receiver live on the Uno and measure its real time and memory.</li>
+</ol>
+
+</main>
+<footer>
+  <p>WaveSync: visible-light data link between two Arduino Unos under real room lighting.
+  Every number on this site comes from the project's committed result files; simulated and
+  semi-synthetic results are labelled as such.
+  The live demo runs only on the laptop with the boards connected.</p>
+</footer>
+</body>
+</html>

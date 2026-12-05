@@ -19,15 +19,12 @@ import content  # noqa: E402
 # (endpoint, file name for the static export, nav title)
 PAGES = [
     ("home", "index.html", "Home"),
-    ("problem", "problem.html", "The problem"),
-    ("hardware", "hardware.html", "Hardware"),
     ("how", "how-it-works.html", "How it works"),
-    ("dataset", "dataset.html", "Dataset"),
+    ("hardware", "hardware.html", "Hardware"),
     ("results", "results.html", "Results"),
-    ("uno", "uno.html", "Running on the Uno"),
-    ("ai", "ai-status.html", "AI status"),
+    ("ai", "uno-and-ai.html", "Uno & AI"),
     ("demo", None, "Live demo"),
-    ("team", "team.html", "Team & references"),
+    ("team", "references.html", "References"),
 ]
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
