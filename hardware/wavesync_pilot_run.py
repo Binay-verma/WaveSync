@@ -76,7 +76,7 @@ RECORDINGS = {
 BLOCKED_R_NOISE = 0.1  # Real LED-off recordings give r of about 0.04 in the same search.
 
 FIELDS = (
-    "key", "plan_version", "attempt", "status", "file", "setup", "capture", "lamp", "lamp_description",
+    "key", "plan_version", "attempt", "status", "file", "setup", "capture", "lamp", "lamp_description", "room",
     "session", "ruler_distance_cm", "hcsr04_distance_cm", "hcsr04_valid_echoes",
     "distance_diff_cm", "hcsr04_reference_cm", "hcsr04_shift_cm", "lux_before", "lux_after", "lux_change_pct", "lux_method",
     "distance_method", "bit_rate_bps", "seconds", "sample_rate_hz", "adc_bits",
@@ -104,7 +104,7 @@ def build_plan(config):
                     for setup, capture in RECORDINGS:
                         plan.append({
                             "session": session, "lamp": lamp["id"],
-                            "lamp_description": lamp["description"],
+                            "lamp_description": lamp["description"], "room": config.get("room", ""),
                             "distance_cm": distance, "rate": rate,
                             "setup": setup, "capture": capture,
                             "seconds": RECORDINGS[setup, capture][rate],
@@ -596,6 +596,8 @@ def load_config(data_dir):
         print("Saved pilot settings:")
         print(json.dumps(config, indent=2))
         if ask("Use these? Enter = yes, n = enter new ones: ", "n") == "":
+            if not config.get("room"):
+                raise SystemExit(f"{path} has no \"room\": add the room the lamps are in (e.g. \"A\").")
             return config
     print("Enter the pilot conditions.")
     lamps = []
@@ -607,10 +609,11 @@ def load_config(data_dir):
                  input("  Two ruler distances in cm, comma separated (e.g. 10,20): ").split(",")]
     sessions = [value.strip() for value in
                 input("  Two session IDs, comma separated (e.g. S1,S2): ").split(",")]
+    room = input("  Room the lamps are in (e.g. A): ").strip()
     if (len(distances) != 2 or len(sessions) != 2 or any(d <= 0 for d in distances)
-            or not all(lamp["id"] for lamp in lamps) or not all(sessions)):
-        raise SystemExit("Need two lamp IDs, two positive distances and two session IDs.")
-    config = {"lamps": lamps, "distances_cm": distances, "sessions": sessions}
+            or not all(lamp["id"] for lamp in lamps) or not all(sessions) or not room):
+        raise SystemExit("Need two lamp IDs, two positive distances, two session IDs and a room.")
+    config = {"lamps": lamps, "distances_cm": distances, "sessions": sessions, "room": room}
     data_dir.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     return config
@@ -709,7 +712,7 @@ def main():
             row = {
                 "key": key, "plan_version": PLAN_VERSION, "attempt": attempt, "setup": item["setup"],
                 "capture": item["capture"], "lamp": item["lamp"],
-                "lamp_description": item["lamp_description"], "session": item["session"],
+                "lamp_description": item["lamp_description"], "room": item["room"], "session": item["session"],
                 "ruler_distance_cm": f"{item['distance_cm']:g}", "lux_method": LUX_METHOD,
                 "distance_method": DISTANCE_METHOD, "bit_rate_bps": item["rate"],
                 "seconds": item["seconds"], "sample_rate_hz": SAMPLE_HZ, "adc_bits": 10,

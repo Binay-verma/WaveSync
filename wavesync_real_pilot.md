@@ -6,6 +6,23 @@
 
 **Checks (v1; see the v2 revision below).** Confirm timestamp cadence and continuity, measure LED swing and flicker, count samples at the amplifier and ADC ceilings, and verify usable labels for bits and frames. Check that an apparent recoverable single-Uno signal disappears when the optical path is blocked. Review the pilot before expanding the fixture list.
 
+## Correction (2026-12-05): L1 is a tube light, and the recordings were made in two rooms
+
+**What was wrong.** L1 was described as a CFL ("CFL, ceiling, on" in the S1 settings and metadata; "CFL" in this document and the progress file). The user corrected this on 2026-12-05: there is no CFL. L1 is a tube light in room A. Recordings were also not all made in one room, which the earlier text assumed.
+
+**Rooms.**
+- Room A: L1 (tube light, type unknown) and L2 (table lamp). S1 was recorded here. S2 must be recorded here, with the same tube light and table lamp.
+- Room B: L3 (Philips 18 W LED bulb) and L4, a second tube light on the wall opposite L3 (same type as L1, different fixture and room). E1, E2 and the L4 checks were recorded here.
+
+**What was changed.**
+- L1's description is now "tube light (type unknown), room A" in both settings files and in all 21 L1 metadata rows (old value "CFL, ceiling, on").
+- A `room` column was added to both metadata files (S1 rows A; E1 and E2 rows B) and to the pilot script, which now refuses settings without a room.
+- Wording that called L1 a CFL in this document and in `wavesync_progress.json` was corrected in place.
+- The lamp ID `L1-CFL` is kept unchanged as a label, because it is part of file names, recording keys and committed results. It does not mean the lamp is a CFL.
+- Raw captures were not changed: they hold only the lamp ID.
+
+**Limitation.** Lamp and room are confounded: every L1 and L2 recording is from room A and every L3 recording from room B. A difference between L1/L2 and L3 results (flicker, background, decoder errors) can come from the lamp or from the room (other light sources, surfaces, distances to the lamp). Comparisons between S1 and E1/E2 must say so. Comparing L4 (room B tube light) with L1 (room A tube light) and with L3 (room B) can partly separate lamp type from room.
+
 ## Protocol revision v2 (2026-12-05)
 
 This revision replaces the single-Uno recordings. The v1 text below is kept unchanged for the record. Where it conflicts with this section, this section applies to recordings tagged `plan_version` v2 in the metadata.
@@ -38,7 +55,7 @@ This revision replaces the single-Uno recordings. The v1 text below is kept unch
 
 The intake's calibration LED-off check used to compare the raw calibration window's peak-to-peak range with half the median LED swing. It now applies the same rule after subtracting the lamp tones fitted on that window. The frame-0 conditions are unchanged.
 
-**Reason.** At 20 cm the LED swing (52.5 counts) is close to the CFL flicker (49 counts peak-to-peak), so a flicker-only window failed the old rule although the LED was off. After subtracting the fitted tones, that window's range is 10.3 counts.
+**Reason.** At 20 cm the LED swing (52.5 counts) is close to the L1 tube light's flicker (49 counts peak-to-peak), so a flicker-only window failed the old rule although the LED was off. After subtracting the fitted tones, that window's range is 10.3 counts.
 
 **Effect on kept recordings.** On all 8 kept recordings, the 10 cm verdicts are unchanged and only the 20 cm 500 bps signal changes, from fail to pass. Its old report is kept as `.intake.check_v1.json`.
 
@@ -52,9 +69,9 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 
 **Lamp.** L3: 18 W white mains LED bulb (Philips), in a fixed position. Record the position (photo, height and distance from the bench) before the first L3 session.
 
-**L3 flicker check (2026-12-05, about 19:45).** 10 s of A0 with only L3 on, the transmitter LED dark, the BPW34 in its pilot position. The BH1750 read 21.7 lx before and after. 40,000 samples, no dropped samples, ADC 6–96, no clipping. The file is outside Git in `WaveSync_pilot_data/checks/`. It is compared with the S1 CFL LED-off recording at 10 cm, 500 bps (attempt 2). Both were measured with `wavesync_flicker_profile.py`. Each lamp was at its own fixed position, so the amplitudes describe these fixtures at this bench, not lamp types in general.
+**L3 flicker check (2026-12-05, about 19:45).** 10 s of A0 with only L3 on, the transmitter LED dark, the BPW34 in its pilot position. The BH1750 read 21.7 lx before and after. 40,000 samples, no dropped samples, ADC 6–96, no clipping. The file is outside Git in `WaveSync_pilot_data/checks/`. It is compared with the S1 L1 (tube light, room A) LED-off recording at 10 cm, 500 bps (attempt 2). Both were measured with `wavesync_flicker_profile.py`. Each lamp was at its own fixed position, so the amplitudes describe these fixtures at this bench, not lamp types in general.
 
-| | L3 (18 W Philips LED) | L1 (CFL) |
+| | L3 (18 W Philips LED, room B) | L1 (tube light, room A) |
 | --- | --- | --- |
 | Main flicker frequency | 100.3 Hz (twice the 50.15 Hz mains) | 100.2 Hz (twice the 50.1 Hz mains) |
 | Amplitude of the 100 Hz part | 37.8 counts | 16.5 counts |
@@ -71,7 +88,7 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 - 24 recordings without 30 cm, 36 with it.
 - Unchanged: optical frame, packet format, firmware, logger, intake checks, HC-SR04 rule (reference per session and distance), evaluation rules. Data go to a separate folder (`WaveSync_L3_data`) with its own settings file (lamp L3, distances, sessions E1 and E2), run with the pilot script's `--data-dir`. No code change is needed.
 
-**Why L3.** Its flicker differs from the CFL in the way that matters for this receiver: at a similar room light (about 22 vs 27 lx) its 100 Hz flicker is 2.3 times larger, and its strong 200 and 300 Hz parts and fast edges are not captured by the receiver's two-tone flicker model. At 20 cm the LED swing in S1 was 38–76 counts, below L3's 90-count flicker. It is therefore a harder, real interference condition. Decoder errors under L3 are a result to measure, not a reason to exclude a recording.
+**Why L3.** Its flicker differs from L1 (tube light) in the way that matters for this receiver: at a similar room light (about 22 vs 27 lx, measured in different rooms) its 100 Hz flicker is 2.3 times larger, and its strong 200 and 300 Hz parts and fast edges are not captured by the receiver's two-tone flicker model. At 20 cm the LED swing in S1 was 38–76 counts, below L3's 90-count flicker. It is therefore a harder, real interference condition. Decoder errors under L3 are a result to measure, not a reason to exclude a recording.
 
 **Decision 1 (approved): 30 cm.** No 30 cm recording exists yet. A rough extrapolation from S1 (10 cm about 170 counts, 20 cm about 65) suggests about 30–40 counts at 30 cm; this is an estimate, not a measurement. At the start of E1, record one 30 cm, 500 bps signal test under L3. Include 30 cm in both sessions only if there is no clipping and `wavesync_labels.py` aligns the burst with all 24 payloads reproduced and a crossing residual below 0.5 samples RMS (half the one-sample uncertain-label margin). Otherwise record why and keep 10 and 20 cm only.
 
@@ -136,9 +153,9 @@ With the burst method all 18 signal recordings pass A, B and C, and D passes for
 
 ## Protocol revision v3.4 (2026-12-05, updated the same evening): E2 tonight, S2 on a separate day
 
-**Change.** Scheduling only. After E1 the setup is fully rebuilt and L3 session E2 is recorded tonight on it: E2 is recorded the same day as E1, but on a fully rebuilt setup, with L3 (Philips 18 W) in its E1 holder. E2 uses the E1 plan: 20 cm then 10 cm, 500 and 250 bps, each signal, LED-off (25 s, revision v3.3) and blocked-light control. L3 is on; the CFL and the table lamp are off. A slow-blink aim check (500 ms on, 500 ms off, A0 jump shown live) runs at the start and after the LED move. S2 is recorded later, on a separate day, with its own rebuild. Recordings, checks and evaluation rules are unchanged.
+**Change.** Scheduling only. After E1 the setup is fully rebuilt and L3 session E2 is recorded tonight on it: E2 is recorded the same day as E1, but on a fully rebuilt setup, with L3 (Philips 18 W) in its E1 holder. E2 uses the E1 plan: 20 cm then 10 cm, 500 and 250 bps, each signal, LED-off (25 s, revision v3.3) and blocked-light control. L3 is on; L4 (the second tube light in room B) is off. L1 and the table lamp are in room A. A slow-blink aim check (500 ms on, 500 ms off, A0 jump shown live) runs at the start and after the LED move. S2 is recorded later, on a separate day, with its own rebuild. Recordings, checks and evaluation rules are unchanged.
 
-**Superseded wording.** The first version of v3.4 (same day) recorded S2 and E2 together tonight (CFL 20 then 10 cm, table lamp 10 then 20 cm, then L3 20 then 10 cm). The user changed this before any recording.
+**Superseded wording.** The first version of v3.4 (same day) recorded S2 and E2 together tonight (L1 20 then 10 cm, table lamp 10 then 20 cm, then L3 20 then 10 cm; as written then, it wrongly assumed one room). The user changed this before any recording.
 
 **Limitation.** E1 and E2 share the day: the same mains conditions, the same lamp unit and its warm-up state, and the same room. The rebuild makes the geometry independent, but day-to-day variation is not sampled between E1 and E2.
 

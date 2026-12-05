@@ -145,6 +145,16 @@ class SingleQuickLookTests(unittest.TestCase):
             self.assertIn("+200.0 counts", quick_look_single(path, "signal"))
 
 
+class RoomTests(unittest.TestCase):
+    def test_every_planned_recording_carries_the_room(self):
+        config = {"lamps": [{"id": "L1", "description": "tube light"}], "distances_cm": [10.0],
+                  "sessions": ["S2"], "room": "A"}
+        plan = build_plan(config)
+        self.assertTrue(plan)
+        self.assertTrue(all(item["room"] == "A" for item in plan))
+        self.assertIn("room", FIELDS)
+
+
 class SwingToFlickerTests(unittest.TestCase):
     def test_ratio_uses_decoded_swing_and_calibration_flicker(self):
         self.assertEqual(swing_to_flicker({"led_swing_adc_median": 102.1, "flicker_peak_to_peak_adc": 111}), "0.920")

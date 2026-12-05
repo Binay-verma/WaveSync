@@ -64,6 +64,7 @@ class Recording:
     recording_id: str          # key + attempt: unique per recording file
     session: str
     lamp: str
+    room: str
     distance_cm: float
     bit_rate: int
     file: str
@@ -112,7 +113,7 @@ def select_recordings(metadata_paths=DEFAULT_METADATA, validation_path=DEFAULT_V
         else:
             same = [other for other in kept if condition(other) == condition(row)]
             selected.append(Recording(
-                recording_id=identity, session=row["session"], lamp=row["lamp"],
+                recording_id=identity, session=row["session"], lamp=row["lamp"], room=row.get("room", ""),
                 distance_cm=float(row["ruler_distance_cm"]), bit_rate=int(row["bit_rate_bps"]),
                 file=row["file"],
                 led_off_files=[Path(o["file"]).name for o in same if o["capture"] == "led_off"],

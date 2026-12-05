@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "S2 on a separate day with its own rebuild (table lamp charged, its type to be recorded; LED-off 25 s). Open user decisions: whether --flicker burst becomes the label method (it decides E2 20 cm 250 bps); how D is handled for the 250 bps conditions of S1 and E1 (10 s LED-off).",
+      "next_action": "S2 in room A with the same tube light (L1) and table lamp (L2), on a separate day with its own rebuild (table lamp charged, its type to be recorded; LED-off 25 s). Open user decisions: whether --flicker burst becomes the label method (it decides E2 20 cm 250 bps); how D is handled for the 250 bps conditions of S1 and E1 (10 s LED-off).",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -118,7 +118,7 @@
           "version": "v2.1",
           "date": "2026-12-05",
           "change": "Intake calibration LED-off check: the peak-to-peak rule (window range below half the median LED swing) is now applied to the calibration window after subtracting the lamp tones fitted on that window, instead of to the raw window. The frame-0 conditions are unchanged.",
-          "reason": "At 20 cm the LED swing (52.5 counts) is close to the CFL flicker (49 counts p-p), so a window containing only flicker failed the raw rule although the LED was off (S1 20 cm 500 bps signal, attempt 2). After subtracting the fitted tones the window range is about 10 counts. Synthetic tests confirm an LED step or a single 2 ms LED pulse in the window still fails the revised check.",
+          "reason": "At 20 cm the LED swing (52.5 counts) is close to the L1 tube light's flicker (49 counts p-p), so a window containing only flicker failed the raw rule although the LED was off (S1 20 cm 500 bps signal, attempt 2). After subtracting the fitted tones the window range is about 10 counts. Synthetic tests confirm an LED step or a single 2 ms LED pulse in the window still fails the revised check.",
           "recheck": "All 8 kept recordings re-run: the 10 cm verdicts are unchanged (only the new residual field is added); the 20 cm 500 bps signal changes from FAIL to pass. Its rule-v1 report is kept beside the new one.",
           "limitation": "The residual range in clean real windows is about 10-11 counts (noise and unfitted components), so at LED swings below about 20 counts the check can fail with the LED off.",
           "decided_by": "user, 2026-12-05"
@@ -128,7 +128,7 @@
           "date": "2026-12-05",
           "status": "approved; starts only after the pilot (S1 and S2) is complete and verified",
           "change": "Expansion after the pilot: third lamp L3 (18 W white mains LED bulb, Philips, fixed position). Sessions E1 and E2 on different days; 10 and 20 cm, plus 30 cm only if a 30 cm 500 bps signal test passes (no clipping; labels align with 24/24 payloads and crossing residual below 0.5 samples RMS); 250 and 500 bps; signal, LED-off and blocked-light control per combination (24 recordings, 36 with 30 cm). Frame, packet format, firmware, intake checks and evaluation rules unchanged. Separate data folder WaveSync_L3_data with its own settings file via --data-dir.",
-          "reason": "L3 live check (10 s, LED off, 21.7 lx): 100.3 Hz flicker with amplitude 37.8 counts, 200 and 300 Hz parts at 32% and 30% of it, 90 counts peak-to-peak, nearly dark for about 2.5 ms of each 10 ms half-cycle; the receiver's two-tone fit leaves 52 counts peak-to-peak (RMS 11.0). CFL for comparison: 16.5 counts at 100 Hz, harmonics 6% and 3%, 41 peak-to-peak, two-tone residual 10 counts (RMS 1.4). L3 is a harder real interference condition for the classical receiver.",
+          "reason": "L3 live check (10 s, LED off, 21.7 lx): 100.3 Hz flicker with amplitude 37.8 counts, 200 and 300 Hz parts at 32% and 30% of it, 90 counts peak-to-peak, nearly dark for about 2.5 ms of each 10 ms half-cycle; the receiver's two-tone fit leaves 52 counts peak-to-peak (RMS 11.0). L1 tube light (room A) for comparison: 16.5 counts at 100 Hz, harmonics 6% and 3%, 41 peak-to-peak, two-tone residual 10 counts (RMS 1.4). L3 is a harder real interference condition for the classical receiver.",
           "evidence": "wavesync_real_pilot.md, Protocol revision v3; WaveSync_pilot_data/checks/L3_Philips18W_flicker_check_2026-12-05.csv (outside Git); reproduce with: python wavesync_flicker_profile.py OUT.png <capture.csv> ...",
           "decided_by": "user, 2026-12-05",
           "decisions": [
@@ -163,17 +163,18 @@
           "version": "v3.4",
           "date": "2026-12-05",
           "status": "approved",
-          "change": "Scheduling only: after E1 the setup is fully rebuilt and E2 is recorded tonight on it (same day as E1; L3 Philips 18 W in its E1 holder; L3 on, CFL and table lamp off), E1 plan: 20 then 10 cm, 500 and 250 bps, signal, LED-off 25 s, blocked-light; slow-blink aim check at the start and after the LED move. S2 later on a separate day with its own rebuild.",
+          "change": "Scheduling only: after E1 the setup is fully rebuilt and E2 is recorded tonight on it (same day as E1; L3 Philips 18 W in its E1 holder; L3 on, L4 off; L1 and the table lamp are in room A), E1 plan: 20 then 10 cm, 500 and 250 bps, signal, LED-off 25 s, blocked-light; slow-blink aim check at the start and after the LED move. S2 later on a separate day with its own rebuild.",
           "reason": "The bench is available tonight; S2 needs its own day.",
           "limitation": "E1 and E2 share the day (mains, lamp unit, room); the rebuild makes the geometry independent but day-to-day variation is not sampled.",
           "decided_by": "user, 2026-12-05",
-          "superseded_wording": "First version (same day, before any recording): S2 and E2 both tonight, CFL 20 then 10 cm, table lamp 10 then 20 cm, then L3 20 then 10 cm."
+          "superseded_wording": "First version (same day, before any recording): S2 and E2 both tonight, L1 20 then 10 cm (wrongly assumed one room), table lamp 10 then 20 cm, then L3 20 then 10 cm."
         }
       ],
       "limitations": [
         "Single-Uno capture (open firmware fault, root cause not found). With the committed sketch, which starts ADC conversions automatically from Timer1 compare B, the board sent no sample packets. With conversions started from a compare B interrupt it dropped 3-8 sample blocks per 60 s, or produced shifted labels, only while transmitting. A diagnostic build measured a shortest gap of 56 us between sampling interrupts (expected about 250 us), also with D3 never driven high. The unfinished rework is kept in git stash, not committed.",
         "Raw logger timing: one 60 s diagnostic run on the receiver Uno gave exactly the expected number of sampling interrupts (239,563), no gap over 260 us and no dropped blocks. This is one run, not a long-term guarantee.",
-        "Offline labels are validated on one strong recording (10 cm, 500 bps, swing about 168 counts) only."
+        "Offline labels are validated on one strong recording (10 cm, 500 bps, swing about 168 counts) only.",
+        "Lamp and room are confounded: L1 and L2 recordings are all from room A, L3 recordings all from room B, so differences between S1 and E1/E2 can come from the lamp or the room."
       ],
       "label_method_check": {
         "recording": "S1_L1-CFL_10cm_500bps_two_uno_signal_a5.csv (outside Git)",
@@ -306,6 +307,46 @@
         ],
         "reproduce": "python wavesync_swing_flicker_summary.py --metadata <WaveSync_pilot_data>/pilot_metadata.csv <WaveSync_L3_data>/pilot_metadata.csv --extra \"E1|L3-Philips18W|30cm|500bps|two_uno|signal\" 2 --out-csv wavesync_swing_flicker_summary.csv --out-md wavesync_swing_flicker_summary.md",
         "limitation": "The swing comes from decoded frames only, so it is missing when nothing decodes and may be biased when few frames decode."
+      },
+      "corrections": [
+        {
+          "date": "2026-12-05",
+          "by": "user",
+          "what": "L1 is not a CFL: it is a tube light (type unknown) in room A. S1 (L1, L2) was recorded in room A; E1, E2 and the L4 checks in room B (L3 Philips and L4, a second tube light of the same type as L1 on the wall opposite L3).",
+          "changed": [
+            "L1 description -> 'tube light (type unknown), room A' in both pilot_config.json files and 21 metadata rows (was 'CFL, ceiling, on')",
+            "room column added to both metadata files (S1 = A; E1, E2 = B) and to wavesync_pilot_run.py (settings without a room are refused)",
+            "CFL wording corrected in wavesync_real_pilot.md and this file",
+            "Lamp ID L1-CFL kept as a label (file names, keys, committed results); raw captures unchanged (they hold only the ID)"
+          ],
+          "reason": "The earlier description was wrong; the user reported the actual lamp and rooms."
+        }
+      ],
+      "rooms": {
+        "A": {
+          "lamps": [
+            "L1-CFL (tube light, type unknown)",
+            "L2-table (table lamp)"
+          ],
+          "sessions": [
+            "S1",
+            "S2 (must be recorded here with the same tube light and table lamp)"
+          ]
+        },
+        "B": {
+          "lamps": [
+            "L3-Philips18W",
+            "L4 (second tube light, same type as L1, wall opposite L3, about 1.5 m above the table top; photo taken)"
+          ],
+          "sessions": [
+            "E1",
+            "E2"
+          ],
+          "checks": [
+            "L4 flicker checks and all-lamps-off control, 2026-12-05",
+            "L3+L4 mixed check, 2026-12-05"
+          ]
+        }
       }
     },
     {
