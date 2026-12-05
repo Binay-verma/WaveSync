@@ -84,10 +84,9 @@
       ],
       "blockers": [
         "The L2-table lamp is battery powered; its type and a charging procedure (start each L2-table block fully charged, stop if lux falls more than about 10%) must be recorded before S2.",
-        "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
-        "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
+        "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found."
       ],
-      "next_action": "S2 in room A with the same tube light (L1) and table lamp (L2), on a separate day with its own rebuild (table lamp charged, its type to be recorded; LED-off 25 s). Open user decisions: whether --flicker burst becomes the label method (it decides E2 20 cm 250 bps); how D is handled for the 250 bps conditions of S1 and E1 (10 s LED-off).",
+      "next_action": "Run the frozen label checks (A-C; D per condition, now possible at 250 bps with 25 s LED-off) on S2 and update the swing-to-flicker summary; then the pilot review (Phase 2 completion) and Phase 3. Open decisions: label method (idle vs burst); D for S1/E1 250 bps; v3.5 (L4) not written.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -380,6 +379,48 @@
         "side_doorway": "Room B has an open doorway on the side to a lit room. From 2026-12-05 the door stays closed (or that room's light off) during room B recordings. E1/E2: unknown whether it was open. Room B checks 2026-12-05: not recorded.",
         "people": "People stay at least 1-2 m from the bench during recordings.",
         "decided_by": "user, 2026-12-05"
+      },
+      "S2": {
+        "date": "2026-12-05 to 2026-12-06 (night)",
+        "room": "A",
+        "status": "complete: 24 of 24 kept (5 failed and 3 rejected attempts logged)",
+        "setup": "fully rebuilt; LED mount 'kind of rigid' (user); doors closed; L1 white tube light; L2 table lamp white, fully charged; orientation as in pilot_config.json (user: 'faces', angle not given; photo WaveSync_pilot_data/photos/WhatsApp Image 2026-12-05 at 11.40.37 PM.jpeg)",
+        "swings_vs_S1": "L1 10 cm 145-150 (S1 168-180); L1 20 cm 72-77 (S1 52-70); L2 20 cm 79-82 (S1 76); L2 10 cm 216 (S1 166-176)",
+        "decoder": "24/24 frames in all 8 kept signal recordings",
+        "controls": "all 8 kept blocked-light controls at noise level (r 0.020-0.039); one rejected attempt had r 0.18 from light around the barrier and passed after the barrier was enlarged",
+        "incidents": [
+          "HC-SR04 echoes unreliable at 20 cm (card); readings 23.9-29.6 cm",
+          "receiver stopped answering after an interrupted upload; fixed by replugging and re-uploading",
+          "BH1750 stopped answering until a fresh upload (second occurrence; cause unknown)",
+          "a helper error started a second run while one waited at a retry prompt; both stopped before recording; the helper now stops on any failure"
+        ],
+        "recordings": [
+          "S2|L1-CFL|10cm|500bps|signal a1: rows 80,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing 1",
+          "S2|L1-CFL|10cm|500bps|led_off a1: rows 100,000; false detections 0; flicker 45 counts p-p, strongest 100.12 Hz; ADC 37-82, at 102",
+          "S2|L1-CFL|10cm|500bps|blocked_light a1: rows 80,000; decoded frames 0; correlation with sent bits r = 0.0344 (noise about 0.04); LED-on",
+          "S2|L1-CFL|10cm|250bps|signal a1: rows 100,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing ",
+          "S2|L1-CFL|10cm|250bps|led_off a1: rows 100,000; false detections 0; flicker 45 counts p-p, strongest 100.2 Hz; ADC 38-83, at 1023",
+          "S2|L1-CFL|10cm|250bps|blocked_light a1: rows 100,000; decoded frames 0; correlation with sent bits r = 0.0274 (noise about 0.04); LED-o",
+          "S2|L1-CFL|20cm|500bps|signal a2: rows 80,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing 7",
+          "S2|L1-CFL|20cm|500bps|led_off a1: rows 100,000; false detections 0; flicker 47 counts p-p, strongest 100.16 Hz; ADC 38-85, at 102",
+          "S2|L1-CFL|20cm|500bps|blocked_light a1: rows 80,000; decoded frames 0; correlation with sent bits r = 0.0387 (noise about 0.04); LED-on",
+          "S2|L1-CFL|20cm|250bps|signal a2: rows 100,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing ",
+          "S2|L1-CFL|20cm|250bps|led_off a1: rows 100,000; false detections 0; flicker 48 counts p-p, strongest 99.84 Hz; ADC 36-84, at 1023",
+          "S2|L1-CFL|20cm|250bps|blocked_light a1: rows 100,000; decoded frames 0; correlation with sent bits r = 0.0269 (noise about 0.04); LED-o",
+          "S2|L2-table|20cm|500bps|signal a4: rows 80,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing 7",
+          "S2|L2-table|20cm|500bps|led_off a3: rows 100,000; false detections 0; flicker 11 counts p-p, strongest 73.16 Hz; ADC 29-40, at 1023",
+          "S2|L2-table|20cm|500bps|blocked_light a2: rows 80,000; decoded frames 0; correlation with sent bits r = 0.025 (noise about 0.04); LED-on ",
+          "S2|L2-table|20cm|250bps|signal a1: rows 100,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing ",
+          "S2|L2-table|20cm|250bps|led_off a1: rows 100,000; false detections 0; flicker 13 counts p-p, strongest 73.16 Hz; ADC 28-41, at 1023",
+          "S2|L2-table|20cm|250bps|blocked_light a1: rows 100,000; decoded frames 0; correlation with sent bits r = 0.02 (noise about 0.04); LED-on ",
+          "S2|L2-table|10cm|500bps|signal a1: rows 80,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing 2",
+          "S2|L2-table|10cm|500bps|led_off a1: rows 100,000; false detections 0; flicker 9 counts p-p, strongest 1930.48 Hz; ADC 29-38, at 102",
+          "S2|L2-table|10cm|500bps|blocked_light a1: rows 80,000; decoded frames 0; correlation with sent bits r = 0.0271 (noise about 0.04); LED-on",
+          "S2|L2-table|10cm|250bps|signal a1: rows 100,000; frames 24/24 correct (missed 0, corrupt 0, unexpected 0); BER 0.0000%; LED swing ",
+          "S2|L2-table|10cm|250bps|led_off a1: rows 100,000; false detections 0; flicker 10 counts p-p, strongest 1930.48 Hz; ADC 28-38, at 10",
+          "S2|L2-table|10cm|250bps|blocked_light a1: rows 100,000; decoded frames 0; correlation with sent bits r = 0.0275 (noise about 0.04); LED-o"
+        ],
+        "label_checks": "not yet run on S2"
       }
     },
     {
