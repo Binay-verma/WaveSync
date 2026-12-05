@@ -171,6 +171,12 @@ def decode_capture(capture, calibration, bit_rate=BIT_RATE):
     tones, coefficients = fit_idle_tones(idle, sample_hz)
     origin = time_s[np.searchsorted(time_s, begin)]
     corrected = capture.adc - tone_design(time_s - origin, tones) @ coefficients
+    return acquire(corrected, sample_hz, end, bit_rate)
+
+
+def acquire(corrected, sample_hz, search_from_s, bit_rate=BIT_RATE):
+    """Preamble search and frame refinement on a flicker-corrected ADC trace."""
+    end = search_from_s
     integral = np.r_[0.0, np.cumsum(corrected)]
     period = sample_hz / bit_rate
     # The preamble is short enough to scan at the nominal period, then

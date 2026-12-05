@@ -1,0 +1,201 @@
+recording_id,session,lamp,room,distance_cm,bit_rate,swing_to_flicker_ratio,level,receiver,correct_frames,missed_frames,bit_errors,matched_ber,fer,goodput_bps
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal#5,S1,L1-CFL,A,10.0,500,4.432,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|250bps|two_uno|signal#1,S1,L1-CFL,A,10.0,250,5.006,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,a,fixed threshold,23,0,4,0.001302,0.0417,147.20
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,b,adaptive bit average,0,24,0,,1.0000,0.00
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|20cm|500bps|two_uno|signal#2,S1,L1-CFL,A,20.0,500,1.071,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,b,idle two-tone,23,1,0,0.000000,0.0417,117.76
+S1|L1-CFL|20cm|250bps|two_uno|signal#1,S1,L1-CFL,A,20.0,250,1.406,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2,S1,L1-CFL,A,10.0,500,3.305,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|500bps|two_uno|signal#4,S1,L2-table,A,10.0,500,21.962,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|10cm|250bps|two_uno|signal#4,S1,L2-table,A,10.0,250,18.411,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|500bps|two_uno|signal#5,S1,L2-table,A,20.0,500,8.411,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S1|L2-table|20cm|250bps|two_uno|signal#2,S1,L2-table,A,20.0,250,8.411,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|500bps|two_uno|signal#1,S2,L1-CFL,A,10.0,500,3.460,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|10cm|250bps|two_uno|signal#1,S2,L1-CFL,A,10.0,250,3.486,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|500bps|two_uno|signal#2,S2,L1-CFL,A,20.0,500,1.643,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L1-CFL|20cm|250bps|two_uno|signal#2,S2,L1-CFL,A,20.0,250,1.757,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|500bps|two_uno|signal#4,S2,L2-table,A,20.0,500,5.629,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|20cm|250bps|two_uno|signal#1,S2,L2-table,A,20.0,250,9.056,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|500bps|two_uno|signal#1,S2,L2-table,A,10.0,500,26.975,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+S2|L2-table|10cm|250bps|two_uno|signal#1,S2,L2-table,A,10.0,250,23.978,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,b,adaptive bit average,23,1,0,0.000000,0.0417,147.20
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|500bps|two_uno|signal#2,E1,L3-Philips18W,B,10.0,500,1.662,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,b,adaptive bit average,23,1,0,0.000000,0.0417,117.76
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,b,idle two-tone,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|10cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,10.0,250,1.596,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,a,fixed threshold,0,0,243,0.079102,1.0000,0.00
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,a,adaptive midpoint,1,0,325,0.105794,0.9583,6.40
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,a,adaptive bit average,3,0,252,0.082031,0.8750,19.20
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,b,adaptive bit average,0,24,0,,1.0000,0.00
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,b,idle two-tone,22,1,2,0.000679,0.0833,140.80
+E1|L3-Philips18W|20cm|500bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,500,0.924,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,a,fixed threshold,0,0,527,0.171549,1.0000,0.00
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,a,adaptive midpoint,0,0,499,0.162435,1.0000,0.00
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,a,adaptive bit average,0,0,256,0.083333,1.0000,0.00
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,a,idle two-tone,10,0,402,0.130859,0.5833,51.20
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,b,adaptive bit average,0,24,0,,1.0000,0.00
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,b,idle two-tone,8,14,12,0.009375,0.6667,40.96
+E1|L3-Philips18W|20cm|250bps|two_uno|signal#1,E1,L3-Philips18W,B,20.0,250,0.876,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,a,fixed threshold,0,0,405,0.131836,1.0000,0.00
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,a,adaptive midpoint,0,0,432,0.140625,1.0000,0.00
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,a,adaptive bit average,0,0,358,0.116536,1.0000,0.00
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,a,idle two-tone,16,0,78,0.025391,0.3333,102.40
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,a,through-burst harmonic,23,0,17,0.005534,0.0417,147.20
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,b,adaptive bit average,0,24,0,,1.0000,0.00
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,b,idle two-tone,16,7,1,0.000460,0.3333,102.40
+E2|L3-Philips18W|20cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,500,0.920,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,a,fixed threshold,0,0,570,0.185547,1.0000,0.00
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,a,adaptive midpoint,0,0,519,0.168945,1.0000,0.00
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,a,adaptive bit average,0,0,287,0.093424,1.0000,0.00
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,a,idle two-tone,8,0,446,0.145182,0.6667,40.96
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,b,adaptive bit average,0,24,0,,1.0000,0.00
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,b,idle two-tone,9,15,0,0.000000,0.6250,46.08
+E2|L3-Philips18W|20cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,20.0,250,0.856,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,a,fixed threshold,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,a,adaptive midpoint,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,a,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,a,idle two-tone,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,a,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,b,adaptive bit average,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,b,idle two-tone,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|500bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,500,2.298,b,through-burst harmonic,24,0,0,0.000000,0.0000,153.60
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,a,fixed threshold,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,a,adaptive midpoint,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,a,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,a,idle two-tone,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,a,through-burst harmonic,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,b,adaptive bit average,24,0,0,0.000000,0.0000,122.88
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,b,idle two-tone,21,3,0,0.000000,0.1250,107.52
+E2|L3-Philips18W|10cm|250bps|two_uno|signal#1,E2,L3-Philips18W,B,10.0,250,2.361,b,through-burst harmonic,24,0,0,0.000000,0.0000,122.88

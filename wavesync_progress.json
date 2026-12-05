@@ -86,7 +86,7 @@
         "The L2-table lamp is battery powered; its type and a charging procedure (start each L2-table block fully charged, stop if lux falls more than about 10%) must be recorded before S2.",
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found."
       ],
-      "next_action": "Phase 3 classical benchmark. Open: E1/E2 orientation photo name; v3.5 (L4) after Phase 3.",
+      "next_action": "Expansion decision with the user (Phase 3 shows the pilot conditions are all decoded by the through-burst receiver; v3.5/L4 is to be decided now that Phase 3 is done).",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -462,7 +462,58 @@
     {
       "id": 3,
       "name": "Classical benchmark on real interference",
-      "status": "pending",
+      "status": "complete on the pilot recordings (2026-12-06); Manchester blocked (not recorded)",
+      "question": "Per condition, BER/FER/goodput of classical OOK receivers on real interference, and the cause of failures (acquisition, clipping, changing interference, weak signal).",
+      "data": "25 kept two-Uno signal recordings passing label checks A-C (through-burst labels); excluded by condition: none (burst), E1/E2 L3 20cm 250bps (original labels). No training or tuning; all recordings are evaluation data. Phase 4 splits by session.",
+      "levels": "v3.6: (a) identical timing from the label alignment for every receiver; (b) end to end with each receiver's own preamble search (wavesync_offline.acquire), scored by the pilot intake rule.",
+      "receivers": [
+        "fixed threshold (set once from frame 0's preamble)",
+        "adaptive midpoint",
+        "adaptive bit average",
+        "idle two-tone (pilot receiver)",
+        "through-burst harmonic (stronger: 10 mains harmonics + offset + LED regressor from its own decisions, re-fitted every 0.25 s, 2 passes)"
+      ],
+      "results": {
+        "level_a_correct_frames_of_600": {
+          "fixed threshold": 503,
+          "adaptive midpoint": 505,
+          "adaptive bit average": 507,
+          "idle two-tone": 562,
+          "through-burst harmonic": 599
+        },
+        "level_b_correct_frames_of_600": {
+          "adaptive bit average": 478,
+          "idle two-tone": 555,
+          "through-burst harmonic": 600
+        },
+        "level_b_false_duplicate_unexpected": 0,
+        "failures": "all classical failures are in L3 20 cm (ratio 0.86-0.92) plus small acquisition losses; no clipping in any recording. Idle two-tone failures at L3 20 cm are fixed by the through-burst model (changing interference: 7-16 frames per recording). Through-burst: 600/600 at (b); 599/600 at (a) (E2 L3 20cm 500bps, one frame with 17 bit errors under the label timing)."
+      },
+      "checks": [
+        "test_wavesync_classical.py: clean link 24/24 for every receiver at both levels and rates; one held bit gives exactly 1 error; L3-like flicker doubling after calibration: idle two-tone fails, through-burst 24/24",
+        "level (b) idle two-tone reproduces the pilot intake correct-frame count on all 25 recordings",
+        "wavesync_offline_experiment.py output byte-identical after splitting acquire() out of decode_capture()"
+      ],
+      "artifacts": [
+        "wavesync_classical.py",
+        "test_wavesync_classical.py",
+        "wavesync_classical.json",
+        "wavesync_classical.csv",
+        "wavesync_classical.md"
+      ],
+      "reproduce": [
+        "python -m pytest -q test_wavesync_classical.py",
+        "python wavesync_classical.py --out-json wavesync_classical.json --out-csv wavesync_classical.csv --out-md wavesync_classical.md",
+        "python wavesync_offline_experiment.py -o /tmp/wavesync-offline-check.csv && cmp wavesync_offline.csv /tmp/wavesync-offline-check.csv"
+      ],
+      "limitations": [
+        "Manchester: no real recordings; its comparison is blocked until Manchester captures exist.",
+        "The stronger receiver uses the same flicker model as the adopted label method. Level (b) uses no labels (frames matched to firmware PRBS by number), so the 600/600 end-to-end result does not depend on the labels; level (a) timing does.",
+        "Zero errors in 600 frames (76,800 payload bits) at level (b) bounds the pooled BER below about 3.9e-5 (rule of three); frames within a recording are not independent.",
+        "The strongest classical receiver decodes every pilot recording end to end, so the pilot data leave no room to show an ML gain; harder conditions (ratio below about 0.9, L4, mixed lamps) are needed for Phase 4 to answer its question.",
+        "Synthetic known limit: pure square flicker doubled to about twice the swing after calibration leaves the through-burst receiver at 20/24.",
+        "Lamp/room confound; orientation differs between sessions."
+      ],
       "notes": [
         "Planned (2026-12-05, user): L3's sharp flicker (strong 200 and 300 Hz parts, fast edges; the current two-tone fit leaves 52 counts peak-to-peak on the L3 check) needs a stronger classical baseline for a fair comparison with the learned receivers: a flicker model with more harmonics, re-fitted during the burst. Not yet implemented or tested."
       ]
