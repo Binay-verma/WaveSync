@@ -46,6 +46,37 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 
 **Limitation.** Clean real windows leave about 10–11 counts after subtraction, so at LED swings below about 20 counts the check can fail with the LED off.
 
+## Protocol revision v3 (proposed 2026-12-05): third lamp L3, after the pilot
+
+**Status.** Proposed. It is an expansion that starts only after the pilot (S1 and S2) is complete and verified. The two open decisions at the end need the user's approval before any L3 recording. The pilot plan v2 and its 48 recordings are unchanged.
+
+**Lamp.** L3: 18 W white mains LED bulb (Philips), in a fixed position. Record the position (photo, height and distance from the bench) before the first L3 session.
+
+**L3 flicker check (2026-12-05, about 19:45).** 10 s of A0 with only L3 on, the transmitter LED dark, the BPW34 in its pilot position. The BH1750 read 21.7 lx before and after. 40,000 samples, no dropped samples, ADC 6–96, no clipping. The file is outside Git in `WaveSync_pilot_data/checks/`. It is compared with the S1 CFL LED-off recording at 10 cm, 500 bps (attempt 2). Both were measured with `wavesync_flicker_profile.py`. Each lamp was at its own fixed position, so the amplitudes describe these fixtures at this bench, not lamp types in general.
+
+| | L3 (18 W Philips LED) | L1 (CFL) |
+| --- | --- | --- |
+| Main flicker frequency | 100.3 Hz (twice the 50.15 Hz mains) | 100.2 Hz (twice the 50.1 Hz mains) |
+| Amplitude of the 100 Hz part | 37.8 counts | 16.5 counts |
+| 200 Hz and 300 Hz parts | 12.2 and 11.4 counts (32% and 30% of 100 Hz) | 1.05 and 0.43 counts (6% and 3%) |
+| Peak-to-peak | 90 counts | 41 counts |
+| Shape | In every 10 ms half-cycle A0 sits at 7–8 counts for about 2.5 ms, rises within about 1 ms to about 90, dips to about 71 in the middle and falls back. 7–8 counts is below every S1 LED-off reading (the lowest was 13 counts at 5 lx), so the lamp appears to go nearly dark for part of each half-cycle. | Smooth and close to a sine; never dark. |
+| Left after the receiver's two-tone flicker fit (`fit_idle_tones`, 0.75 s window) | 52 counts peak-to-peak (RMS 11.0) in the window; 85 (RMS 16.3) 8 s later | 10 counts (RMS 1.4) in the window; 16 (RMS 2.6) 8 s later |
+
+**Proposed recordings.**
+
+- Sessions E1 and E2 on different days, with the setup rebuilt between them, like S1 and S2.
+- Distances 10 and 20 cm. 30 cm only if the 30 cm test below passes.
+- 250 and 500 bps. For each combination: two-Uno signal, LED-off and blocked-light control, exactly as in v2. The barrier is placed only at the script's prompt, after the distance reading.
+- 24 recordings without 30 cm, 36 with it.
+- Unchanged: optical frame, packet format, firmware, logger, intake checks, HC-SR04 rule (reference per session and distance), evaluation rules. Data go to a separate folder (`WaveSync_L3_data`) with its own settings file (lamp L3, distances, sessions E1 and E2), run with the pilot script's `--data-dir`. No code change is needed.
+
+**Why L3.** Its flicker differs from the CFL in the way that matters for this receiver: at a similar room light (about 22 vs 27 lx) its 100 Hz flicker is 2.3 times larger, and its strong 200 and 300 Hz parts and fast edges are not captured by the receiver's two-tone flicker model. At 20 cm the LED swing in S1 was 38–76 counts, below L3's 90-count flicker. It is therefore a harder, real interference condition. Decoder errors under L3 are a result to measure, not a reason to exclude a recording.
+
+**Open decision 1: 30 cm.** No 30 cm recording exists yet. A rough extrapolation from S1 (10 cm about 170 counts, 20 cm about 65) suggests about 30–40 counts at 30 cm; this is an estimate, not a measurement. Proposal: at the start of E1, record one 30 cm, 500 bps signal test under L3. Include 30 cm in both sessions only if there is no clipping and `wavesync_labels.py` aligns the burst with all 24 payloads reproduced and a crossing residual below 0.5 samples RMS (half the one-sample uncertain-label margin). Otherwise record why and keep 10 and 20 cm only.
+
+**Open decision 2: the calibration LED-off check under L3.** After the two-tone subtraction, L3 leaves about 52 counts in the calibration window. The v2.1 rule needs that to be below half the LED swing, so it is expected to pass at 10 cm (swing about 140–220) but warn at 20 and 30 cm with the LED off. Proposal: do not change the rule. Keep the warning in the metadata, and judge L3 label usability with the label alignment check (correlation and crossing residual) and the frame-0 conditions. Changing the check would be a separate revision and needs the user's approval.
+
 ## What to provide
 
 Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.

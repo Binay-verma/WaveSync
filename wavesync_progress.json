@@ -85,9 +85,9 @@
       "blockers": [
         "The L2-table lamp is battery powered; its type and a charging procedure (start each L2-table block fully charged, stop if lux falls more than about 10%) must be recorded before S2.",
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
-        "24 of the 48 plan v2 recordings are pending: all of S2 (another day, setup rebuilt)."
+        "S2 not verified: the user reports S2 as done (2026-12-05), but no S2 rows or files are on this machine (pilot_metadata.csv has only S1). The S2 data must be added and pass the pilot checks before the pilot can be marked complete."
       ],
-      "next_action": "Record the L2-table lamp type and charging procedure, then run S2 on another day with the setup rebuilt (24 recordings), placing the blocked-light barrier only at the script's prompt.",
+      "next_action": "Add and verify the S2 recordings; get the user's decisions on the two open points of protocol revision v3 (30 cm rule, calibration check under L3); then record the L3 lamp position and start session E1.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -122,6 +122,19 @@
           "recheck": "All 8 kept recordings re-run: the 10 cm verdicts are unchanged (only the new residual field is added); the 20 cm 500 bps signal changes from FAIL to pass. Its rule-v1 report is kept beside the new one.",
           "limitation": "The residual range in clean real windows is about 10-11 counts (noise and unfitted components), so at LED swings below about 20 counts the check can fail with the LED off.",
           "decided_by": "user, 2026-12-05"
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-05",
+          "status": "proposed; starts only after the pilot (S1 and S2) is complete and verified; two open decisions need the user's approval",
+          "change": "Expansion after the pilot: third lamp L3 (18 W white mains LED bulb, Philips, fixed position). Sessions E1 and E2 on different days; 10 and 20 cm, plus 30 cm only if a 30 cm 500 bps signal test passes (no clipping; labels align with 24/24 payloads and crossing residual below 0.5 samples RMS); 250 and 500 bps; signal, LED-off and blocked-light control per combination (24 recordings, 36 with 30 cm). Frame, packet format, firmware, intake checks and evaluation rules unchanged. Separate data folder WaveSync_L3_data with its own settings file via --data-dir.",
+          "reason": "L3 live check (10 s, LED off, 21.7 lx): 100.3 Hz flicker with amplitude 37.8 counts, 200 and 300 Hz parts at 32% and 30% of it, 90 counts peak-to-peak, nearly dark for about 2.5 ms of each 10 ms half-cycle; the receiver's two-tone fit leaves 52 counts peak-to-peak (RMS 11.0). CFL for comparison: 16.5 counts at 100 Hz, harmonics 6% and 3%, 41 peak-to-peak, two-tone residual 10 counts (RMS 1.4). L3 is a harder real interference condition for the classical receiver.",
+          "open_decisions": [
+            "30 cm inclusion rule as stated in the change.",
+            "Calibration LED-off check (v2.1) is expected to warn at 20 and 30 cm under L3 because about 52 counts remain after the two-tone subtraction; proposal: keep the rule unchanged and judge label usability by the label alignment check and the frame-0 conditions."
+          ],
+          "evidence": "wavesync_real_pilot.md, Protocol revision v3; WaveSync_pilot_data/checks/L3_Philips18W_flicker_check_2026-12-05.csv (outside Git); reproduce with: python wavesync_flicker_profile.py OUT.png <capture.csv> ...",
+          "decided_by": "proposed to the user, 2026-12-05"
         }
       ],
       "limitations": [
