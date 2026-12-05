@@ -227,7 +227,7 @@
           "E1|L3-Philips18W|10cm|250bps|two_uno|led_off attempt 1: 0 false detections, flicker 97 counts p-p",
           "E1|L3-Philips18W|10cm|250bps|two_uno|blocked_light attempt 1: 0 frames, r 0.023; barrier shading about 18%"
         ],
-        "lamp_position": "not yet recorded (the user's message contained a template placeholder)"
+        "lamp_position": "Wall-mounted holder on the back wall, about 1.8 m above the table top, about 1.2 m behind the bench and slightly to the left; photo taken by the user (reported 2026-12-05 after the E1 10 cm recordings; also in WaveSync_L3_data/L3_lamp_position.txt)"
       }
     },
     {
