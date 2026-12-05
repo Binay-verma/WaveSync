@@ -30,11 +30,17 @@
 **Orientations.**
 - S1 (room A): not recorded.
 - E1 and E2 (room B): the original orientation, before the table was turned. The lamp it faced, the angle and a photo reference have not been given.
-- Tonight's room B checks (all lamps off, L4 alone, L3 alone, L3 + L4): turned toward L4, window facing L4 and back to L3. Angle and photo reference not given.
+- Tonight's room B checks (all lamps off, L4 alone, L3 alone, L3 + L4): turned toward L4, window facing the L4 tube-light wall and back to L3 (Philips on the opposite wall). Angle not given. Photo reference: two photos shared by the user 2026-12-05 (folder not given).
 
 **Effect.** With the receiver turned away, L3 alone gave 10.8 lx and 43-44 counts of flicker peak-to-peak at the 10 cm position, against 21.7-30.8 lx and 90-122 counts in E1 and E2: orientation changed L3's interference at the sensor by about 2.5 times.
 
 **Rule.** Every recording now carries an `orientation` field (the lamp the receiver window faces, the rough angle and a photo reference). The pilot script refuses settings without one. Orientation must stay fixed within each lamp's sessions and be reported with every result.
+
+## Room B recording conditions (from 2026-12-05)
+
+- **Side doorway.** Room B has an open doorway on one side to a lit room. During every room B recording that door stays closed, or that room's light is off. Whether it was open during E1 and E2 is **unknown**; it was not recorded for tonight's room B checks either.
+- **People.** People stay at least 1-2 m from the bench during recordings.
+- **Orientation.** The receiver orientation stays fixed within each lamp's sessions (see "Receiver orientation").
 
 ## Protocol revision v2 (2026-12-05)
 

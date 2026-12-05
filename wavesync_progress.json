@@ -175,7 +175,8 @@
         "Raw logger timing: one 60 s diagnostic run on the receiver Uno gave exactly the expected number of sampling interrupts (239,563), no gap over 260 us and no dropped blocks. This is one run, not a long-term guarantee.",
         "Offline labels are validated on one strong recording (10 cm, 500 bps, swing about 168 counts) only.",
         "Lamp and room are confounded: L1 and L2 recordings are all from room A, L3 recordings all from room B, so differences between S1 and E1/E2 can come from the lamp or the room.",
-        "Receiver orientation changes the lamp interference at the sensor (L3 about 2.5x). E1/E2 orientation details (lamp faced, angle, photo) and S1's orientation are not recorded."
+        "Receiver orientation changes the lamp interference at the sensor (L3 about 2.5x). E1/E2 orientation details (lamp faced, angle, photo) and S1's orientation are not recorded.",
+        "Room B side doorway (to a lit room): state during E1 and E2 unknown, so stray light from the next room may be part of E1/E2 interference."
       ],
       "label_method_check": {
         "recording": "S1_L1-CFL_10cm_500bps_two_uno_signal_a5.csv (outside Git)",
@@ -370,10 +371,15 @@
         "recorded": {
           "S1": "not recorded (room A)",
           "E1, E2": "original orientation (before turning); facing lamp, angle and photo reference not given",
-          "room B checks 2026-12-05 (all off, L4 alone, L3 alone, L3+L4)": "turned toward L4 (window faces L4, back to L3); angle and photo reference not given"
+          "room B checks 2026-12-05 (all off, L4 alone, L3 alone, L3+L4)": "turned toward L4 (window faces the L4 tube-light wall, back to L3 on the opposite wall); angle not given; photo: two photos shared by the user 2026-12-05 (folder not given)"
         },
         "finding": "Orientation changed L3's interference at the sensor by about 2.5x (L3 alone at 10 cm: 10.8 lx and 43-44 counts p-p turned away, vs 21.7-30.8 lx and 90-122 counts p-p in E1/E2).",
         "rule": "Orientation (lamp faced, rough angle, photo reference) is a field of every recording; it must stay fixed within each lamp's sessions and be reported in every result. wavesync_pilot_run.py refuses settings without it; neither settings file has one yet, so it must be entered before the next session."
+      },
+      "room_B_conditions": {
+        "side_doorway": "Room B has an open doorway on the side to a lit room. From 2026-12-05 the door stays closed (or that room's light off) during room B recordings. E1/E2: unknown whether it was open. Room B checks 2026-12-05: not recorded.",
+        "people": "People stay at least 1-2 m from the bench during recordings.",
+        "decided_by": "user, 2026-12-05"
       }
     },
     {
