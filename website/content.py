@@ -16,8 +16,8 @@ RECEIVERS = ["fixed threshold", "adaptive midpoint", "adaptive bit average", "id
 
 LAMP_NAMES = {"L1-CFL": "L1 tube light", "L2-table": "L2 table lamp", "L3-Philips18W": "L3 Philips 18 W LED bulb"}
 
-# Team shown on the Team page. Add teammates here (name only); nothing else needs changing.
-TEAM = ["Binay Verma"]
+# Team shown on the References page (name only). The section is hidden while empty.
+TEAM = []
 # Acknowledgements shown on the Team page (one line each). The section is hidden while empty.
 ACKNOWLEDGEMENTS = []
 
