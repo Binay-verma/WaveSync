@@ -452,12 +452,20 @@ def transmitter_reset(args, item, holder):
     return start
 
 
+def seen_lines(info, limit=5, width=80):
+    """Transmitter lines for an error message: ASCII-escaped and shortened, so a garbled
+    serial line cannot crash the console (Windows cp1252) or flood the metadata."""
+    lines = [ascii(text)[1:-1][:width] for _, text in info["lines"][:limit]]
+    extra = len(info["lines"]) - limit
+    return lines + ([f"... {extra} more lines"] if extra > 0 else [])
+
+
 def check_transmitter(item, info):
     start = [(t, text) for t, text in info["lines"] if text.startswith("WSTX start")]
     done = [(t, text) for t, text in info["lines"] if text.startswith("WSTX done")]
     if not start:
         raise RecordingFailed("The transmitter did not report a start after the DTR reset. "
-                              f"Lines seen: {[text for _, text in info['lines']]}")
+                              f"Lines seen: {seen_lines(info)}")
     expected = f"WSTX start bit_rate={item['rate']} frame_limit={FRAME_LIMIT}"
     if start[0][1] != expected:
         raise RecordingFailed(f"Transmitter reported '{start[0][1]}', expected '{expected}'.")
@@ -465,7 +473,7 @@ def check_transmitter(item, info):
         raise RecordingFailed("The transmitter restarted during the recording.")
     if not done or done[0][1] != f"WSTX done frames={FRAME_LIMIT}":
         raise RecordingFailed("The transmitter did not report all 24 frames sent. "
-                              f"Lines seen: {[text for _, text in info['lines']]}")
+                              f"Lines seen: {seen_lines(info)}")
     led_off = start[0][0] - info["capture_started"]
     if led_off < CALIBRATION[1]:
         raise RecordingFailed(f"The LED was only off for {led_off:.2f} s after the capture "

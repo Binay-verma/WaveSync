@@ -110,6 +110,16 @@ class TransmitterCheckTests(unittest.TestCase):
         with self.assertRaisesRegex(RecordingFailed, "restarted"):
             check_transmitter(ITEM, restarted)
 
+    def test_garbled_transmitter_output_gives_a_short_ascii_error(self):
+        garbled = {"lines": [(10.0 + i, "W" + "�" * 500 + "24") for i in range(30)],
+                   "reset_at": 11.0, "capture_started": 10.0}
+        with self.assertRaises(RecordingFailed) as caught:
+            check_transmitter(ITEM, garbled)
+        message = str(caught.exception)
+        message.encode("ascii")  # Printable on any console.
+        self.assertLess(len(message), 800)
+        self.assertIn("25 more lines", message)
+
     def test_lux_change_is_relative(self):
         self.assertAlmostEqual(lux_change(100, 111), 11)
         self.assertAlmostEqual(lux_change(0, 0.5), 50)  # Below 1 lx, compare with 1 lx.
