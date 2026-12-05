@@ -222,6 +222,70 @@
    "ABC_pass": true
   },
   {
+   "key": "E2|L3-Philips18W|20cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 100.3,
+   "coarse_r": 0.9599,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.281,
+   "A_clock_ppm": -315.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.52,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.158,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E2|L3-Philips18W|20cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 96.0,
+   "coarse_r": 0.9784,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.284,
+   "A_clock_ppm": -316.5,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 14.926,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.064,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 228.9,
+   "coarse_r": 0.9527,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.279,
+   "A_clock_ppm": -319.3,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.282,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.133,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 230.3,
+   "coarse_r": 0.979,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.282,
+   "A_clock_ppm": -318.3,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.41,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.061,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
    "key": "E1|L3-Philips18W|30cm|500bps|two_uno|signal",
    "attempt": "2",
    "status": "rejected_by_user",
@@ -340,6 +404,54 @@
    "condition": "E1|L3-Philips18W|20|250",
    "D_status": "not run: the LED-off recording is too short for the whole burst",
    "ledoff_seconds": 10.0
+  },
+  {
+   "condition": "E2|L3-Philips18W|20|500",
+   "strong": "E2|L3-Philips18W|10cm|500bps|two_uno|signal a1",
+   "ledoff": "E2|L3-Philips18W|20cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 100.3,
+   "scale": 0.438,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.004,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.28,
+   "D_pass": true
+  },
+  {
+   "condition": "E2|L3-Philips18W|20|250",
+   "strong": "E2|L3-Philips18W|10cm|250bps|two_uno|signal a1",
+   "ledoff": "E2|L3-Philips18W|20cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 96.0,
+   "scale": 0.417,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.283,
+   "D_pass": true
+  },
+  {
+   "condition": "E2|L3-Philips18W|10|500",
+   "strong": "E2|L3-Philips18W|10cm|500bps|two_uno|signal a1",
+   "ledoff": "E2|L3-Philips18W|10cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 228.9,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.279,
+   "D_pass": true
+  },
+  {
+   "condition": "E2|L3-Philips18W|10|250",
+   "strong": "E2|L3-Philips18W|10cm|250bps|two_uno|signal a1",
+   "ledoff": "E2|L3-Philips18W|10cm|250bps|two_uno|led_off a1",
+   "target_swing_adc": 230.3,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.001,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.282,
+   "D_pass": true
   }
  ],
  "no_light": [
@@ -486,6 +598,54 @@
    "attempt": "2",
    "coarse_r": 0.0237,
    "start_s": 2.538
+  },
+  {
+   "key": "E2|L3-Philips18W|20cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0243,
+   "start_s": 0.031
+  },
+  {
+   "key": "E2|L3-Philips18W|20cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0221,
+   "start_s": 4.902
+  },
+  {
+   "key": "E2|L3-Philips18W|20cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0153,
+   "start_s": 8.3
+  },
+  {
+   "key": "E2|L3-Philips18W|20cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0236,
+   "start_s": 2.539
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0229,
+   "start_s": 16.257
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0227,
+   "start_s": 8.381
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0155,
+   "start_s": 5.701
+  },
+  {
+   "key": "E2|L3-Philips18W|10cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0172,
+   "start_s": 7.128
   },
   {
    "key": "E1|L3-Philips18W|30cm|500bps|two_uno|signal",

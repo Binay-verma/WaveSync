@@ -9,7 +9,7 @@ import numpy as np
 from hardware.wavesync_pilot_run import (
     FIELDS, RecordingFailed, append_row, build_plan, check_transmitter, distance_reference,
     lux_change, output_path, quick_look_single,
-    read_rows, recording_key, update_status,
+    read_rows, recording_key, swing_to_flicker, update_status,
 )
 from test_wavesync_log import SAMPLE_HZ, expected_symbols, run_single
 
@@ -143,6 +143,14 @@ class SingleQuickLookTests(unittest.TestCase):
                     row["adc"] = str(60 + 200 * int(bit))
                     file.write(",".join(row[name] for name in header) + "\n")
             self.assertIn("+200.0 counts", quick_look_single(path, "signal"))
+
+
+class SwingToFlickerTests(unittest.TestCase):
+    def test_ratio_uses_decoded_swing_and_calibration_flicker(self):
+        self.assertEqual(swing_to_flicker({"led_swing_adc_median": 102.1, "flicker_peak_to_peak_adc": 111}), "0.920")
+
+    def test_ratio_is_empty_without_decoded_frames(self):
+        self.assertEqual(swing_to_flicker({"led_swing_adc_median": None, "flicker_peak_to_peak_adc": 104}), "")
 
 
 if __name__ == "__main__":

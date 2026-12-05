@@ -113,6 +113,21 @@ B's spread (1.4 ms) is close to one bit at 500 bps (2 ms), so B only catches gro
 - Synthetic tests (`test_wavesync_labels.py`): L3-like sharp, drifting flicker at a 45-count swing and 250 bps; the burst method recovers every certain label with residual below 0.5 samples and creates no burst from flicker alone.
 - The rejected 30 cm test recording would now pass A, B and C with the burst method (residual 0.285, 24/24). The 30 cm decision was taken under the rule in force at the time and is unchanged; reopening it is the user's decision.
 
+**Results with E2 (2026-12-05 evening).** Re-run on S1, E1 and E2 with both methods (18 signal recordings):
+
+| E2 signal recording | Method | A clock (ppm) | B start (ms) | C half-burst (samples) | D | Residual |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20 cm, 500 bps | idle | -314.2 pass | 15.519 pass | 0.331 pass | pass (error 0.016) | 0.625 |
+| 20 cm, 500 bps | burst | -315.6 pass | 15.520 pass | 0.158 pass | pass (0.004) | 0.281 |
+| 20 cm, 250 bps | idle | -304.1 **fail** | 14.975 pass | 1.031 **fail** | **fail** (agreement 1.0, error 0.867) | 2.579 |
+| 20 cm, 250 bps | burst | -316.5 pass | 14.926 pass | 0.064 pass | pass (0.002) | 0.284 |
+| 10 cm, 500 bps | idle | -319.0 pass | 15.283 pass | 0.119 pass | pass (0.035) | 0.290 |
+| 10 cm, 500 bps | burst | -319.3 pass | 15.282 pass | 0.133 pass | pass (0.002) | 0.279 |
+| 10 cm, 250 bps | idle | -318.9 pass | 15.406 pass | 0.079 pass | pass (0.011) | 0.340 |
+| 10 cm, 250 bps | burst | -318.3 pass | 15.410 pass | 0.061 pass | pass (0.001) | 0.282 |
+
+With the burst method all 18 signal recordings pass A, B and C, and D passes for every condition where it can run. The two 20 cm 250 bps recordings under L3 fail with the idle method. E1 20 cm 250 bps stays pending because D cannot run for it. For 10 cm conditions D's source is the same 10 cm recording, so there it is a weaker test.
+
 ## Protocol revision v3.3 (2026-12-05): 25 s LED-off recordings from S2 and E2
 
 **Change.** LED-off recordings last 25 s at both rates from S2 and E2 on (`plan_version` v3.3 in the metadata). S1 and E1 keep their 10 s LED-off recordings. Nothing else changes.

@@ -83,7 +83,8 @@ FIELDS = (
     "calibration_start_s", "calibration_end_s", "started_at", "firmware_commit",
     "firmware_dirty", "rx_sketch", "rx_build_flags", "tx_build_flags",
     "tx_reported_settings", "tx_frames_reported", "tx_reset_to_start_s",
-    "led_off_before_tx_start_s", "tx_burst_s", "intake_json", "summary", "warnings", "errors",
+    "led_off_before_tx_start_s", "tx_burst_s", "intake_json", "summary", "swing_to_flicker_ratio",
+    "warnings", "errors",
 )
 
 
@@ -131,6 +132,13 @@ def output_path(data_dir, item, attempt):
         parts.append(f"check-{safe(item['check'])}")
     name = "_".join(parts + [f"a{attempt}"])
     return data_dir / safe(item["session"]) / f"{name}.csv"
+
+
+def swing_to_flicker(report):
+    """LED swing (median over the decoded frames) divided by the lamp flicker peak-to-peak in
+    the calibration window; empty when no frame decoded or there is no flicker."""
+    swing, flicker = report.get("led_swing_adc_median"), report.get("flicker_peak_to_peak_adc")
+    return f"{swing / flicker:.3f}" if swing and flicker else ""
 
 
 def read_rows(path):
@@ -565,6 +573,8 @@ def record(args, boards, item, attempt, data_dir, row, reference_cm=None):
         report, report_path = intake(path, item["seconds"], float(tx_start) if tx_start else None)
         row["intake_json"] = str(report_path)
         row["summary"] = intake_line(report)
+        if item["capture"] == "signal":
+            row["swing_to_flicker_ratio"] = swing_to_flicker(report)
         if item["capture"] == "blocked_light" and (
                 report["decoded_frames"] or report["known_sequence_correlation"]["r"] > BLOCKED_R_NOISE):
             warnings.append("blocked-light control shows the sent bits: possible leakage or a gap "

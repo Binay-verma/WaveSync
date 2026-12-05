@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "Tonight (revision v3.4): E2 on the rebuilt setup (L3 20 then 10 cm, LED-off 25 s, slow-blink aim check at the start and after the LED move). S2 on a separate day with its own rebuild (table lamp charged, its type to be recorded). Open user decisions: whether --flicker burst becomes the default label method; how D is handled for the 250 bps conditions of S1 and E1.",
+      "next_action": "S2 on a separate day with its own rebuild (table lamp charged, its type to be recorded; LED-off 25 s). Open user decisions: whether --flicker burst becomes the label method (it decides E2 20 cm 250 bps); how D is handled for the 250 bps conditions of S1 and E1 (10 s LED-off).",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -260,16 +260,33 @@
           "E1|L3-Philips18W|20cm|250bps|two_uno|blocked_light attempt 2: 0 frames, r 0.021 (attempt 1 failed: transmitter program fault, fixed by a fresh upload)"
         ],
         "lamp_position": "Wall-mounted holder on the back wall, about 1.8 m above the table top, about 1.2 m behind the bench and slightly to the left; photo taken by the user (reported 2026-12-05 after the E1 10 cm recordings; also in WaveSync_L3_data/L3_lamp_position.txt)",
-        "status": "E1 complete (12 recordings kept, 10 and 20 cm); E2 pending",
+        "status": "E1 complete (12 kept, 10 and 20 cm); E2 complete (12 kept on the first attempt, 2026-12-05 evening, rebuilt setup, revision v3.4, LED-off 25 s)",
         "findings": [
           "Under L3 the decoder (two-tone flicker model fitted once on 0-0.75 s) decoded 24/24 at 10 cm at both rates, 22/24 at 20 cm 500 bps and 8/24 at 20 cm 250 bps, where the burst lasts about 16 s and the flicker model drifts out of step.",
           "Room light at the bench rose during the E1 20 cm recordings (lux 27.5 to 30.8, L3 flicker 105 to 122 counts p-p); cause not identified.",
-          "Blocked-light barriers partly shaded the sensors from L3 at 10 cm (about 17-18% lux drop with lower flicker at A0); noted on each row."
+          "Blocked-light barriers partly shaded the sensors from L3 at 10 cm (about 17-18% lux drop with lower flicker at A0); noted on each row.",
+          "E2 repeats E1's pattern under L3: the pilot decoder loses frames at 20 cm (16/24 at 500 bps, 9/24 at 250 bps) and 3 frames at 10 cm 250 bps; the swing at 10 cm is about 1.5x E1's after the rebuild (230 vs 153). Decoder results against the swing-to-flicker ratio: wavesync_swing_flicker_summary.md. Every recording with ratio below 1 is L3 at 20 cm (or the rejected 30 cm test), so ratio and lamp/distance cannot be separated in these data."
         ],
         "label_status": {
-          "E1|L3-Philips18W|20cm|250bps|two_uno|signal a1": "pending: with --flicker burst A, B and C pass (clock -316.8 ppm, start 15.77 ms, half-burst 0.116 samples, residual 0.277, 24/24); with the original idle method A fails (-311.1 ppm). D cannot run for this condition (10 s LED-off). Kept as test data either way.",
-          "all 250 bps conditions of S1 and E1": "D not run (10 s LED-off recordings); A, B and C pass with both methods."
-        }
+          "E1|L3-Philips18W|20cm|250bps|two_uno|signal a1": "pending: idle method fails A (-311.1 ppm); burst method passes A (-316.8), B (15.77 ms), C (0.116); D cannot run (10 s LED-off). Kept as test data.",
+          "E2|L3-Philips18W|20cm|250bps|two_uno|signal a1": "idle method fails A (-304.1 ppm) and C (1.031) and D (switch error 0.867); burst method passes A (-316.5), B (14.926 ms), C (0.064) and D (agreement 1.0, error 0.002). Usable only if the user adopts the burst method for labels.",
+          "E2 other three signal recordings": "A, B, C pass with both methods; D passes with both methods.",
+          "all 250 bps conditions of S1 and E1": "D not run (10 s LED-off recordings); A, B and C pass with the burst method."
+        },
+        "kept_recordings_E2": [
+          "20 cm 500 bps signal: 16/24 (missed 7, corrupt 1), BER 0.046%, swing 102.1, L3 flicker 111 p-p, 30.8 lx; slow-blink jump about 100 (best 102.4) before it",
+          "20 cm 500 bps LED-off (25 s): 0 false detections, flicker 114 p-p",
+          "20 cm 500 bps blocked-light: 0 frames, r 0.0235; barrier shading about 12-14% (25.8 lx)",
+          "20 cm 250 bps signal: 9/24 (missed 15), BER 0, swing 95.9, flicker 112 p-p; HC-SR04 20.4 cm vs reference 19.6 cm after barrier removal",
+          "20 cm 250 bps LED-off (25 s): 0 false detections, flicker 114 p-p",
+          "20 cm 250 bps blocked-light: 0 frames, r 0.0185; shading about 14%",
+          "10 cm 500 bps signal: 24/24, BER 0, swing 229.8, flicker 100 p-p, calibration check pass; slow-blink jump about 228 (best 231.1) after the LED move",
+          "10 cm 500 bps LED-off (25 s): 0 false detections, flicker 101 p-p",
+          "10 cm 500 bps blocked-light: 0 frames, r 0.0319; shading about 26% (19.2 vs 25.8 lx)",
+          "10 cm 250 bps signal: 21/24 (missed 3), BER 0, swing 233.7, flicker 99 p-p, calibration check pass",
+          "10 cm 250 bps LED-off (25 s): 0 false detections, flicker 100 p-p",
+          "10 cm 250 bps blocked-light: 0 frames, r 0.0253; shading about 19%"
+        ]
       },
       "label_validation": {
         "script": "wavesync_label_validation.py (protocol revision v3.2, thresholds frozen)",
@@ -278,7 +295,17 @@
           "wavesync_label_validation_burst.json"
         ],
         "reproduce": "python wavesync_label_validation.py --metadata <WaveSync_pilot_data>/pilot_metadata.csv <WaveSync_L3_data>/pilot_metadata.csv --extra \"E1|L3-Philips18W|30cm|500bps|two_uno|signal\" 2 --no-light-extra \"E1|L3-Philips18W|30cm|500bps|two_uno|signal\" 1 --flicker idle|burst --out <file>.json",
-        "summary": "All 13 kept S1/E1 signal recordings pass A, B and C with the burst method; with idle all but E1 L3 20 cm 250 bps (A fails). D passes at 500 bps for every condition; not run at 250 bps (10 s LED-off). Recordings with no LED light give correlation at most 0.049."
+        "summary": "Run 2026-12-05 on S1, E1 and E2 (18 signal recordings incl. the light-stability check and the rejected 30 cm test). Burst method: all 18 pass A, B and C; D passes for all 10 conditions where it can run (all 500 bps, and the four E2 conditions). Idle method: fails A on E1 and E2 20 cm 250 bps, C on E2 20 cm 250 bps and the 30 cm test; D fails on E2 20 cm 250 bps (switch error 0.867). 27 recordings with no LED light give correlation at most 0.049 (burst) and 0.043 (idle). For the 10 cm conditions D uses the same 10 cm recording as the source (scale about 1), so it adds a second LED-off flicker trace to a recording that already has one; it is a weaker test there."
+      },
+      "swing_to_flicker": {
+        "column": "swing_to_flicker_ratio in both metadata CSVs (filled by wavesync_pilot_run.py from now on; back-filled 2026-12-05 from the intake reports for 30 signal recordings; failed attempts without an intake report are empty)",
+        "definition": "LED swing (median over decoded frames, intake) / lamp flicker peak-to-peak in the 0-0.75 s LED-off calibration window of the same recording",
+        "summary": [
+          "wavesync_swing_flicker_summary.md",
+          "wavesync_swing_flicker_summary.csv"
+        ],
+        "reproduce": "python wavesync_swing_flicker_summary.py --metadata <WaveSync_pilot_data>/pilot_metadata.csv <WaveSync_L3_data>/pilot_metadata.csv --extra \"E1|L3-Philips18W|30cm|500bps|two_uno|signal\" 2 --out-csv wavesync_swing_flicker_summary.csv --out-md wavesync_swing_flicker_summary.md",
+        "limitation": "The swing comes from decoded frames only, so it is missing when nothing decodes and may be biased when few frames decode."
       }
     },
     {
