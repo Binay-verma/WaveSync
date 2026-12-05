@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "Tonight (revision v3.4): rebuild the setup, then S2 (CFL 20 then 10 cm, table lamp 10 then 20 cm; table lamp charged, type to be recorded) and E2 (L3 20 then 10 cm), LED-off 25 s, slow-blink aim check at the start and after each LED move. Open user decisions: whether --flicker burst becomes the default label method; how D is handled for the 250 bps conditions of S1 and E1.",
+      "next_action": "Tonight (revision v3.4): E2 on the rebuilt setup (L3 20 then 10 cm, LED-off 25 s, slow-blink aim check at the start and after the LED move). S2 on a separate day with its own rebuild (table lamp charged, its type to be recorded). Open user decisions: whether --flicker burst becomes the default label method; how D is handled for the 250 bps conditions of S1 and E1.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -163,10 +163,11 @@
           "version": "v3.4",
           "date": "2026-12-05",
           "status": "approved",
-          "change": "Scheduling only: after E1 the setup is fully rebuilt; S2 is recorded tonight and E2 follows on the same rebuilt setup the same evening (E2 the same day as E1, L3 in its E1 holder). Order: S2 CFL 20 then 10 cm; S2 table lamp 10 then 20 cm; E2 L3 20 then 10 cm; slow-blink aim check at the start and after each LED move.",
-          "reason": "The bench is available tonight; the order minimises LED moves.",
-          "limitation": "E1/E2 and S2/E2 share the day (mains, lamp unit, room); the rebuild makes the geometry independent but day-to-day variation is not sampled.",
-          "decided_by": "user, 2026-12-05"
+          "change": "Scheduling only: after E1 the setup is fully rebuilt and E2 is recorded tonight on it (same day as E1; L3 Philips 18 W in its E1 holder; L3 on, CFL and table lamp off), E1 plan: 20 then 10 cm, 500 and 250 bps, signal, LED-off 25 s, blocked-light; slow-blink aim check at the start and after the LED move. S2 later on a separate day with its own rebuild.",
+          "reason": "The bench is available tonight; S2 needs its own day.",
+          "limitation": "E1 and E2 share the day (mains, lamp unit, room); the rebuild makes the geometry independent but day-to-day variation is not sampled.",
+          "decided_by": "user, 2026-12-05",
+          "superseded_wording": "First version (same day, before any recording): S2 and E2 both tonight, CFL 20 then 10 cm, table lamp 10 then 20 cm, then L3 20 then 10 cm."
         }
       ],
       "limitations": [

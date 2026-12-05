@@ -119,13 +119,13 @@ B's spread (1.4 ms) is close to one bit at 500 bps (2 ms), so B only catches gro
 
 **Reason.** Check D needs a real LED-off recording that covers a whole burst plus the calibration window. A 250 bps burst lasts about 16.2 s, so 10 s is too short.
 
-## Protocol revision v3.4 (2026-12-05): S2 and E2 tonight on one rebuilt setup
+## Protocol revision v3.4 (2026-12-05, updated the same evening): E2 tonight, S2 on a separate day
 
-**Change.** Scheduling only. The setup is fully rebuilt after E1. S2 is recorded on it tonight, and E2 follows on the same rebuilt setup the same evening: E2 is recorded the same day as E1, but on a fully rebuilt setup. L3 stays in its E1 holder. E2 uses the E1 plan: 10 and 20 cm, 500 and 250 bps, signal, LED-off (25 s, revision v3.3) and blocked-light control. Recordings, checks and evaluation rules are unchanged.
+**Change.** Scheduling only. After E1 the setup is fully rebuilt and L3 session E2 is recorded tonight on it: E2 is recorded the same day as E1, but on a fully rebuilt setup, with L3 (Philips 18 W) in its E1 holder. E2 uses the E1 plan: 20 cm then 10 cm, 500 and 250 bps, each signal, LED-off (25 s, revision v3.3) and blocked-light control. L3 is on; the CFL and the table lamp are off. A slow-blink aim check (500 ms on, 500 ms off, A0 jump shown live) runs at the start and after the LED move. S2 is recorded later, on a separate day, with its own rebuild. Recordings, checks and evaluation rules are unchanged.
 
-**Order, to minimise LED moves.** S2 CFL at 20 then 10 cm; S2 table lamp at 10 then 20 cm; E2 L3 at 20 then 10 cm. Within each distance: 500 bps then 250 bps, each signal, LED-off and blocked-light control. Only the lamp of the block is on. A slow-blink aim check (500 ms on, 500 ms off, A0 jump shown live) runs at the start and after each LED move.
+**Superseded wording.** The first version of v3.4 (same day) recorded S2 and E2 together tonight (CFL 20 then 10 cm, table lamp 10 then 20 cm, then L3 20 then 10 cm). The user changed this before any recording.
 
-**Limitation.** E1 and E2 share the day: the same mains conditions, the same lamp unit and its warm-up state, and the same room. The rebuild makes the geometry independent, but day-to-day changes are not sampled between E1 and E2. The same applies to S2 and E2, recorded on one rebuilt setup.
+**Limitation.** E1 and E2 share the day: the same mains conditions, the same lamp unit and its warm-up state, and the same room. The rebuild makes the geometry independent, but day-to-day variation is not sampled between E1 and E2.
 
 ## What to provide
 
