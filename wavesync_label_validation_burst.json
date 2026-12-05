@@ -1,0 +1,497 @@
+{
+ "method": "wavesync_label_validation.py (protocol revision v3.2)",
+ "flicker": "burst",
+ "thresholds": {
+  "A_reference_ppm": -321.5,
+  "A_tolerance_ppm": 10.0,
+  "B_range_ms": [
+   13.536,
+   16.979
+  ],
+  "C_max_samples": 0.5,
+  "D_min_agreement": 0.999,
+  "D_max_error_samples": 0.5
+ },
+ "abc": [
+  {
+   "key": "S1|L1-CFL|10cm|500bps|two_uno|signal",
+   "attempt": "5",
+   "status": "ok",
+   "swing_adc": 167.9,
+   "coarse_r": 0.9715,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.284,
+   "A_clock_ppm": -327.3,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.915,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.103,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L1-CFL|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 179.4,
+   "coarse_r": 0.9781,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.274,
+   "A_clock_ppm": -321.4,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 14.539,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.129,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L1-CFL|20cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "status": "ok",
+   "swing_adc": 52.3,
+   "coarse_r": 0.9701,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.285,
+   "A_clock_ppm": -319.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.978,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.249,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L1-CFL|20cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 69.9,
+   "coarse_r": 0.9774,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.273,
+   "A_clock_ppm": -320.2,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 14.782,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.052,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability",
+   "attempt": "2",
+   "status": "ok",
+   "swing_adc": 138.6,
+   "coarse_r": 0.9788,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.276,
+   "A_clock_ppm": -329.9,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 14.805,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.095,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L2-table|10cm|500bps|two_uno|signal",
+   "attempt": "4",
+   "status": "ok",
+   "swing_adc": 175.2,
+   "coarse_r": 0.9567,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.278,
+   "A_clock_ppm": -321.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.256,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.171,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L2-table|10cm|250bps|two_uno|signal",
+   "attempt": "4",
+   "status": "ok",
+   "swing_adc": 165.2,
+   "coarse_r": 0.9749,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.282,
+   "A_clock_ppm": -321.1,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.408,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.113,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L2-table|20cm|500bps|two_uno|signal",
+   "attempt": "5",
+   "status": "ok",
+   "swing_adc": 75.4,
+   "coarse_r": 0.9705,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.276,
+   "A_clock_ppm": -322.2,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.341,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.104,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "S1|L2-table|20cm|250bps|two_uno|signal",
+   "attempt": "2",
+   "status": "ok",
+   "swing_adc": 75.5,
+   "coarse_r": 0.9747,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.283,
+   "A_clock_ppm": -320.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.162,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.121,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "status": "ok",
+   "swing_adc": 154.3,
+   "coarse_r": 0.9669,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.277,
+   "A_clock_ppm": -319.8,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.835,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.147,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 151.8,
+   "coarse_r": 0.9764,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.272,
+   "A_clock_ppm": -319.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.268,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.031,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 97.4,
+   "coarse_r": 0.9738,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.278,
+   "A_clock_ppm": -317.6,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.134,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.112,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|250bps|two_uno|signal",
+   "attempt": "1",
+   "status": "ok",
+   "swing_adc": 95.8,
+   "coarse_r": 0.9735,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.277,
+   "A_clock_ppm": -316.8,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.77,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.116,
+   "C_pass": true,
+   "ABC_pass": true
+  },
+  {
+   "key": "E1|L3-Philips18W|30cm|500bps|two_uno|signal",
+   "attempt": "2",
+   "status": "rejected_by_user",
+   "swing_adc": 45.5,
+   "coarse_r": 0.9741,
+   "switches_found": "1912/1912",
+   "residual_rms_samples": 0.285,
+   "A_clock_ppm": -316.2,
+   "A_pass": true,
+   "B_start_minus_tx_report_ms": 15.181,
+   "B_pass": true,
+   "C_half_burst_max_diff_samples": 0.2,
+   "C_pass": true,
+   "ABC_pass": true
+  }
+ ],
+ "d": [
+  {
+   "condition": "S1|L1-CFL|10|500",
+   "strong": "S1|L1-CFL|10cm|500bps|two_uno|signal a5",
+   "ledoff": "S1|L1-CFL|10cm|500bps|two_uno|led_off a2",
+   "target_swing_adc": 138.6,
+   "scale": 0.826,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.284,
+   "D_pass": true
+  },
+  {
+   "condition": "S1|L1-CFL|10|250",
+   "D_status": "not run: the LED-off recording is too short for the whole burst",
+   "ledoff_seconds": 10.0
+  },
+  {
+   "condition": "S1|L1-CFL|20|500",
+   "strong": "S1|L1-CFL|10cm|500bps|two_uno|signal a5",
+   "ledoff": "S1|L1-CFL|20cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 52.3,
+   "scale": 0.312,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.006,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.284,
+   "D_pass": true
+  },
+  {
+   "condition": "S1|L1-CFL|20|250",
+   "D_status": "not run: the LED-off recording is too short for the whole burst",
+   "ledoff_seconds": 10.0
+  },
+  {
+   "condition": "S1|L2-table|10|500",
+   "strong": "S1|L2-table|10cm|500bps|two_uno|signal a4",
+   "ledoff": "S1|L2-table|10cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 175.2,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.278,
+   "D_pass": true
+  },
+  {
+   "condition": "S1|L2-table|10|250",
+   "D_status": "not run: the LED-off recording is too short for the whole burst",
+   "ledoff_seconds": 10.0
+  },
+  {
+   "condition": "S1|L2-table|20|500",
+   "strong": "S1|L2-table|10cm|500bps|two_uno|signal a4",
+   "ledoff": "S1|L2-table|20cm|500bps|two_uno|led_off a2",
+   "target_swing_adc": 75.4,
+   "scale": 0.43,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.007,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.279,
+   "D_pass": true
+  },
+  {
+   "condition": "S1|L2-table|20|250",
+   "D_status": "not run: the LED-off recording is too short for the whole burst",
+   "ledoff_seconds": 10.0
+  },
+  {
+   "condition": "E1|L3-Philips18W|10|500",
+   "strong": "E1|L3-Philips18W|10cm|500bps|two_uno|signal a2",
+   "ledoff": "E1|L3-Philips18W|10cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 154.3,
+   "scale": 1.0,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.002,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.277,
+   "D_pass": true
+  },
+  {
+   "condition": "E1|L3-Philips18W|10|250",
+   "D_status": "not run: the LED-off recording is too short for the whole burst",
+   "ledoff_seconds": 10.0
+  },
+  {
+   "condition": "E1|L3-Philips18W|20|500",
+   "strong": "E1|L3-Philips18W|10cm|500bps|two_uno|signal a2",
+   "ledoff": "E1|L3-Philips18W|20cm|500bps|two_uno|led_off a1",
+   "target_swing_adc": 97.4,
+   "scale": 0.631,
+   "label_agreement": 1.0,
+   "max_switch_error_samples": 0.008,
+   "rule_payloads_reproduced": 24,
+   "rule_residual_rms_samples": 0.279,
+   "D_pass": true
+  },
+  {
+   "condition": "E1|L3-Philips18W|20|250",
+   "D_status": "not run: the LED-off recording is too short for the whole burst",
+   "ledoff_seconds": 10.0
+  }
+ ],
+ "no_light": [
+  {
+   "key": "S1|L1-CFL|10cm|500bps|two_uno|led_off",
+   "attempt": "2",
+   "coarse_r": 0.0301,
+   "start_s": 1.148
+  },
+  {
+   "key": "S1|L1-CFL|10cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0359,
+   "start_s": 3.943
+  },
+  {
+   "key": "S1|L1-CFL|10cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": null,
+   "note": "recording shorter than one burst"
+  },
+  {
+   "key": "S1|L1-CFL|10cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0492,
+   "start_s": 0.581
+  },
+  {
+   "key": "S1|L1-CFL|20cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.031,
+   "start_s": 0.21
+  },
+  {
+   "key": "S1|L1-CFL|20cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0344,
+   "start_s": 8.805
+  },
+  {
+   "key": "S1|L1-CFL|20cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": null,
+   "note": "recording shorter than one burst"
+  },
+  {
+   "key": "S1|L1-CFL|20cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0253,
+   "start_s": 0.215
+  },
+  {
+   "key": "S1|L2-table|10cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0326,
+   "start_s": 1.506
+  },
+  {
+   "key": "S1|L2-table|10cm|500bps|two_uno|blocked_light",
+   "attempt": "2",
+   "coarse_r": 0.0334,
+   "start_s": 11.7
+  },
+  {
+   "key": "S1|L2-table|10cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": null,
+   "note": "recording shorter than one burst"
+  },
+  {
+   "key": "S1|L2-table|10cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0304,
+   "start_s": 2.536
+  },
+  {
+   "key": "S1|L2-table|20cm|500bps|two_uno|led_off",
+   "attempt": "2",
+   "coarse_r": 0.032,
+   "start_s": 0.576
+  },
+  {
+   "key": "S1|L2-table|20cm|500bps|two_uno|blocked_light",
+   "attempt": "3",
+   "coarse_r": 0.0308,
+   "start_s": 2.602
+  },
+  {
+   "key": "S1|L2-table|20cm|250bps|two_uno|led_off",
+   "attempt": "2",
+   "coarse_r": null,
+   "note": "recording shorter than one burst"
+  },
+  {
+   "key": "S1|L2-table|20cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.022,
+   "start_s": 5.657
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0173,
+   "start_s": 0.631
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|500bps|two_uno|blocked_light",
+   "attempt": "2",
+   "coarse_r": 0.0206,
+   "start_s": 5.44
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": null,
+   "note": "recording shorter than one burst"
+  },
+  {
+   "key": "E1|L3-Philips18W|10cm|250bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0157,
+   "start_s": 2.542
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|500bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": 0.0205,
+   "start_s": 1.579
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|500bps|two_uno|blocked_light",
+   "attempt": "1",
+   "coarse_r": 0.0228,
+   "start_s": 2.538
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|250bps|two_uno|led_off",
+   "attempt": "1",
+   "coarse_r": null,
+   "note": "recording shorter than one burst"
+  },
+  {
+   "key": "E1|L3-Philips18W|20cm|250bps|two_uno|blocked_light",
+   "attempt": "2",
+   "coarse_r": 0.0237,
+   "start_s": 2.538
+  },
+  {
+   "key": "E1|L3-Philips18W|30cm|500bps|two_uno|signal",
+   "attempt": "1",
+   "coarse_r": 0.0325,
+   "start_s": 7.974
+  }
+ ]
+}

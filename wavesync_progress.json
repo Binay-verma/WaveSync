@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "L3 session E1 is complete. Pending user decisions: the proposed label-validation method for weak recordings (checks A-D, nothing changed yet) and whether the E1 20 cm 250 bps labels are usable. S2 (24 recordings) is not recorded yet; then E2 on another day.",
+      "next_action": "Tonight (revision v3.4): rebuild the setup, then S2 (CFL 20 then 10 cm, table lamp 10 then 20 cm; table lamp charged, type to be recorded) and E2 (L3 20 then 10 cm), LED-off 25 s, slow-blink aim check at the start and after each LED move. Open user decisions: whether --flicker burst becomes the default label method; how D is handled for the 250 bps conditions of S1 and E1.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -141,6 +141,31 @@
           "date": "2026-12-05",
           "change": "Order only: L3 session E1 is recorded now, before pilot session S2. S2 has not been recorded and remains required for the pilot. E2 follows on another day. Recordings, checks, the 30 cm rule, the calibration-check decision and the evaluation rules are unchanged. The 30 cm 500 bps test is recorded as E1's 30 cm 500 bps signal recording; kept if it passes the rule, otherwise rejected with the reason and 30 cm removed.",
           "reason": "The bench is set up and S1 verified the recording pipeline (24/24 S1 recordings kept).",
+          "decided_by": "user, 2026-12-05"
+        },
+        {
+          "version": "v3.2",
+          "date": "2026-12-05",
+          "status": "approved",
+          "change": "Label validation for every signal recording (wavesync_label_validation.py): checks A (clock within 10 ppm of -321.5 ppm), B (burst start minus transmitter start report in 13.536-16.979 ms), C (half-burst line difference below 0.5 samples) on every signal recording; D (semi-synthetic: same-session 10 cm recording scaled to the condition's swing plus the condition's LED-off recording; agreement at least 0.999 and switch error below 0.5 samples) once per condition. Thresholds frozen at approval.",
+          "reason": "The 30 cm rule measures signal quality as well as label correctness: in a semi-synthetic test with known labels the alignment recovered every label while the rule failed it.",
+          "decided_by": "user, 2026-12-05"
+        },
+        {
+          "version": "v3.3",
+          "date": "2026-12-05",
+          "status": "approved",
+          "change": "LED-off recordings last 25 s at both rates from S2 and E2 on (plan_version v3.3). S1 and E1 keep 10 s.",
+          "reason": "Check D needs an LED-off recording covering a whole 250 bps burst (about 16.2 s) plus the calibration window.",
+          "decided_by": "user, 2026-12-05"
+        },
+        {
+          "version": "v3.4",
+          "date": "2026-12-05",
+          "status": "approved",
+          "change": "Scheduling only: after E1 the setup is fully rebuilt; S2 is recorded tonight and E2 follows on the same rebuilt setup the same evening (E2 the same day as E1, L3 in its E1 holder). Order: S2 CFL 20 then 10 cm; S2 table lamp 10 then 20 cm; E2 L3 20 then 10 cm; slow-blink aim check at the start and after each LED move.",
+          "reason": "The bench is available tonight; the order minimises LED moves.",
+          "limitation": "E1/E2 and S2/E2 share the day (mains, lamp unit, room); the rebuild makes the geometry independent but day-to-day variation is not sampled.",
           "decided_by": "user, 2026-12-05"
         }
       ],
@@ -239,7 +264,20 @@
           "Under L3 the decoder (two-tone flicker model fitted once on 0-0.75 s) decoded 24/24 at 10 cm at both rates, 22/24 at 20 cm 500 bps and 8/24 at 20 cm 250 bps, where the burst lasts about 16 s and the flicker model drifts out of step.",
           "Room light at the bench rose during the E1 20 cm recordings (lux 27.5 to 30.8, L3 flicker 105 to 122 counts p-p); cause not identified.",
           "Blocked-light barriers partly shaded the sensors from L3 at 10 cm (about 17-18% lux drop with lower flicker at A0); noted on each row."
-        ]
+        ],
+        "label_status": {
+          "E1|L3-Philips18W|20cm|250bps|two_uno|signal a1": "pending: with --flicker burst A, B and C pass (clock -316.8 ppm, start 15.77 ms, half-burst 0.116 samples, residual 0.277, 24/24); with the original idle method A fails (-311.1 ppm). D cannot run for this condition (10 s LED-off). Kept as test data either way.",
+          "all 250 bps conditions of S1 and E1": "D not run (10 s LED-off recordings); A, B and C pass with both methods."
+        }
+      },
+      "label_validation": {
+        "script": "wavesync_label_validation.py (protocol revision v3.2, thresholds frozen)",
+        "results": [
+          "wavesync_label_validation_idle.json",
+          "wavesync_label_validation_burst.json"
+        ],
+        "reproduce": "python wavesync_label_validation.py --metadata <WaveSync_pilot_data>/pilot_metadata.csv <WaveSync_L3_data>/pilot_metadata.csv --extra \"E1|L3-Philips18W|30cm|500bps|two_uno|signal\" 2 --no-light-extra \"E1|L3-Philips18W|30cm|500bps|two_uno|signal\" 1 --flicker idle|burst --out <file>.json",
+        "summary": "All 13 kept S1/E1 signal recordings pass A, B and C with the burst method; with idle all but E1 L3 20 cm 250 bps (A fails). D passes at 500 bps for every condition; not run at 250 bps (10 s LED-off). Recordings with no LED light give correlation at most 0.049."
       }
     },
     {

@@ -15,6 +15,14 @@ symbols, preamble 0xD5CB, a 16-bit frame number and 128 PRBS15 payload bits
 
 No receiver decisions are used. The report gives the crossing residuals and
 checks that the labels reproduce all 24 payloads from the recorded ADC values.
+
+--flicker burst (added 2026-12-05 for lamps with sharp flicker such as L3) replaces
+step 1 after a first alignment: the mains flicker is modelled as 10 harmonics of
+the 100 Hz line (frequency measured on the whole recording, 95-105 Hz) and re-fitted
+in 0.25 s segments through the whole recording, with the known LED pattern from the
+first alignment as an extra term so the LED steps are not fitted away. The
+alignment then runs again on the cleaned signal (two passes). The default
+(--flicker idle) is the original method.
 """
 
 import argparse
@@ -34,6 +42,11 @@ FRAME_SYMBOLS = GUARD_BITS + PREAMBLE.size + FRAME_NUMBER_BITS + PAYLOAD_BITS
 PAYLOAD_OFFSET = FRAME_SYMBOLS - PAYLOAD_BITS
 RATE_TOLERANCE = 0.005  # Search transmitter clock errors up to +/-0.5%.
 RATE_STEPS = 201
+# --flicker burst settings. 50 Hz mains gives flicker at about 100 Hz and its multiples.
+FLICKER_BAND_HZ = (95.0, 105.0)
+FLICKER_HARMONICS = 10        # 100 Hz to about 1 kHz; the L3 lamp showed lines up to 1 kHz.
+FLICKER_SEGMENT_S = 0.25      # The mains frequency wanders slowly; re-fit phase and size often.
+FLICKER_PASSES = 2
 
 
 def transmitted_bits(frames=FRAMES):
@@ -61,6 +74,50 @@ def burst_template(bits, sample_hz, bit_s):
     count = int(np.ceil(bits.size * bit_s * sample_hz))
     position = np.arange(count) / sample_hz / bit_s
     return bits[np.minimum(position.astype(int), bits.size - 1)].astype(float)
+
+
+def flicker_fundamental(adc, sample_hz):
+    """Frequency of the strongest line in FLICKER_BAND_HZ over the whole recording."""
+    x = adc - adc.mean()
+    size = 4 * (1 << int(np.ceil(np.log2(x.size))))
+    power = np.abs(np.fft.rfft(x * np.hanning(x.size), n=size)) ** 2
+    frequencies = np.fft.rfftfreq(size, d=1 / sample_hz)
+    search = np.flatnonzero((frequencies >= FLICKER_BAND_HZ[0]) & (frequencies <= FLICKER_BAND_HZ[1]))
+    peak = search[np.argmax(power[search])]
+    left, middle, right = power[peak - 1:peak + 2]
+    curvature = left - 2 * middle + right
+    shift = 0 if curvature >= 0 else 0.5 * (left - right) / curvature
+    return float((peak + np.clip(shift, -0.5, 0.5)) * sample_hz / size)
+
+
+def placed_template(size, sample_hz, bits, start_s, bit_s):
+    """LED state (0/1) at every sample of a recording for a burst at start_s."""
+    led = np.zeros(size)
+    template = burst_template(bits, sample_hz, bit_s)
+    first = int(round(start_s * sample_hz))
+    end = min(first + template.size, size)
+    if end > first:
+        led[first:end] = template[:end - first]
+    return led
+
+
+def remove_flicker_through_burst(adc, sample_hz, led, fundamental_hz,
+                                 harmonics=FLICKER_HARMONICS, segment_s=FLICKER_SEGMENT_S):
+    """Subtract an offset and mains harmonics fitted per segment, with the LED as a regressor."""
+    adc = adc.astype(float)
+    time_s = np.arange(adc.size) / sample_hz
+    frequencies = [k * fundamental_hz for k in range(1, harmonics + 1) if k * fundamental_hz < sample_hz / 2]
+    segment = int(round(segment_s * sample_hz))
+    bounds = list(range(0, adc.size, segment)) + [adc.size]
+    if len(bounds) > 2 and bounds[-1] - bounds[-2] < segment // 2:
+        del bounds[-2]  # Join a short last piece to the segment before it.
+    cleaned = np.empty_like(adc)
+    for low, high in zip(bounds[:-1], bounds[1:]):
+        flicker = tone_design(time_s[low:high], np.array(frequencies))  # offset, sines, cosines
+        design = np.column_stack((led[low:high], flicker))
+        coefficients, *_ = np.linalg.lstsq(design, adc[low:high], rcond=None)
+        cleaned[low:high] = adc[low:high] - flicker @ coefficients[1:]
+    return cleaned
 
 
 def coarse_align(signal, sample_hz, bits, bit_rate, start_window_s=None):
@@ -127,10 +184,22 @@ def fit_line(crossings):
     return rise_offset, fall_offset, slope, residual, rising
 
 
-def align(adc, sample_hz, bit_rate, calibration, start_window_s=None, uncertain_samples=1.0):
+def align(adc, sample_hz, bit_rate, calibration, start_window_s=None, uncertain_samples=1.0,
+          flicker="idle"):
     bits, payloads = transmitted_bits()
     signal = remove_flicker(adc.astype(float), sample_hz, calibration)
     start_s, bit_s, r = coarse_align(signal, sample_hz, bits, bit_rate, start_window_s)
+    flicker_report = {"flicker_method": flicker}
+    if flicker == "burst":
+        fundamental = flicker_fundamental(adc.astype(float), sample_hz)
+        for _ in range(FLICKER_PASSES):
+            led = placed_template(adc.size, sample_hz, bits, start_s, bit_s)
+            signal = remove_flicker_through_burst(adc, sample_hz, led, fundamental)
+            start_s, bit_s, r = coarse_align(signal, sample_hz, bits, bit_rate, start_window_s)
+        flicker_report.update(flicker_fundamental_hz=round(fundamental, 4),
+                              flicker_harmonics=FLICKER_HARMONICS, flicker_segment_s=FLICKER_SEGMENT_S)
+    elif flicker != "idle":
+        raise ValueError(f"unknown flicker method {flicker!r}")
     template = burst_template(bits, sample_hz, bit_s)
     window = signal[int(round(start_s * sample_hz)):][:template.size]
     low = float(np.median(window[template[:window.size] == 0]))
@@ -166,6 +235,7 @@ def align(adc, sample_hz, bit_rate, calibration, start_window_s=None, uncertain_
     inside = (bit_index >= 0) & (bit_index < bits.size)
     agree = (signal > middle) == label.astype(bool)
     report = {
+        **flicker_report,
         "coarse_correlation_r": round(r, 4),
         "start_s": round(start_s, 6),
         "bit_period_us": round(slope / sample_hz * 1e6, 4),
@@ -205,10 +275,14 @@ def main():
     parser.add_argument("capture", type=Path, help="two-Uno raw signal CSV from hardware/wavesync_log.py")
     parser.add_argument("--calibration", nargs=2, type=float, default=(0.0, 0.75), metavar=("START_S", "END_S"))
     parser.add_argument("--uncertain-samples", type=float, default=1.0)
+    parser.add_argument("--flicker", choices=("idle", "burst"), default="idle",
+                        help="idle: tones fitted on the calibration window (original); "
+                             "burst: mains harmonics re-fitted through the burst")
     parser.add_argument("--labels-out", type=Path, help="write a per-sample label CSV (keep outside Git)")
     args = parser.parse_args()
     adc, sample_hz, bit_rate, rows = read_capture(args.capture)
-    report, columns = align(adc, sample_hz, bit_rate, args.calibration, uncertain_samples=args.uncertain_samples)
+    report, columns = align(adc, sample_hz, bit_rate, args.calibration, uncertain_samples=args.uncertain_samples,
+                            flicker=args.flicker)
     report = {"file": args.capture.name, **report}
     if args.labels_out:
         with args.labels_out.open("x", encoding="utf-8", newline="") as file:

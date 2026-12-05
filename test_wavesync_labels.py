@@ -21,6 +21,18 @@ def synthetic(bit_rate, drift_ppm, start_sample, samples, swing=170.0, seed=1):
     return np.rint(adc).astype(int), state
 
 
+def sharp_flicker(samples, mains_hz=50.15, seed=2):
+    """L3-like flicker: dark for part of each half-cycle, fast edges, size and mains
+    frequency drifting slowly through the recording."""
+    rng = np.random.default_rng(seed)
+    time_s = np.arange(samples) / 4000
+    drift_hz = mains_hz + 0.01 * np.sin(2 * np.pi * time_s / 30)  # Slow mains wander.
+    phase = 2 * np.pi * np.cumsum(drift_hz) / 4000
+    shape = np.clip(np.abs(np.sin(phase)) - 0.38, 0, None) / 0.62  # Off for about a quarter.
+    size = 85 * (1 + 0.12 * time_s / time_s[-1])  # About 12% brighter by the end.
+    return 7 + size * shape + rng.normal(0, 1.5, samples)
+
+
 class AlignmentTests(unittest.TestCase):
     def check(self, bit_rate, drift_ppm, samples):
         adc, truth = synthetic(bit_rate, drift_ppm, 9137, samples)
@@ -43,6 +55,21 @@ class AlignmentTests(unittest.TestCase):
     def test_led_off_recording_does_not_correlate_with_the_burst(self):
         adc, _ = synthetic(500, 0, 9137, 80_000, swing=0)
         report, _ = align(adc, 4000, 500, (0, 0.75))
+        self.assertLess(abs(report["coarse_correlation_r"]), 0.1)
+
+    def test_burst_flicker_option_recovers_labels_under_sharp_drifting_flicker(self):
+        bits_truth = synthetic(250, -320, 9137, 100_000, swing=45, seed=3)[1]
+        adc = np.rint(sharp_flicker(100_000) + 45 * bits_truth).astype(int)
+        report, columns = align(adc, 4000, 250, (0, 0.75), flicker="burst")
+        certain = columns["label_uncertain"] == 0
+        np.testing.assert_array_equal(columns["label_bit"][certain], bits_truth[certain])
+        self.assertLess(report["residual_rms_samples"], 0.5)
+        self.assertAlmostEqual(report["transmitter_clock_error_ppm"], -320, delta=30)
+        self.assertAlmostEqual(report["flicker_fundamental_hz"], 100.3, delta=0.1)
+
+    def test_burst_flicker_option_does_not_create_a_burst_without_led_light(self):
+        adc = np.rint(sharp_flicker(100_000)).astype(int)
+        report, _ = align(adc, 4000, 250, (0, 0.75), flicker="burst")
         self.assertLess(abs(report["coarse_correlation_r"]), 0.1)
 
 

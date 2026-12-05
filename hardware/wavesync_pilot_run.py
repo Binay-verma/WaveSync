@@ -63,11 +63,14 @@ LUX_METHOD = ("BH1750 at 0x23 beside the BPW34, facing the same way; continuous 
               "high-resolution mode, lux = raw / 1.2; transmitter LED off")
 DISTANCE_METHOD = "HC-SR04 median of 5 echoes, 343 m/s, flat card behind the transmitter LED"
 
-PLAN_VERSION = "v2"  # v1 (2026-12-04) included single-Uno recordings; see the module docstring.
+# v1 (2026-12-04) included single-Uno recordings; see the module docstring. v2 recordings
+# (S1, E1) used 10 s LED-off runs; from protocol revision v3.3 (S2, E2 on) they last 25 s,
+# long enough to hold a whole 250 bps burst for the semi-synthetic label check (D).
+PLAN_VERSION = "v3.3"
 # (setup, capture): seconds recorded at each bit rate, in recording order.
 RECORDINGS = {
     ("two_uno", "signal"): {500: 20, 250: 25},
-    ("two_uno", "led_off"): {500: 10, 250: 10},
+    ("two_uno", "led_off"): {500: 25, 250: 25},
     ("two_uno", "blocked_light"): {500: 20, 250: 25},
 }
 BLOCKED_R_NOISE = 0.1  # Real LED-off recordings give r of about 0.04 in the same search.

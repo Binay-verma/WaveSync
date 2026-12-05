@@ -87,6 +87,46 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 
 **E1 settings.** Data folder `WaveSync_L3_data` (outside Git) with lamp `L3-Philips18W` (18 W white mains LED bulb, Philips, fixed position), distances 10, 20 and 30 cm, and sessions E1 and E2. The 30 cm, 500 bps test is recorded first as E1's 30 cm, 500 bps signal recording. If it passes the 30 cm rule, it is kept as that recording. If it fails, it is marked as rejected with the reason, and 30 cm is removed from the settings.
 
+## Protocol revision v3.2 (2026-12-05): label validation for every signal recording
+
+**Status.** Approved by the user on 2026-12-05. The thresholds below were frozen at approval and must not be adjusted after seeing results.
+
+**Reason.** The 30 cm rule (24/24 payloads reproduced from the raw ADC, crossing residual below 0.5 samples) measures signal quality as well as label correctness. In a semi-synthetic test, where the true labels are known, the alignment recovered every certain label at a 30 cm swing (100% agreement, switch times within 0.42 samples) while the rule failed it (4/24 payloads, residual 1.3-1.4 samples). The checks below test the labels' timing instead.
+
+**Checks** (`wavesync_label_validation.py`). A, B and C apply to every signal recording; D runs once per condition (lamp, session, distance, rate). Labels are usable only if all apply and pass.
+
+| Check | What it tests | Frozen threshold |
+| --- | --- | --- |
+| A | Transmitter clock from the fitted line | within 10 ppm of -321.5 ppm, the median of the 11 strong reference recordings (S1 and E1 kept signals at 10 and 20 cm) |
+| B | Fitted burst start minus the transmitter's own start report | 13.536-16.979 ms (the strong range 14.536-15.979 ms widened by 1 ms each side) |
+| C | Lines fitted on the first and second half of the switch crossings predict the same switch times | largest difference below 0.5 samples |
+| D | A same-session 10 cm recording scaled to the condition's swing plus the condition's real LED-off recording: alignment recovers the 10 cm labels | agreement at least 0.999 on certain samples and every switch within 0.5 samples |
+
+B's spread (1.4 ms) is close to one bit at 500 bps (2 ms), so B only catches gross misalignment. D needs an LED-off recording long enough for the whole burst; with the 10 s LED-off recordings of S1 and E1 it runs only at 500 bps.
+
+**Through-burst flicker option (2026-12-05).** For the pending E1 20 cm, 250 bps labels, `wavesync_labels.py --flicker burst` models the mains flicker as 10 harmonics of the 100 Hz line, measured on the whole recording, and re-fits it in 0.25 s segments through the burst, with the known LED pattern from a first alignment as an extra term (two passes). The default (`--flicker idle`) is unchanged. Results with the unchanged checks (`wavesync_label_validation_idle.json`, `wavesync_label_validation_burst.json`):
+
+- Strong recordings (all 13 kept S1 and E1 signal recordings): A, B and C pass with both methods; residual 0.27-0.28 samples with the burst method vs 0.28-0.31 with idle; clocks within 0.6 ppm of the idle values except the E1 L3 recordings (up to 2.0 ppm, 5.7 ppm for 20 cm 250 bps).
+- E1 L3 20 cm 250 bps: idle fails A (-311.1 ppm) with residual 2.50 and 12/24 payloads; burst passes A (-316.8), B (15.77 ms) and C (0.116) with residual 0.277 and 24/24 payloads. D cannot run for this condition (10 s LED-off), so its labels stay pending.
+- D at 500 bps, every condition: passes with both methods (agreement 1.0); largest switch error at L3 20 cm 0.169 samples (idle) and 0.008 (burst).
+- No LED light at A0 (21 LED-off and blocked-light recordings long enough for a burst, and the 30 cm setup-fault attempt): correlation 0.024-0.043 (idle) and at most 0.049 (burst), so the burst method does not create a burst where there is none.
+- Synthetic tests (`test_wavesync_labels.py`): L3-like sharp, drifting flicker at a 45-count swing and 250 bps; the burst method recovers every certain label with residual below 0.5 samples and creates no burst from flicker alone.
+- The rejected 30 cm test recording would now pass A, B and C with the burst method (residual 0.285, 24/24). The 30 cm decision was taken under the rule in force at the time and is unchanged; reopening it is the user's decision.
+
+## Protocol revision v3.3 (2026-12-05): 25 s LED-off recordings from S2 and E2
+
+**Change.** LED-off recordings last 25 s at both rates from S2 and E2 on (`plan_version` v3.3 in the metadata). S1 and E1 keep their 10 s LED-off recordings. Nothing else changes.
+
+**Reason.** Check D needs a real LED-off recording that covers a whole burst plus the calibration window. A 250 bps burst lasts about 16.2 s, so 10 s is too short.
+
+## Protocol revision v3.4 (2026-12-05): S2 and E2 tonight on one rebuilt setup
+
+**Change.** Scheduling only. The setup is fully rebuilt after E1. S2 is recorded on it tonight, and E2 follows on the same rebuilt setup the same evening: E2 is recorded the same day as E1, but on a fully rebuilt setup. L3 stays in its E1 holder. E2 uses the E1 plan: 10 and 20 cm, 500 and 250 bps, signal, LED-off (25 s, revision v3.3) and blocked-light control. Recordings, checks and evaluation rules are unchanged.
+
+**Order, to minimise LED moves.** S2 CFL at 20 then 10 cm; S2 table lamp at 10 then 20 cm; E2 L3 at 20 then 10 cm. Within each distance: 500 bps then 250 bps, each signal, LED-off and blocked-light control. Only the lamp of the block is on. A slow-blink aim check (500 ms on, 500 ms off, A0 jump shown live) runs at the start and after each LED move.
+
+**Limitation.** E1 and E2 share the day: the same mains conditions, the same lamp unit and its warm-up state, and the same room. The rebuild makes the geometry independent, but day-to-day changes are not sampled between E1 and E2. The same applies to S2 and E2, recorded on one rebuilt setup.
+
 ## What to provide
 
 Use the [versioned acquisition sources](hardware/) for the single-Uno logger, two-Uno receiver, PRBS transmitter, and Python logger. Record the commit and any setting overrides used for each recording. With the logs, identify which columns contain ADC, receiver timestamps or sample counters, and labels. Include the timestamp unit, expected cadence, timer wrap behavior, and any dropped-row or buffering diagnostics the logger provides.

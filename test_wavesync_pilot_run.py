@@ -43,6 +43,10 @@ class PlanTests(unittest.TestCase):
         for item in plan:
             if item["capture"] == "blocked_light":
                 self.assertEqual(item["seconds"], 20 if item["rate"] == 500 else 25)
+            # From revision v3.3, LED-off runs hold a whole 250 bps burst (about 16.2 s
+            # plus the 0.75 s calibration window) for the semi-synthetic label check.
+            if item["capture"] == "led_off":
+                self.assertEqual(item["seconds"], 25)
 
     def test_check_recordings_have_their_own_key_and_file(self):
         item = build_plan(CONFIG)[0]
