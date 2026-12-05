@@ -46,9 +46,9 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 
 **Limitation.** Clean real windows leave about 10–11 counts after subtraction, so at LED swings below about 20 counts the check can fail with the LED off.
 
-## Protocol revision v3 (proposed 2026-12-05): third lamp L3, after the pilot
+## Protocol revision v3 (2026-12-05): third lamp L3, after the pilot
 
-**Status.** Proposed. It is an expansion that starts only after the pilot (S1 and S2) is complete and verified. The two open decisions at the end need the user's approval before any L3 recording. The pilot plan v2 and its 48 recordings are unchanged.
+**Status.** Approved by the user on 2026-12-05, including both decisions at the end. It is an expansion that starts only after the pilot (S1 and S2) is complete and verified. The pilot plan v2 and its 48 recordings are unchanged.
 
 **Lamp.** L3: 18 W white mains LED bulb (Philips), in a fixed position. Record the position (photo, height and distance from the bench) before the first L3 session.
 
@@ -73,9 +73,11 @@ The intake's calibration LED-off check used to compare the raw calibration windo
 
 **Why L3.** Its flicker differs from the CFL in the way that matters for this receiver: at a similar room light (about 22 vs 27 lx) its 100 Hz flicker is 2.3 times larger, and its strong 200 and 300 Hz parts and fast edges are not captured by the receiver's two-tone flicker model. At 20 cm the LED swing in S1 was 38–76 counts, below L3's 90-count flicker. It is therefore a harder, real interference condition. Decoder errors under L3 are a result to measure, not a reason to exclude a recording.
 
-**Open decision 1: 30 cm.** No 30 cm recording exists yet. A rough extrapolation from S1 (10 cm about 170 counts, 20 cm about 65) suggests about 30–40 counts at 30 cm; this is an estimate, not a measurement. Proposal: at the start of E1, record one 30 cm, 500 bps signal test under L3. Include 30 cm in both sessions only if there is no clipping and `wavesync_labels.py` aligns the burst with all 24 payloads reproduced and a crossing residual below 0.5 samples RMS (half the one-sample uncertain-label margin). Otherwise record why and keep 10 and 20 cm only.
+**Decision 1 (approved): 30 cm.** No 30 cm recording exists yet. A rough extrapolation from S1 (10 cm about 170 counts, 20 cm about 65) suggests about 30–40 counts at 30 cm; this is an estimate, not a measurement. At the start of E1, record one 30 cm, 500 bps signal test under L3. Include 30 cm in both sessions only if there is no clipping and `wavesync_labels.py` aligns the burst with all 24 payloads reproduced and a crossing residual below 0.5 samples RMS (half the one-sample uncertain-label margin). Otherwise record why and keep 10 and 20 cm only.
 
-**Open decision 2: the calibration LED-off check under L3.** After the two-tone subtraction, L3 leaves about 52 counts in the calibration window. The v2.1 rule needs that to be below half the LED swing, so it is expected to pass at 10 cm (swing about 140–220) but warn at 20 and 30 cm with the LED off. Proposal: do not change the rule. Keep the warning in the metadata, and judge L3 label usability with the label alignment check (correlation and crossing residual) and the frame-0 conditions. Changing the check would be a separate revision and needs the user's approval.
+**Decision 2 (approved): the calibration LED-off check under L3.** After the two-tone subtraction, L3 leaves about 52 counts in the calibration window. The v2.1 rule needs that to be below half the LED swing, so it is expected to pass at 10 cm (swing about 140–220) but warn at 20 and 30 cm with the LED off. The rule is not changed and its warnings are accepted. L3 label usability is judged by the label alignment quality (correlation and crossing residual) and the frame-0 conditions. Every warning stays in its metadata row, and the L3 report counts them per condition. Changing the check would be a separate revision and needs the user's approval.
+
+**Note for Phase 3.** L3's sharp flicker needs a stronger classical baseline for a fair comparison with the learned receivers: a flicker model with more harmonics, re-fitted during the burst. The current receiver fits at most two tones on the first 0.75 s. This is planned, not yet implemented or tested.
 
 ## What to provide
 
