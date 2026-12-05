@@ -609,9 +609,9 @@
     "sources_outside_repo": "Phase 1 demo sketches and circuit/gain details from the user's build guide (WaveSync_Guide, 2026-11-22/24): sketches copied unchanged to hardware/demo/, circuit recorded in hardware/demo/README.md. Setup photo: crop of the 2026-12-05 11.40 PM photo showing only the boards (no people), metadata removed. Raw-trace excerpts (website/data/trace_excerpts.csv): five 60 ms slices of kept pilot captures.",
     "demo": "Live demo uses hardware/demo/WaveSync_TX (COM7) and WaveSync_RX (COM9) at 9600 baud; both compile with arduino-cli. Not yet tested on the boards (needs the user to confirm the physical setup).",
     "reproduce": [
-      "py website\\make_figures.py",
-      "py website\\export_static.py",
-      "py website\u0007pp.py [--no-demo]"
+      "py website/make_figures.py",
+      "py website/export_static.py",
+      "py website/app.py [--no-demo]"
     ],
     "open": [
       "team names beyond Binay Verma and acknowledgements (website/content.py TEAM, ACKNOWLEDGEMENTS)",
