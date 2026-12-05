@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset · WaveSync</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">WaveSync</a>
+  <nav>
+    
+    <a href="index.html" class="">Home</a>
+    
+    <a href="problem.html" class="">The problem</a>
+    
+    <a href="hardware.html" class="">Hardware</a>
+    
+    <a href="how-it-works.html" class="">How it works</a>
+    
+    <a href="dataset.html" class="active">Dataset</a>
+    
+    <a href="results.html" class="">Results</a>
+    
+    <a href="uno.html" class="">Running on the Uno</a>
+    
+    <a href="ai-status.html" class="">AI status</a>
+    
+    <a href="team.html" class="">Team &amp; references</a>
+    
+  </nav>
+</header>
+<main>
+
+
+<h1>The pilot dataset</h1>
+<p class="lead">73 recordings kept out of 110 attempts. The others (16 failed, 18 rejected, 3 marked
+invalid) stay listed in the metadata with the reason. All recordings use the two-Uno setup at 4,000 samples per second,
+10-bit ADC.</p>
+
+<h2>Sessions</h2>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Room</th><th>Lamps</th><th>When (from the metadata)</th><th class="num">Kept</th></tr>
+<tr><td>S1</td><td>A</td><td>L1 tube light (type unknown); L2 table lamp (7 W LED bulb)</td><td>2026-12-04 to 2026-12-05</td><td class="num">25 (incl. one light-stability check)</td></tr>
+<tr><td>S2</td><td>A</td><td>L1 and L2, same lamps, set up again</td><td>night of 2026-12-05 to 2026-12-06</td><td class="num">24</td></tr>
+<tr><td>E1</td><td>B</td><td>L3 Philips 18 W white mains LED bulb</td><td>2026-12-05, evening</td><td class="num">12</td></tr>
+<tr><td>E2</td><td>B</td><td>L3, setup fully rebuilt after E1</td><td>2026-12-05, same evening as E1</td><td class="num">12</td></tr>
+</table></div>
+
+<h2>What was recorded</h2>
+<ul>
+  <li><b>Distances:</b> 10 and 20 cm, by ruler. 30 cm was tried in E1 and failed the rules (only 5 of 24 frames decoded, and the label
+    alignment failed its accuracy rule), so it was dropped.</li>
+  <li><b>Bit rates:</b> 250 and 500 bits per second.</li>
+  <li><b>For every lamp × distance × rate:</b> three recordings.
+    <ol>
+      <li><b>Signal:</b> the transmitter sends 24 frames with the lamp on.</li>
+      <li><b>LED-off:</b> lamp on, transmitter LED off: the interference alone.</li>
+      <li><b>Blocked-light control:</b> the transmitter sends its burst while an opaque barrier blocks the light path. This checks
+        that the bits reach A0 only through light and not by any other path. No frames should decode.</li>
+    </ol></li>
+  <li><b>Per recording:</b> lamp, session, room, orientation, lux before and after (BH1750), ruler and HC-SR04 distance, bit rate,
+    sample rate, ADC bits, calibration window.</li>
+</ul>
+<p>The benchmark uses the 25 signal recordings: 2 lamps × 2 distances × 2 rates in S1 and S2 (plus the S1
+check), and 1 lamp × 2 × 2 in E1 and E2. 24 frames each makes 600 frames.</p>
+
+<h2>Checks on the data</h2>
+<div class="tablewrap"><table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Dropped samples</td><td>none: every kept recording has exactly the expected number of rows</td></tr>
+<tr><td>Clipping</td><td>none: no sample at 1023, none at or above the amplifier ceiling (715)</td></tr>
+<tr><td>False frames in LED-off recordings</td><td>0</td></tr>
+<tr><td>Blocked-light controls</td><td>0 frames; r 0.005-0.039 (correlation r with the sent bits; noise level about 0.04). One S2 attempt at r 0.18,
+  with light leaking around the barrier, was rejected and redone.</td></tr>
+<tr><td>Labels</td><td>all 25 signal recordings pass the alignment checks (through-burst method)</td></tr>
+</table></div>
+<p class="src">Sources: <code>wavesync_real_pilot.md</code> (Pilot review), <code>wavesync_progress.json</code>.</p>
+
+<h2>All signal recordings by swing-to-flicker ratio</h2>
+<div class="tablewrap"><table>
+<tr><th class="num">Ratio</th><th>Lamp</th><th>Room</th><th>Session</th><th class="num">cm</th><th class="num">bps</th>
+<th class="num">LED swing</th><th class="num">Flicker p-p</th><th class="num">Correct frames (pilot decoder)</th><th>Status</th></tr>
+
+<tr><td class="num">0.446</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E1</td><td class="num">30</td>
+<td class="num">500</td><td class="num">48.6</td><td class="num">109</td><td class="num">5 / 24</td>
+<td>rejected (30 cm)</td></tr>
+
+<tr><td class="num">0.856</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E2</td><td class="num">20</td>
+<td class="num">250</td><td class="num">95.9</td><td class="num">112</td><td class="num">9 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">0.876</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E1</td><td class="num">20</td>
+<td class="num">250</td><td class="num">98.1</td><td class="num">112</td><td class="num">8 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">0.920</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E2</td><td class="num">20</td>
+<td class="num">500</td><td class="num">102.1</td><td class="num">111</td><td class="num">16 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">0.924</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E1</td><td class="num">20</td>
+<td class="num">500</td><td class="num">97.9</td><td class="num">106</td><td class="num">22 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">1.071</td><td>L1 tube light</td><td>A</td><td>S1</td><td class="num">20</td>
+<td class="num">500</td><td class="num">52.5</td><td class="num">49</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">1.406</td><td>L1 tube light</td><td>A</td><td>S1</td><td class="num">20</td>
+<td class="num">250</td><td class="num">70.3</td><td class="num">50</td><td class="num">23 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">1.596</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E1</td><td class="num">10</td>
+<td class="num">250</td><td class="num">151.6</td><td class="num">95</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">1.643</td><td>L1 tube light</td><td>A</td><td>S2</td><td class="num">20</td>
+<td class="num">500</td><td class="num">72.3</td><td class="num">44</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">1.662</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E1</td><td class="num">10</td>
+<td class="num">500</td><td class="num">154.6</td><td class="num">93</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">1.757</td><td>L1 tube light</td><td>A</td><td>S2</td><td class="num">20</td>
+<td class="num">250</td><td class="num">77.3</td><td class="num">44</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">2.298</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E2</td><td class="num">10</td>
+<td class="num">500</td><td class="num">229.8</td><td class="num">100</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">2.361</td><td>L3 Philips 18 W LED bulb</td><td>B</td><td>E2</td><td class="num">10</td>
+<td class="num">250</td><td class="num">233.7</td><td class="num">99</td><td class="num">21 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">3.305</td><td>L1 tube light</td><td>A</td><td>S1</td><td class="num">10</td>
+<td class="num">500</td><td class="num">138.8</td><td class="num">42</td><td class="num">24 / 24</td>
+<td>kept, light-stability check</td></tr>
+
+<tr><td class="num">3.460</td><td>L1 tube light</td><td>A</td><td>S2</td><td class="num">10</td>
+<td class="num">500</td><td class="num">145.3</td><td class="num">42</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">3.486</td><td>L1 tube light</td><td>A</td><td>S2</td><td class="num">10</td>
+<td class="num">250</td><td class="num">149.9</td><td class="num">43</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">4.432</td><td>L1 tube light</td><td>A</td><td>S1</td><td class="num">10</td>
+<td class="num">500</td><td class="num">168.4</td><td class="num">38</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">5.006</td><td>L1 tube light</td><td>A</td><td>S1</td><td class="num">10</td>
+<td class="num">250</td><td class="num">180.2</td><td class="num">36</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">5.629</td><td>L2 table lamp</td><td>A</td><td>S2</td><td class="num">20</td>
+<td class="num">500</td><td class="num">78.8</td><td class="num">14</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">8.411</td><td>L2 table lamp</td><td>A</td><td>S1</td><td class="num">20</td>
+<td class="num">500</td><td class="num">75.7</td><td class="num">9</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">8.411</td><td>L2 table lamp</td><td>A</td><td>S1</td><td class="num">20</td>
+<td class="num">250</td><td class="num">75.7</td><td class="num">9</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">9.056</td><td>L2 table lamp</td><td>A</td><td>S2</td><td class="num">20</td>
+<td class="num">250</td><td class="num">81.5</td><td class="num">9</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">18.411</td><td>L2 table lamp</td><td>A</td><td>S1</td><td class="num">10</td>
+<td class="num">250</td><td class="num">165.7</td><td class="num">9</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">21.962</td><td>L2 table lamp</td><td>A</td><td>S1</td><td class="num">10</td>
+<td class="num">500</td><td class="num">175.7</td><td class="num">8</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">23.978</td><td>L2 table lamp</td><td>A</td><td>S2</td><td class="num">10</td>
+<td class="num">250</td><td class="num">215.8</td><td class="num">9</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+<tr><td class="num">26.975</td><td>L2 table lamp</td><td>A</td><td>S2</td><td class="num">10</td>
+<td class="num">500</td><td class="num">215.8</td><td class="num">8</td><td class="num">24 / 24</td>
+<td>kept</td></tr>
+
+</table></div>
+<p class="src">Source: <code>wavesync_swing_flicker_summary.csv</code>. "Pilot decoder" is the idle two-tone receiver used at intake.</p>
+
+<h2>Corrections and limitations</h2>
+<ul>
+  <li><b>L1 is a tube light, not a CFL.</b> It was first written down as a CFL; the user corrected this on 2026-12-05. The
+    lamp ID <code>L1-CFL</code> is kept only as a label in file names and results.</li>
+  <li><b>Lamp and room are mixed up together.</b> L1 and L2 were only recorded in room A, L3 only in room B. A difference
+    between S1/S2 and E1/E2 may come from the lamp or the room.</li>
+  <li><b>Orientation matters and was not recorded for S1, E1 or E2.</b> After E2 the table was turned. With the receiver facing
+    away, L3's flicker at the sensor was about 2.5 times smaller (43–44 counts peak-to-peak instead of 90–122).</li>
+  <li><b>E1 and E2 were recorded on the same evening</b>, with the setup fully rebuilt in between. They are separate setups,
+    but not separate days.</li>
+  <li><b>Only three lamps</b>, so this is a pilot, not a general lamp study.</li>
+  <li><b>Aiming is by hand:</b> the LED swing differs between sessions by up to about 30%.</li>
+  <li><b>HC-SR04 readings are unreliable at 20 cm</b>; the ruler distance is used.</li>
+  <li><b>Room B has a side doorway</b> to a lit room; whether it was open during E1 and E2 is not known.</li>
+  <li><b>The single-Uno setup has an unresolved firmware fault</b> (dropped samples while transmitting), so only two-Uno
+    recordings are used.</li>
+</ul>
+<p class="src">Sources: <code>wavesync_progress.json</code> (corrections, orientation, limitations), <code>wavesync_real_pilot.md</code>.</p>
+
+</main>
+<footer>
+  <p>WaveSync: visible-light data link between two Arduino Unos under real room lighting.
+  Every number on this site comes from the project's committed result files; simulated and
+  semi-synthetic results are labelled as such.
+  The live demo runs only on the laptop with the boards connected.</p>
+</footer>
+</body>
+</html>

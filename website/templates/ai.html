@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}AI status and next steps{% endblock %}
+{% block content %}
+{% set c = classical %}
+<h1>AI status and next steps</h1>
+<div class="keyresult"><b>Plain answer:</b> the AI part is <b>not yet shown to beat the classical receiver</b>. The AI receivers have
+not been trained and evaluated on held-out recordings yet. On the pilot data the best classical receiver already decodes
+{{ c.totals.level_a['through-burst harmonic'].correct }}/{{ c.frames }} and {{ c.totals.level_b['through-burst harmonic'].correct }}/{{ c.frames }}
+frames, so there is almost nothing left for an AI receiver to improve on this data.</div>
+
+<h2>What is ready</h2>
+<ul>
+  <li><b>Labels:</b> every sample of the 25 signal recordings has a true LED state from aligning the known transmitted sequence (see
+    <a href="{{ page_url('how') }}">How it works</a>).</li>
+  <li><b>Pipeline:</b> <code>wavesync_ml.py</code> cuts windows around each bit, splits training and test data by whole session
+    (no window from a test recording is ever used for training), and trains a small MLP ({{ ml.mlp_params }} parameters) and a small 1D CNN
+    ({{ ml.cnn_params }} parameters).</li>
+  <li><b>A pipeline check ran end to end</b> (train on {{ ml.train }}, test on {{ ml.test }}). It is marked
+    "{{ ml.status }}", so its numbers are not reported as a result.</li>
+  <li><b>Uno budgets</b> for both models are estimated (simulated) on the <a href="{{ page_url('uno') }}">Uno page</a>.</li>
+</ul>
+
+<h2>Why the AI isn't shown to win</h2>
+<ol>
+  <li><b>The classical receiver leaves little room on mains flicker.</b> Mains flicker is a regular, predictable wave (100 Hz and
+    its multiples). A model of exactly that shape, re-fitted every 0.25 s, removes it almost perfectly: 1 wrong frame in 600 at
+    level (a), 0 at level (b).</li>
+  <li><b>The hard cases are few.</b> Only 4 of the 25 recordings (L3 at 20 cm) cause any errors, so even a perfect AI receiver could only
+    differ from the classical one on a handful of frames. That is too few to show a real difference.</li>
+  <li><b>Where the classical model breaks, we have no real recordings yet.</b> In the semi-synthetic stress tests it fails with
+    interference that is <i>not</i> tied to the mains (PWM-dimmed light) at about the size of the LED step. That is where a learned
+    receiver might help, and it has not been recorded.</li>
+</ol>
+
+<h2>Next steps</h2>
+<ol>
+  <li><b>PWM interference from an ESP32:</b> drive a light with PWM at frequencies that are not multiples of 100 Hz, record
+    signal, LED-off and blocked-light runs as in the pilot, and see whether the classical model fails on real light as it does
+    in the stress test.</li>
+  <li><b>Hybrid classical + AI receiver:</b> keep the harmonic canceller for mains flicker and let a tiny model decide the bits from
+    what is left, then compare it with the classical receiver alone on held-out recordings, with the same timing (level a) and end to
+    end (level b).</li>
+  <li><b>Live Uno test:</b> run <code>ws_stream.ino</code> on the receiver Uno with the real optical link, measure its cycles, memory and
+    live decoding rate, and check them against the simulated numbers.</li>
+</ol>
+<p>If the held-out results show no gain, that is reported as the result.</p>
+{% endblock %}

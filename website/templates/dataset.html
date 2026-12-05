@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dataset{% endblock %}
+{% block content %}
+{% set rv = progress.review %}
+<h1>The pilot dataset</h1>
+<p class="lead">{{ rv.kept }} recordings kept out of {{ rv.attempts }} attempts. The others (16 failed, 18 rejected, 3 marked
+invalid) stay listed in the metadata with the reason. All recordings use the two-Uno setup at 4,000 samples per second,
+10-bit ADC.</p>
+
+<h2>Sessions</h2>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Room</th><th>Lamps</th><th>When (from the metadata)</th><th class="num">Kept</th></tr>
+<tr><td>S1</td><td>A</td><td>L1 tube light (type unknown); L2 table lamp (7 W LED bulb)</td><td>2026-12-04 to 2026-12-05</td><td class="num">25 (incl. one light-stability check)</td></tr>
+<tr><td>S2</td><td>A</td><td>L1 and L2, same lamps, set up again</td><td>night of 2026-12-05 to 2026-12-06</td><td class="num">24</td></tr>
+<tr><td>E1</td><td>B</td><td>L3 Philips 18 W white mains LED bulb</td><td>2026-12-05, evening</td><td class="num">12</td></tr>
+<tr><td>E2</td><td>B</td><td>L3, setup fully rebuilt after E1</td><td>2026-12-05, same evening as E1</td><td class="num">12</td></tr>
+</table></div>
+
+<h2>What was recorded</h2>
+<ul>
+  <li><b>Distances:</b> 10 and 20 cm, by ruler. 30 cm was tried in E1 and failed the rules (only 5 of 24 frames decoded, and the label
+    alignment failed its accuracy rule), so it was dropped.</li>
+  <li><b>Bit rates:</b> 250 and 500 bits per second.</li>
+  <li><b>For every lamp × distance × rate:</b> three recordings.
+    <ol>
+      <li><b>Signal:</b> the transmitter sends 24 frames with the lamp on.</li>
+      <li><b>LED-off:</b> lamp on, transmitter LED off: the interference alone.</li>
+      <li><b>Blocked-light control:</b> the transmitter sends its burst while an opaque barrier blocks the light path. This checks
+        that the bits reach A0 only through light and not by any other path. No frames should decode.</li>
+    </ol></li>
+  <li><b>Per recording:</b> lamp, session, room, orientation, lux before and after (BH1750), ruler and HC-SR04 distance, bit rate,
+    sample rate, ADC bits, calibration window.</li>
+</ul>
+<p>The benchmark uses the {{ classical.recordings }} signal recordings: 2 lamps × 2 distances × 2 rates in S1 and S2 (plus the S1
+check), and 1 lamp × 2 × 2 in E1 and E2. 24 frames each makes {{ classical.frames }} frames.</p>
+
+<h2>Checks on the data</h2>
+<div class="tablewrap"><table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Dropped samples</td><td>none: every kept recording has exactly the expected number of rows</td></tr>
+<tr><td>Clipping</td><td>none: no sample at 1023, none at or above the amplifier ceiling (715)</td></tr>
+<tr><td>False frames in LED-off recordings</td><td>{{ rv.led_off_false_detections }}</td></tr>
+<tr><td>Blocked-light controls</td><td>{{ rv.blocked_light }} (correlation r with the sent bits; noise level about 0.04). One S2 attempt at r 0.18,
+  with light leaking around the barrier, was rejected and redone.</td></tr>
+<tr><td>Labels</td><td>all 25 signal recordings pass the alignment checks (through-burst method)</td></tr>
+</table></div>
+<p class="src">Sources: <code>wavesync_real_pilot.md</code> (Pilot review), <code>wavesync_progress.json</code>.</p>
+
+<h2>All signal recordings by swing-to-flicker ratio</h2>
+<div class="tablewrap"><table>
+<tr><th class="num">Ratio</th><th>Lamp</th><th>Room</th><th>Session</th><th class="num">cm</th><th class="num">bps</th>
+<th class="num">LED swing</th><th class="num">Flicker p-p</th><th class="num">Correct frames (pilot decoder)</th><th>Status</th></tr>
+{% for r in swing %}
+<tr><td class="num">{{ r.ratio }}</td><td>{{ r.lamp }}</td><td>{{ r.room }}</td><td>{{ r.session }}</td><td class="num">{{ r.cm }}</td>
+<td class="num">{{ r.bps }}</td><td class="num">{{ r.swing }}</td><td class="num">{{ r.flicker }}</td><td class="num">{{ r.correct }} / 24</td>
+<td>{{ 'rejected (30 cm)' if r.status != 'ok' else ('kept, light-stability check' if r.check else 'kept') }}</td></tr>
+{% endfor %}
+</table></div>
+<p class="src">Source: <code>wavesync_swing_flicker_summary.csv</code>. "Pilot decoder" is the idle two-tone receiver used at intake.</p>
+
+<h2>Corrections and limitations</h2>
+<ul>
+  <li><b>L1 is a tube light, not a CFL.</b> It was first written down as a CFL; the user corrected this on 2026-12-05. The
+    lamp ID <code>L1-CFL</code> is kept only as a label in file names and results.</li>
+  <li><b>Lamp and room are mixed up together.</b> L1 and L2 were only recorded in room A, L3 only in room B. A difference
+    between S1/S2 and E1/E2 may come from the lamp or the room.</li>
+  <li><b>Orientation matters and was not recorded for S1, E1 or E2.</b> After E2 the table was turned. With the receiver facing
+    away, L3's flicker at the sensor was about 2.5 times smaller (43–44 counts peak-to-peak instead of 90–122).</li>
+  <li><b>E1 and E2 were recorded on the same evening</b>, with the setup fully rebuilt in between. They are separate setups,
+    but not separate days.</li>
+  <li><b>Only three lamps</b>, so this is a pilot, not a general lamp study.</li>
+  <li><b>Aiming is by hand:</b> the LED swing differs between sessions by up to about 30%.</li>
+  <li><b>HC-SR04 readings are unreliable at 20 cm</b>; the ruler distance is used.</li>
+  <li><b>Room B has a side doorway</b> to a lit room; whether it was open during E1 and E2 is not known.</li>
+  <li><b>The single-Uno setup has an unresolved firmware fault</b> (dropped samples while transmitting), so only two-Uno
+    recordings are used.</li>
+</ul>
+<p class="src">Sources: <code>wavesync_progress.json</code> (corrections, orientation, limitations), <code>wavesync_real_pilot.md</code>.</p>
+{% endblock %}

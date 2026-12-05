@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <title>WaveSync transmitter: Arduino D3, 100 ohm resistor, white LED to GND</title>
+  <rect width="520" height="200" fill="#fff"/>
+  <g stroke="#191919" stroke-width="2" fill="none">
+    <line x1="60" y1="60" x2="150" y2="60"/>
+    <rect x="150" y="50" width="60" height="20" fill="#fff"/>
+    <line x1="210" y1="60" x2="320" y2="60"/>
+    <line x1="320" y1="60" x2="320" y2="85"/>
+    <polygon points="305,85 335,85 320,110" fill="#fff"/>
+    <line x1="305" y1="110" x2="335" y2="110"/>
+    <line x1="320" y1="110" x2="320" y2="150"/>
+    <line x1="305" y1="150" x2="335" y2="150"/><line x1="311" y1="156" x2="329" y2="156"/><line x1="317" y1="162" x2="323" y2="162"/>
+  </g>
+  <g stroke="#e0a800" stroke-width="2" fill="#e0a800">
+    <line x1="340" y1="92" x2="380" y2="76"/><polygon points="383,75 374,74 377,82"/>
+    <line x1="342" y1="104" x2="382" y2="92"/><polygon points="385,91 376,89 378,97"/>
+  </g>
+  <circle cx="60" cy="60" r="5" fill="#257de0"/>
+  <g fill="#191919">
+    <text x="20" y="45" font-weight="600" fill="#257de0">Arduino D3</text>
+    <text x="155" y="40" font-weight="600">100 Ω</text>
+    <text x="345" y="125" font-weight="600">white LED</text>
+    <text x="345" y="141" fill="#555">long leg (anode) at top</text>
+    <text x="340" y="168">GND</text>
+    <text x="20" y="190" fill="#555">LED on = 1, LED off = 0. The resistor limits the pin current to about 20 mA.</text>
+  </g>
+</svg>

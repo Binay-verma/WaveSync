@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Live demo{% endblock %}
+{% block content %}
+<h1>Live demo: text over light</h1>
+<p class="lead">The transmitter Uno sends text by switching its LED (Phase 1 link, 100 bits/s). The receiver Uno decodes it
+with the adaptive threshold and prints each message with OK / BAD / MSG and the HC-SR04 distance.</p>
+
+{% if not demo_enabled %}
+<div class="warn">The live demo is off: the site was started with <code>--no-demo</code>, or this is the static copy of the site.
+Start it on the laptop with <code>python website\app.py</code> and both boards plugged in.</div>
+{% else %}
+<div class="status">
+  <div class="card"><b><span class="dot" id="dot-tx"></span>Transmitter</b> <span id="port-tx"></span><div id="msg-tx" class="src"></div></div>
+  <div class="card"><b><span class="dot" id="dot-rx"></span>Receiver</b> <span id="port-rx"></span><div id="msg-rx" class="src"></div></div>
+</div>
+<div class="controls">
+  <button id="reconnect">Reconnect boards</button>
+  <span class="src">Reconnect restarts both boards: transmitter first (then STOP), then the receiver, which measures the room light with
+  the LED off.</span>
+</div>
+
+<h2>Send</h2>
+<div class="controls">
+  <input type="text" id="text" maxlength="60" placeholder="Type a message (up to 60 characters)" autocomplete="off">
+  <button class="primary" id="send">Send</button>
+</div>
+<div class="controls">
+  <button data-cmd="LIFI">LIFI</button>
+  <button data-cmd="STOP">STOP</button>
+  <button data-cmd="TEST">TEST (50 × LIFI, about 45 s)</button>
+  <button id="reset">Reset counts</button>
+</div>
+<div class="err" id="err"></div>
+<p class="src">A typed message is sent again and again until STOP or a new message. It shows up as MSG and is not counted in
+accuracy. LIFI sends "LIFI" nonstop; TEST sends it exactly 50 times.</p>
+
+<div class="counts">
+  <div class="count"><span class="lbl OK">OK</span><b id="c-OK">0</b></div>
+  <div class="count"><span class="lbl BAD">BAD</span><b id="c-BAD">0</b></div>
+  <div class="count"><span class="lbl MSG">MSG</span><b id="c-MSG">0</b></div>
+  <div class="count testbox" style="flex:1 1 260px"><b style="font-size:1rem">TEST</b><span id="test">No test run yet.</span></div>
+</div>
+
+<h2>Receiver output</h2>
+<div class="feed" id="feed"></div>
+
+<script>
+let since = 0;
+const $ = id => document.getElementById(id);
+function showErr(t) { $('err').textContent = t || ''; }
+async function post(url, body) {
+  try {
+    const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+    const j = await r.json();
+    showErr(j.ok ? '' : j.error);
+  } catch (e) { showErr('The site is not responding. Is app.py still running?'); }
+}
+$('send').onclick = () => { post('/api/demo/send', {text: $('text').value}); };
+$('text').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').click(); });
+document.querySelectorAll('button[data-cmd]').forEach(b => b.onclick = () => post('/api/demo/command', {command: b.dataset.cmd}));
+$('reset').onclick = () => post('/api/demo/reset');
+$('reconnect').onclick = async () => { showErr('Reconnecting (about 10 s)...'); await post('/api/demo/reconnect'); };
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function addLine(ev) {
+  const div = document.createElement('div');
+  const who = ev.source === 'rx' ? 'RX' : (ev.source === 'tx' ? 'TX' : 'site');
+  if (ev.kind === 'message') {
+    div.innerHTML = `<span class="t">${ev.time}</span><span class="lbl ${ev.label}">${ev.label}</span>${esc(ev.text)}` +
+      `<span class="t" style="margin-left:1rem">distance: ${ev.distance ? esc(ev.distance) : '--'}</span>`;
+  } else {
+    div.className = 'info';
+    div.innerHTML = `<span class="t">${ev.time} ${who}</span>${esc(ev.text)}`;
+  }
+  const feed = $('feed');
+  const atBottom = feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 30;
+  feed.appendChild(div);
+  while (feed.children.length > 500) feed.removeChild(feed.firstChild);
+  if (atBottom) feed.scrollTop = feed.scrollHeight;
+}
+function board(role, b) {
+  const k = role === 'transmitter' ? 'tx' : 'rx';
+  $('dot-' + k).className = 'dot ' + b.status;
+  $('port-' + k).textContent = `(${b.port}): ${b.status}`;
+  $('msg-' + k).textContent = b.message;
+}
+async function poll() {
+  try {
+    const r = await fetch('/api/demo/state?since=' + since);
+    const s = await r.json();
+    for (const [role, b] of Object.entries(s.boards)) board(role, b);
+    s.events.forEach(addLine);
+    since = s.seq;
+    for (const k of ['OK', 'BAD', 'MSG']) $('c-' + k).textContent = s.counts[k];
+    const t = s.test;
+    if (t.running) {
+      $('test').textContent = `Running... ${t.elapsed_s || 0} s (about 45 s)`;
+    } else if (t.result && t.result.accuracy) {
+      $('test').innerHTML = `Accuracy <b>${esc(t.result.accuracy)} %</b> · correct ${esc(t.result.correct)} · corrupted ${esc(t.result.corrupted || '?')}` +
+        ` · mode ${esc(t.result.mode || '?')} · average distance ${esc(t.result.distance || '?')} cm`;
+    } else if (t.result && t.result.incomplete) {
+      $('test').textContent = t.result.incomplete;
+    }
+    document.querySelectorAll('button[data-cmd], #send').forEach(b => b.disabled = !!t.running);
+  } catch (e) {
+    showErr('Lost contact with the site. Is app.py still running?');
+  }
+  setTimeout(poll, 400);
+}
+poll();
+</script>
+{% endif %}
+{% endblock %}

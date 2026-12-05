@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Team and references{% endblock %}
+{% block content %}
+<h1>Team, acknowledgements and references</h1>
+
+<h2>Team</h2>
+<ul>{% for n in team %}<li>{{ n }}</li>{% endfor %}</ul>
+
+{% if acknowledgements %}
+<h2>Acknowledgements</h2>
+<ul>{% for a in acknowledgements %}<li>{{ a }}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Software used</h2>
+<p>Arduino Uno sketches built and uploaded with arduino-cli; analysis in Python (NumPy, Matplotlib); this site in Flask.
+Source code, results and the progress record are in the project repository.</p>
+
+<h2>References</h2>
+<p>These are the sources the project's research plan cites.</p>
+<ol class="refs">
+  <li>S. Ma et al., "Signal demodulation with machine learning methods for physical layer visible light communications: prototype
+    platform, open dataset, and algorithms," <i>IEEE Access</i>, vol. 7, pp. 30588–30598, 2019, arXiv:1903.11385.</li>
+  <li>S. Rajbhandari, P. A. Haigh, Z. Ghassemlooy, and W. Popoola, "Wavelet–neural network VLC receiver in the presence of artificial
+    light interference," <i>IEEE Photonics Technology Letters</i>, vol. 25, no. 15, pp. 1424–1427, 2013,
+    doi: 10.1109/LPT.2013.2266477.</li>
+  <li>W. Uemura and T. Hamano, "Noise mitigation methods for digital visible light communication," arXiv:2602.18187, 2026.</li>
+  <li>"Mitigating nonlinear distortions of high-powered LEDs for VLC using deep neural networks," Heriot-Watt University
+    Research Portal, 2024.</li>
+  <li>M. A. Amirabadi, S. A. Nezamalhosseini, M. H. Kahaei, and L. R. Chen, "A survey on machine and deep learning for optical
+    communications," arXiv:2412.17826, 2024.</li>
+  <li>R. Zhu, M. Van den Abeele, J. Beysens, J. Yang, and Q. Wang, "Centimeter-level indoor visible light positioning,"
+    <i>IEEE Communications Magazine</i>, vol. 62, no. 3, pp. 48–53, 2024, doi: 10.1109/MCOM.002.2300296.</li>
+  <li>A. Thorseth, C. Bouroussis, and P. Dekker, "Waveforms for the validation of calculated temporal light modulation metrics,"
+    MetTLM 20NRM01-D1, Zenodo, 2024, doi: 10.5281/zenodo.7844491.</li>
+  <li>N. J. Miller, F. A. Leon, J. Tan, and A. C. Irvin, "Flicker: A review of temporal light modulation stimulus, responses, and
+    measures," <i>Lighting Research &amp; Technology</i>, vol. 55, no. 1, pp. 5–35, 2023, doi: 10.1177/14771535211069482.</li>
+</ol>
+{% endblock %}

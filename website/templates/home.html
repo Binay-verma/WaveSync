@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+{% set c = classical %}
+<h1>WaveSync: sending data with an LED to an Arduino, under real room lighting</h1>
+<p class="lead">One Arduino Uno switches a white LED on and off to send bits. A second Uno reads the light with a
+photodiode and an amplifier and decodes the bits. The hard part is the room's own lights: they flicker
+100 times per second, and that flicker lands on the same sensor as the data.</p>
+
+<div class="keyresult"><span class="tag real">REAL DATA</span>
+On {{ c.recordings }} real pilot recordings ({{ c.frames }} frames), a receiver that models and subtracts the
+lamp's 100 Hz flicker decoded <b>{{ c.totals.level_a['through-burst harmonic'].correct }} / {{ c.frames }}</b>
+frames when every receiver was given the same timing, and <b>{{ c.totals.level_b['through-burst harmonic'].correct }} / {{ c.frames }}</b>
+when it found the timing itself. Simple thresholds got {{ c.totals.level_a['fixed threshold'].correct }}–{{ c.totals.level_a['adaptive bit average'].correct }}.
+The AI receivers have not been trained and evaluated yet, so <b>AI is not shown to beat the classical receiver</b>.</div>
+
+<h2>What was done</h2>
+<ol>
+  <li><b>Phase 1 link (100 bits/s):</b> the first link sent "LIFI" as text, one character at a time, with a
+    fixed and an adaptive threshold. This is the live demo.</li>
+  <li><b>Pilot dataset (250 and 500 bits/s):</b> {{ progress.review.kept }} recordings kept out of
+    {{ progress.review.attempts }} attempts, with three lamps in two rooms, at 10 and 20 cm.</li>
+  <li><b>Classical benchmark:</b> five classical receivers scored on the same {{ c.recordings }} recordings.</li>
+  <li><b>Uno feasibility (simulated):</b> whether the best receiver fits on the Uno's 16 MHz CPU and 2 KB RAM.</li>
+</ol>
+
+<h2>Pages</h2>
+<div class="grid2 cards">
+  <a class="card" href="{{ page_url('problem') }}"><h3>The problem</h3>Why 50 Hz mains gives 100 Hz flicker, and why it matters for data.</a>
+  <a class="card" href="{{ page_url('hardware') }}"><h3>Hardware</h3>Circuits, parts, and the gain-of-11 amplifier.</a>
+  <a class="card" href="{{ page_url('how') }}"><h3>How it works</h3>Frames, thresholds and how the labels were made.</a>
+  <a class="card" href="{{ page_url('dataset') }}"><h3>Dataset</h3>Sessions, rooms, lamps, controls and limitations.</a>
+  <a class="card" href="{{ page_url('results') }}"><h3>Results</h3>The benchmark out of {{ c.frames }} frames and where receivers fail.</a>
+  <a class="card" href="{{ page_url('uno') }}"><h3>Running on the Uno</h3>Memory and CPU time (simulated).</a>
+  <a class="card" href="{{ page_url('ai') }}"><h3>AI status and next steps</h3>What is ready, what is not, and why.</a>
+  {% if not static_export %}<a class="card" href="{{ page_url('demo') }}"><h3>Live demo</h3>Send text over light between the two boards.</a>{% endif %}
+  <a class="card" href="{{ page_url('team') }}"><h3>Team and references</h3>People and the papers the project cites.</a>
+</div>
+{% endblock %}

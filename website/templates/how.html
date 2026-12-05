@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<h1>How it works</h1>
+<p class="lead">Data is sent by on-off keying (OOK): LED on means 1, LED off means 0. The receiver has to decide, for
+each bit, whether the LED was on.</p>
+
+<h2>1. The Phase 1 text link (the live demo)</h2>
+<p>Each character is sent as one byte, 10 ms per bit (100 bits per second):</p>
+<div class="tablewrap"><table>
+<tr><th>Start bit</th><th>8 data bits</th><th>Stop bit</th><th>Gap</th></tr>
+<tr><td>LED on</td><td>least significant bit first</td><td>LED off</td><td>one bit time, LED off</td></tr>
+</table></div>
+<p>The message is "LIFI" followed by a new line, repeated with a 300 ms pause between messages. A typed message
+gets a "&gt;" in front so the receiver knows it was typed. The receiver labels each message:</p>
+<ul>
+  <li><b>OK</b>: "LIFI" arrived exactly right.</li>
+  <li><b>BAD</b>: anything else that is not a typed message (wrong bits, missing characters, two messages run together).</li>
+  <li><b>MSG</b>: a typed message. It is shown but not counted in accuracy, because the receiver doesn't know what was typed.</li>
+</ul>
+<p>A TEST sends "LIFI" exactly 50 times; accuracy = correct ÷ 50 × 100.</p>
+
+<h2>2. Fixed versus adaptive threshold</h2>
+<div class="grid2">
+  <div class="card"><h3>Fixed threshold</h3>
+  A reading above 150 counts is a 1. The value 150 was chosen from the Phase 1 bench readings: above the highest
+  flicker seen without the LED (about 90) and below the weakest LED-on reading (about 220). It only works in the lighting
+  it was tuned for: room light raises both the "off" and the "on" level.</div>
+  <div class="card"><h3>Adaptive threshold</h3>
+  While the LED is off, the receiver keeps averaging the reading: this is the room-light <i>baseline</i>. A start bit is
+  accepted only if the reading rises at least 80 counts above it (MIN_JUMP, above the measured flicker). It then reads the
+  <i>peak</i> and decides each bit of that byte against
+  <span class="eq">threshold = (baseline + peak) / 2</span>, halfway between off and on.</div>
+</div>
+<p><b>Limit:</b> neither can remove 100 Hz flicker. The adaptive threshold follows slow changes in room light, but
+the flicker moves the level within a single byte.</p>
+
+<h2>3. The pilot frames (250 and 500 bits/s)</h2>
+<p>For the pilot recordings the transmitter sends a burst of 24 experiment frames. Each frame is:</p>
+<div class="tablewrap"><table>
+<tr><th>8 guard symbols</th><th>Preamble (16 bits)</th><th>Frame number (16 bits)</th><th>Payload (128 bits)</th></tr>
+<tr><td>LED off</td><td>0xD5CB, most significant bit first</td><td>0, 1, …, 23</td><td>PRBS15 pseudo-random bits</td></tr>
+</table></div>
+<p>The payload comes from a PRBS15 generator (a 15-bit shift register, seed 0x5A3D) that keeps running from one frame
+to the next. It looks random, but it is exactly known, so every received bit can be checked. The receiver Uno
+does not decode: it records A0 4,000 times per second (10-bit) and sends every value to the laptop. All decoding is
+done offline on these raw recordings, so every receiver sees exactly the same samples. Each recording starts with
+0.75 s of LED-off time, used to measure the lamp flicker before any data.</p>
+
+<h2>4. How the training labels were made</h2>
+<p>To score a receiver (and later to train an AI receiver) we need the true LED state at every sample. We get it
+<b>without using any receiver's decisions</b>:</p>
+<ol>
+  <li>The transmitted bits are known (preamble, frame numbers and the PRBS15 sequence).</li>
+  <li><code>wavesync_labels.py</code> slides this known on/off pattern along the recording and finds the start time and
+    the clock rate where it lines up best with the measured signal (the Uno clocks differ slightly; the fitted
+    difference was about −321 parts per million).</li>
+  <li>Samples within one sample of an LED switch are marked "uncertain", because the true state there is unclear.</li>
+  <li>Each recording's alignment is checked (how well the switch times fit, and how strongly the pattern correlates)
+    before its labels are used.</li>
+</ol>
+<p>Version used: the "through-burst" method, adopted on 2026-12-06 after it passed a semi-synthetic test and gave
+unchanged labels on all 22 strong recordings it was compared on. With it, 25 of 25 signal recordings pass
+the checks. With the original method (flicker fitted only in the LED-off start), 23 of 25 passed: the two L3 recordings at
+20 cm and 250 bits/s failed. Using the original method would have dropped exactly the hardest recordings.</p>
+<p class="src">Sources: <code>wavesync_progress.json</code> (label_method), <code>wavesync_label_method_check.json</code>,
+<code>wavesync_label_validation_burst.json</code>.</p>
+
+<h2>5. The receivers compared</h2>
+<div class="tablewrap"><table>
+<tr><th>Receiver</th><th>What it does</th></tr>
+<tr><td>fixed threshold</td><td>One threshold, set from the first frame's preamble, kept for the whole recording. Reads the centre sample of each bit.</td></tr>
+<tr><td>adaptive midpoint</td><td>A new threshold for every frame: halfway between the on and off levels in that frame's preamble.</td></tr>
+<tr><td>adaptive bit average</td><td>Like adaptive midpoint, but averages the middle half of each bit instead of one sample. No flicker removal.</td></tr>
+<tr><td>idle two-tone</td><td>Fits up to two sine waves to the flicker in the 0.75 s LED-off start, subtracts that predicted flicker from the whole recording, then uses the bit average. This was the Phase 1/pilot receiver.</td></tr>
+<tr><td>through-burst harmonic</td><td>Models the flicker as 10 sine waves at the lamp's measured flicker frequency (about 100 Hz) and its multiples, plus the LED's own on/off pattern, and re-fits this every 0.25 s through the whole recording, so it follows flicker that changes. The LED pattern comes from its own decisions; the true bits are never used.</td></tr>
+</table></div>
+<p class="src">Source: <code>wavesync_classical.py</code>; Phase 1 values from <code>hardware/demo/WaveSync_RX</code>.</p>
+{% endblock %}
