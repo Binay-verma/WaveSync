@@ -12,7 +12,7 @@
 
 **Rooms.**
 - Room A: L1 (tube light, type unknown) and L2 (table lamp). S1 was recorded here. S2 must be recorded here, with the same tube light and table lamp.
-- Room B: L3 (Philips 18 W LED bulb) and L4, a second tube light on the wall opposite L3 (same type as L1, different fixture and room). E1, E2 and the L4 checks were recorded here.
+- Room B: L3 (Philips 18 W LED bulb) and L4, a second tube light on the wall opposite L3 (same type as L1, different fixture and room; brand and wattage unknown). E1, E2 and the L4 checks were recorded here.
 
 **What was changed.**
 - L1's description is now "tube light (type unknown), room A" in both settings files and in all 21 L1 metadata rows (old value "CFL, ceiling, on").
