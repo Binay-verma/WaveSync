@@ -87,7 +87,7 @@
         "The BH1750 lux read that stopped replying at about 04:30 on 2026-12-05 worked again after both sketches were re-uploaded (same code) at about 18:25; the cause was not found.",
         "S2 has not been recorded: 24 of the 48 plan v2 recordings are pending (all of S2, on another day with the setup rebuilt)."
       ],
-      "next_action": "Record L3 session E1 now (protocol revision v3.1): first the 30 cm 500 bps test under the agreed rule, then the E1 recordings. S2 (24 recordings) is not recorded yet and follows later, after the L2-table lamp type and charging procedure are recorded; then E2 on another day.",
+      "next_action": "Record L3 session E1 at 10 and 20 cm (12 recordings). S2 (24 recordings) is not recorded yet and follows later; then E2 on another day.",
       "prerequisite_check": "The first-capture intake passes a synthetic 80,000-row fixture written by the logger, checks missing rows, and scores expected, corrupt, duplicate and unexpected frame numbers. Real-capture performance remains unverified.",
       "preparation": [
         "Logger checks every single-Uno truth label against the expected frame sequence (seed 0x5A3D, 8 idle symbols, preamble 0xD5CB, frame number, 128 PRBS15 bits) and stops on a mismatch; --blocked labels the blocked-light control.",
@@ -215,7 +215,11 @@
         "Procedure error, corrected: for S1 L2-table 10 cm blocked-light recordings (15 and 18) the barrier was placed before the HC-SR04 reading, against the script procedure, so their distance readings (about 240 cm) measured the barrier path. The controls themselves are unaffected; the metadata notes say so.",
         "The S1 L2-table 20 cm set recorded on a discharging lamp (14.2-5.0 lx) was redone by the user's decision after recharging (24.2-25.0 lx); the earlier attempts stay in the metadata as rejected_by_user with the reason. The L2-table 10 cm set was recorded at 16.7-20.8 lx, so the two distances still differ by about 4-8 lx in room light for this lamp.",
         "S1 is complete: all 24 recordings kept. The two S1 L1-CFL 10 cm 500 bps signal and LED-off recordings carry plan_version v1 because they were recorded before plan v2 was decided; they use the same two-Uno setup."
-      ]
+      ],
+      "expansion_L3": {
+        "data": "C:/Users/Binay/WaveSync_L3_data (outside Git), settings: lamp L3-Philips18W, distances 10 and 20 cm, sessions E1 and E2",
+        "thirty_cm_test": "E1 30 cm 500 bps signal, 2026-12-05. Attempt 1 rejected as a setup fault: no LED light reached A0 (whole-burst r 0.042, LED on-minus-off 1.3 counts). The LED was re-aimed with a slow-blink live check (steady jump about 45 counts). Attempt 2: LED swing 48.6 counts, no clipping (ADC 5-161), decoder 5/24 frames; label alignment 3/24 payloads reproduced and crossing residual 1.58 samples RMS (switches 1676/1912, r 0.595, start 2.538 s, clock -320 ppm). The rule needs 24/24 and below 0.5, so 30 cm is excluded from E1 and E2 (protocol v3 decision 1). Both attempts stay in the metadata as rejected with the reason."
+      }
     },
     {
       "id": 3,
