@@ -1,0 +1,173 @@
+{
+ "what": "streaming receiver (ws_stream.h) with and without flicker removal, own frame search, scored with wavesync_classical.score_b (level b)",
+ "frames": {
+  "all": 600,
+  "hard": 96,
+  "other": 504
+ },
+ "hard_means": "L3-Philips18W at 20 cm",
+ "totals": {
+  "improved (10 harmonics)": {
+   "all": 599,
+   "hard": 96,
+   "other": 503
+  },
+  "normal (0 harmonics)": {
+   "all": 504,
+   "hard": 0,
+   "other": 504
+  }
+ },
+ "recordings": [
+  {
+   "recording_id": "S1|L1-CFL|10cm|500bps|two_uno|signal#5",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L1-CFL|10cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L1-CFL|20cm|500bps|two_uno|signal#2",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L1-CFL|20cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L1-CFL|10cm|500bps|two_uno|signal|check-light-stability#2",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L2-table|10cm|500bps|two_uno|signal#4",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L2-table|10cm|250bps|two_uno|signal#4",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L2-table|20cm|500bps|two_uno|signal#5",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S1|L2-table|20cm|250bps|two_uno|signal#2",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L1-CFL|10cm|500bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L1-CFL|10cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L1-CFL|20cm|500bps|two_uno|signal#2",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L1-CFL|20cm|250bps|two_uno|signal#2",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L2-table|20cm|500bps|two_uno|signal#4",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L2-table|20cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L2-table|10cm|500bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "S2|L2-table|10cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|10cm|500bps|two_uno|signal#2",
+   "hard": false,
+   "improved (10 harmonics)": 23,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|10cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|20cm|500bps|two_uno|signal#1",
+   "hard": true,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 0
+  },
+  {
+   "recording_id": "E1|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "hard": true,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 0
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|20cm|500bps|two_uno|signal#1",
+   "hard": true,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 0
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|20cm|250bps|two_uno|signal#1",
+   "hard": true,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 0
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|10cm|500bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  },
+  {
+   "recording_id": "E2|L3-Philips18W|10cm|250bps|two_uno|signal#1",
+   "hard": false,
+   "improved (10 harmonics)": 24,
+   "normal (0 harmonics)": 24
+  }
+ ]
+}

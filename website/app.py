@@ -6,8 +6,9 @@
 
 The demo page has two modes, each with its own sketches on the boards; switching uploads them:
   text demo        - hardware/demo/WaveSync_TX and WaveSync_RX (LIFI, typed messages, TEST)
-  live comparison  - hardware/WaveSync_PRBS_TX and WaveSync_RawLogger: record 20 s of the real
-                     link, decode the same samples with the normal and the improved receiver
+  live comparison  - hardware/WaveSync_PRBS_TX (nonstop) and WaveSync_RawLogger: the light samples
+                     stream to the laptop and two receivers decode them in real time, one
+                     without and one with flicker removal (website/live_stream.py)
 
 Open http://127.0.0.1:5000 in a browser. The ports are opened once at start-up.
 """
@@ -90,7 +91,7 @@ def _switch(target):
         DEMO.tx.status = DEMO.rx.status = "not opened"
         DEMO.tx.message = DEMO.rx.message = "closed while switching mode"
         if target == "text":
-            from live_compare import upload
+            from live_stream import upload
             build = LIVE.data_dir / ".build"
             say(f"Uploading the text-demo transmitter to {DEMO.tx.port} ...")
             upload(Path(__file__).resolve().parent.parent / "hardware" / "demo" / "WaveSync_TX", DEMO.tx.port, "", build)
@@ -144,16 +145,24 @@ def live_state():
     return jsonify(LIVE.state())
 
 
-@app.post("/api/live/record")
-def live_record():
+@app.post("/api/live/start")
+def live_start():
     if LIVE is None:
         abort(404)
     if MODE["mode"] != "compare" or MODE["busy"]:
         return jsonify({"ok": False, "error": "Switch the boards to 'Live comparison' first."}), 400
     try:
-        LIVE.start((request.get_json(silent=True) or {}).get("distance_cm"))
+        LIVE.start()
     except ValueError as exc:
         return jsonify({"ok": False, "error": str(exc)}), 400
+    return jsonify({"ok": True})
+
+
+@app.post("/api/live/stop")
+def live_stop():
+    if LIVE is None:
+        abort(404)
+    LIVE.stop()
     return jsonify({"ok": True})
 
 
@@ -217,9 +226,9 @@ def main():
     args = ap.parse_args()
     if not args.no_demo:
         from demo_serial import Demo
-        from live_compare import LiveCompare
+        from live_stream import LiveStream
         DEMO = Demo(args.tx, args.rx)
-        LIVE = LiveCompare(args.tx, args.rx)
+        LIVE = LiveStream(args.tx, args.rx)
         print(f"Opening transmitter {args.tx} and receiver {args.rx} ...")
         DEMO.connect()
         for b in (DEMO.tx, DEMO.rx):
@@ -231,7 +240,6 @@ def main():
             # comparison or an upload can use them; the page offers both switches.
             DEMO.tx.close()
             DEMO.rx.close()
-            LIVE._mark_tx_reset()   # a test-pattern transmitter sends a burst after the port reset
             print("  The boards are not running the text demo. Choose a mode on the demo page.")
     print(f"Open http://127.0.0.1:{args.port} in a browser. Press Ctrl+C to stop.")
     # No reloader: it would start a second process that tries to open the same ports.

@@ -129,13 +129,16 @@ py website\app.py
 (about 30 s):
 
 - **Text demo:** `hardware/demo/WaveSync_TX` and `WaveSync_RX` (LIFI, typed messages, TEST).
-- **Live comparison:** `hardware/WaveSync_PRBS_TX` (500 bits/s, 24 frames) and `hardware/WaveSync_RawLogger`. Press
-  *Record and compare*: the laptop records 20 s of the real link with the pilot protocol (LED off for the first second,
-  then 24 frames of the known test pattern), then decodes the same samples with the normal receiver (one fixed
-  threshold) and the improved classical receiver (flicker removed first), with the same bit timing. It shows the
-  frames each one got right and a trace of what each saw (`website/live_compare.py`, `website/compare_core.py`).
-  Raw live recordings go to `C:\Users\Binay\WaveSync_live`, outside Git. With steady light both receivers get
-  24/24; the difference shows only when the lamp flicker is about as strong as the LED signal.
+- **Live comparison (real time):** `hardware/WaveSync_PRBS_TX` built nonstop (500 bits/s, frame limit 0) and
+  `hardware/WaveSync_RawLogger`. Press *Start*: the receiver Uno streams 4,000 light samples a second to the laptop,
+  and two receivers decode them as they arrive (`website/live_stream.py`). Both are the streaming receiver
+  `hardware/ws_stream/ws_stream.h`; the **improved** one removes the lamp flicker (10 mains harmonics), the
+  **normal** one has flicker removal off (0 harmonics), everything else the same. Each tracks the LED level itself,
+  so the transmitter can be moved while it runs; no distance is entered. Every frame is checked bit by bit against the
+  known pattern. Nothing is saved. Offline check on the 25 pilot recordings (`website/check_live_receivers.py`,
+  `website/data/live_receivers_check.json`): improved 599/600, normal 504/600; on the L3 bulb at 20 cm 96/96 vs 0/96.
+  With steady light both get every frame; the difference shows when the lamp flicker is about as strong as the LED
+  signal. Needs gcc (MinGW) on the laptop.
 
 **How the demo starts the boards.** The site opens both ports once at start-up and keeps them open. Opening a port
 restarts that Uno, so the order is fixed:

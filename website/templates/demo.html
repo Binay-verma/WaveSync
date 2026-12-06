@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Live demo</h1>
 <p class="lead">Two live demos on the real boards. <b>Text demo:</b> send text over the LED light.
-<b>Live comparison:</b> record the light now and decode the same recording with the normal and the improved receiver.</p>
+<b>Live comparison:</b> watch a normal and an improved receiver decode the light in real time, side by side.</p>
 
 {% if not demo_enabled %}
 <div class="warn">The live demo is off: the site was started with <code>--no-demo</code>, or this is the static copy of the site.
@@ -19,36 +19,32 @@ Start it on the laptop with <code>python website\app.py</code> and both boards p
 
 <section id="compare-mode" hidden>
 <h2>Live comparison: normal vs improved receiver <span class="tag live">LIVE</span></h2>
-<p>Press <b>Record and compare</b>. The LED stays off for the first second (the receiver measures the room light only),
-then sends 24 frames of a known test pattern at 500 bits/s. The receiver Uno records the light 4,000 times a second.
-The laptop then decodes <b>the same recording</b> twice: with the normal receiver (one fixed threshold) and with the
-improved classical receiver (lamp flicker removed first). Both get the same bit timing, found by lining up the known pattern.</p>
+<p>Press <b>Start</b>. The receiver Uno sends the light it measures (4,000 samples a second) to the laptop, and two receivers
+decode it <b>as it arrives</b>. They are the same receiver except for one thing: the <b>improved</b> one removes the lamp
+flicker, the <b>normal</b> one doesn't. The LED sends numbered frames of a known pattern nonstop, so every frame is checked
+bit by bit. You can move the transmitter while it runs: each receiver follows the LED level itself, no distance is entered.</p>
 <div class="controls">
-  <label for="dist">LED to sensor (cm, ruler)</label>
-  <input type="number" id="dist" value="10" min="1" max="200" step="1" style="width:5rem;font-size:1rem;padding:.4rem">
-  <button class="primary" id="record">Record and compare (about 50 s)</button>
-  <span id="live-step" class="src"></span>
+  <button class="primary" id="live-start">Start</button>
+  <button id="live-stop">Stop</button>
+  <span id="live-status" class="src"></span>
 </div>
 <div class="err" id="live-err"></div>
-<div id="live-result" hidden>
-  <p><span class="tag live">LIVE</span> Recorded at <b id="r-time"></b>, <span id="r-dist"></span> cm, room light <span id="r-lux"></span> lux.</p>
-  <div class="stats">
-    <div class="stat"><b id="r-normal"></b><span>frames correct, normal receiver</span></div>
-    <div class="stat"><b id="r-improved"></b><span>frames correct, improved classical receiver</span></div>
-    <div class="stat"><b id="r-ratio" style="color:var(--ink)"></b><span>LED signal / lamp flicker (below about 1 = hard)</span></div>
-  </div>
-  <div id="r-frames"></div>
-  <h3 id="r-trace-title"></h3>
-  <div id="r-trace" class="tracebox"></div>
-  <p class="src" id="r-details"></p>
+<div class="stats">
+  <div class="stat"><b id="t-normal">–</b><span>frames correct, normal receiver (flicker not removed)</span></div>
+  <div class="stat"><b id="t-improved">–</b><span>frames correct, improved receiver (flicker removed)</span></div>
+  <div class="stat"><b id="t-ratio" style="color:var(--ink)">–</b><span>LED signal / lamp flicker now (below about 1 = hard)</span></div>
 </div>
-<h3>This session's live runs</h3>
-<table id="history"><tr><th>Time</th><th class="num">cm</th><th class="num">lux</th><th class="num">signal / flicker</th>
-<th class="num">Normal</th><th class="num">Improved</th></tr></table>
-<div class="note"><b>What to expect.</b> With steady light, or the LED close to the sensor, both receivers get 24/24: the
-improvement only matters when the lamp flicker is about as strong as the LED signal. To show the difference, move the
-LED further away or bring a flickering lamp near the sensor (in the recorded data: the L3 LED bulb at 20 cm).
-Every live run is shown as it came out, good or bad.</div>
+<p class="src" id="live-numbers"></p>
+<h3>Every frame as it arrives (newest on the right)</h3>
+<div id="live-frames"><p class="src">Nothing yet.</p></div>
+<h3>What each receiver sees right now (last 100 ms)</h3>
+<div id="live-scope" class="tracebox"><p class="src">Starts after Start.</p></div>
+<h3>LED signal / lamp flicker over time</h3>
+<div id="live-ratio" class="tracebox"><p class="src">Starts after Start.</p></div>
+<div class="note"><b>What to expect.</b> With the LED close or steady light, both receivers get every frame. Move the
+transmitter away, or bring a flickering lamp near the sensor: when the ratio drops to about 1, the normal receiver
+starts losing frames while the improved one keeps them. Grey = frame not found at all, red = found with wrong bits
+(the number is how many of its 144 bits were wrong). Nothing is saved.</div>
 </section>
 
 <section id="text-mode" hidden>
@@ -185,83 +181,90 @@ async function pollMode() {
 }
 pollMode();
 
-// ---- live comparison -----------------------------------------------------------------
-$('record').onclick = async () => {
+// ---- live comparison (real time) --------------------------------------------------------
+async function livePost(url) {
   $('live-err').textContent = '';
   try {
-    const r = await fetch('/api/live/record', {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({distance_cm: $('dist').value})});
-    const j = await r.json();
+    const j = await (await fetch(url, {method: 'POST'})).json();
     if (!j.ok) $('live-err').textContent = j.error;
   } catch (e) { $('live-err').textContent = 'The site is not responding. Is app.py still running?'; }
-};
-function frameRow(label, errs) {
-  const ok = errs.filter(e => e === 0).length;
-  return `<div class="framerow"><span class="who">${label}</span>` +
-    errs.map((e, i) => `<span class="fr ${e === 0 ? 'ok' : 'bad'}" title="frame ${i}: ${e} wrong bits">${e === 0 ? '✓' : e}</span>`).join('') +
-    `<span class="sum">${ok}/24</span></div>`;
 }
-function panel(t, sig, thr, dec, top, h, title) {
-  const W = 900, L = 50, R = 70, n = t.sent.length, x0 = t.first_payload_bit;
+$('live-start').onclick = () => livePost('/api/live/start');
+$('live-stop').onclick = () => livePost('/api/live/stop');
+function liveRows(frames) {
+  if (!frames.length) return '<p class="src">Waiting for the first frame ...</p>';
+  const row = (r, label) => `<div class="framerow"><span class="who">${label}</span>` + frames.map(f => {
+    const e = f[r];
+    const cls = e === null ? 'miss' : (e === 0 ? 'ok' : 'bad');
+    const txt = e === null ? '' : (e === 0 ? '✓' : e);
+    const tip = e === null ? 'not found' : (e === 0 ? 'all 144 bits right' : `${e} wrong bits`);
+    return `<span class="fr ${cls}" title="frame ${f.frame}: ${tip}">${txt}</span>`;
+  }).join('') + '</div>';
+  return row('normal', 'Normal') + row('improved', 'Improved');
+}
+function scopePanel(sig, thr, top, h, title) {
+  const W = 900, L = 50, R = 70;
+  if (!sig.length) return '';
   const lo = Math.min(...sig, thr), hi = Math.max(...sig, thr), pad = (hi - lo) * 0.08 || 1;
-  const X = b => L + (b - x0) / n * (W - L - R);
+  const X = k => L + k / (sig.length - 1) * (W - L - R);
   const Y = v => top + h - (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * h;
   let g = `<text x="${L}" y="${top - 8}" class="pt">${title}</text>`;
-  for (let i = 0; i < n; i++) {
-    if (t.sent[i]) g += `<rect x="${X(x0 + i)}" y="${top}" width="${X(x0 + i + 1) - X(x0 + i)}" height="${h}" fill="#eef3fb"/>`;
-    if (dec[i] !== t.sent[i]) g += `<rect x="${X(x0 + i)}" y="${top}" width="${X(x0 + i + 1) - X(x0 + i)}" height="${h}" fill="#f47230" fill-opacity="0.3"/>`;
-  }
-  const pts = sig.map((v, k) => `${X(x0 + (k - t.first_bit_sample) / t.samples_per_bit).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   g += `<line x1="${L}" x2="${W - R}" y1="${top + h}" y2="${top + h}" stroke="#666"/>`;
-  for (const v of [lo, (lo + hi) / 2, hi]) g += `<text x="${L - 6}" y="${Y(v) + 4}" class="tk" text-anchor="end">${Math.round(v)}</text>`;
-  g += `<polyline points="${pts}" fill="none" stroke="#257de0" stroke-width="1.5"/>`;
+  for (const v of [lo, hi]) g += `<text x="${L - 6}" y="${Y(v) + 4}" class="tk" text-anchor="end">${Math.round(v)}</text>`;
+  g += `<polyline points="${sig.map((v, k) => X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#257de0" stroke-width="1.5"/>`;
   g += `<line x1="${L}" x2="${W - R}" y1="${Y(thr)}" y2="${Y(thr)}" stroke="#191919" stroke-dasharray="5 4"/>`;
   g += `<text x="${W - R + 6}" y="${Y(thr) + 4}" class="tk">threshold</text>`;
-  for (let i = 0; i < n; i++)
-    g += `<rect x="${X(x0 + i)}" y="${top}" width="${X(x0 + i + 1) - X(x0 + i)}" height="${h}" fill="transparent">` +
-      `<title>bit ${x0 + i}: sent ${t.sent[i]}, decided ${dec[i]}${dec[i] !== t.sent[i] ? ' (wrong)' : ''}</title></rect>`;
-  return {g, X};
+  return g;
 }
-function drawTrace(t) {
-  const n = t.sent.length;
-  const wrongN = t.fixed.filter((d, i) => d !== t.sent[i]).length;
-  const wrongI = t.harmonic.filter((d, i) => d !== t.sent[i]).length;
-  const a = panel(t, t.raw, t.fixed_threshold, t.fixed, 30, 150, `Normal receiver: raw samples, one fixed threshold (${wrongN} of these ${n} bits wrong)`);
-  const b = panel(t, t.cleaned, t.cleaned_threshold, t.harmonic, 225, 150, `Improved classical receiver: flicker removed first (${wrongI} of these ${n} bits wrong)`);
-  let ticks = '';
-  for (let k = t.first_payload_bit; k <= t.first_payload_bit + n; k += 5)
-    ticks += `<text x="${a.X(k)}" y="392" class="tk" text-anchor="middle">${k}</text>`;
-  $('r-trace').innerHTML = `<svg viewBox="0 0 900 415" width="100%" role="img" aria-label="Live trace: raw and flicker-removed samples">` +
-    a.g + b.g + ticks + `<text x="475" y="410" class="tk" text-anchor="middle">payload bit number (one bit = 2 ms); light blue = LED sent 1, orange = bit decided wrong</text></svg>`;
+function drawScope(sc) {
+  if (!sc.raw.length) return;
+  $('live-scope').innerHTML = `<svg viewBox="0 0 900 400" width="100%" role="img" aria-label="Live signal seen by each receiver">` +
+    scopePanel(sc.normal, sc.thr_normal, 28, 150, 'Normal receiver: light level, flicker NOT removed (above the threshold = 1)') +
+    scopePanel(sc.improved, sc.thr_improved, 220, 150, 'Improved receiver: lamp flicker removed (above the threshold = 1)') +
+    `<text x="475" y="395" class="tk" text-anchor="middle">last 100 ms (one bit = 2 ms), ADC counts</text></svg>`;
 }
-let shownResult = null;
+function drawRatio(hist) {
+  if (hist.length < 2) return;
+  const W = 900, H = 160, L = 50, R = 20, T = 10, B = 30;
+  const t0 = hist[0][0], t1 = hist[hist.length - 1][0];
+  const vals = hist.map(h => h[1]);
+  const hi = Math.max(2, ...vals) * 1.05;
+  const X = t => L + (t - t0) / Math.max(t1 - t0, 1) * (W - L - R);
+  const Y = v => T + (1 - Math.min(v, hi) / hi) * (H - T - B);
+  let g = `<rect x="${L}" y="${Y(1)}" width="${W - L - R}" height="${Y(0) - Y(1)}" fill="#fde6dc"/>`;
+  g += `<text x="${L + 6}" y="${Y(0) - 6}" class="tk">below 1: flicker as big as the LED signal (hard)</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#666"/>`;
+  for (const v of [0, 1, Math.round(hi)]) g += `<text x="${L - 6}" y="${Y(v) + 4}" class="tk" text-anchor="end">${v}</text>`;
+  g += `<polyline points="${hist.map(h => X(h[0]).toFixed(1) + ',' + Y(h[1]).toFixed(1)).join(' ')}" fill="none" stroke="#257de0" stroke-width="2"/>`;
+  g += `<text x="${L}" y="${H - 8}" class="tk">${t0.toFixed(0)} s</text><text x="${W - R}" y="${H - 8}" class="tk" text-anchor="end">${t1.toFixed(0)} s</text>`;
+  $('live-ratio').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="LED signal to flicker ratio over time">${g}</svg>`;
+}
 async function pollLive() {
   try {
     const s = await (await fetch('/api/live/state')).json();
-    $('record').disabled = s.running;
-    $('live-step').textContent = s.running ? `${s.step} (${s.elapsed_s || 0} s)` : (s.error ? '' : s.step);
+    s_running = s.running;
+    $('live-start').disabled = s.running || mode !== 'compare';
+    $('live-stop').disabled = !s.running;
+    $('live-status').textContent = s.status + (s.running && s.calibrating ? ' Measuring the room light ...' : '');
     if (s.error) $('live-err').textContent = s.error;
-    const r = s.result;
-    if (r && r.file !== shownResult) {
-      shownResult = r.file;
-      $('live-result').hidden = false;
-      $('r-time').textContent = r.time; $('r-dist').textContent = r.distance_cm; $('r-lux').textContent = r.lux;
-      $('r-normal').textContent = `${r.correct.normal}/24`; $('r-improved').textContent = `${r.correct.improved}/24`;
-      $('r-ratio').textContent = r.ratio ? Number(r.ratio).toFixed(2) : 'n/a';
-      $('r-frames').innerHTML = frameRow('Normal', r.frames.normal) + frameRow('Improved', r.frames.improved);
-      $('r-trace-title').textContent = `What the receivers saw (frame ${r.trace_frame}, payload bits ${r.trace.first_payload_bit}-${r.trace.first_payload_bit + r.trace.sent.length - 1})`;
-      drawTrace(r.trace);
-      $('r-details').textContent = `Samples ${r.sample_rows} of ${r.expected_rows} expected; LED swing ${r.led_swing_adc} ADC counts; ` +
-        `lamp flicker ${r.flicker_adc} counts peak-to-peak, strongest at ${r.flicker_hz} Hz; samples at 1023: ${r.samples_at_1023}; ` +
-        `match with the known pattern r = ${r.pattern_correlation}. Threshold re-set at each frame (like the Phase 1 demo): ${r.correct.phase1}/24. ` +
-        `Raw file: ${r.file} (kept on the laptop, outside Git).`;
+    const tn = s.totals.normal, ti = s.totals.improved;
+    const sent = tn.ok + tn.bad + tn.missed;
+    if (sent) {
+      $('t-normal').textContent = `${tn.ok}/${sent}`;
+      $('t-improved').textContent = `${ti.ok}/${sent}`;
     }
-    const rows = s.history.map(h => `<tr><td>${h.time}</td><td class="num">${h.distance_cm}</td><td class="num">${h.lux}</td>` +
-      `<td class="num">${h.ratio ? Number(h.ratio).toFixed(2) : 'n/a'}</td><td class="num">${h.normal}/24</td><td class="num">${h.improved}/24</td></tr>`).join('');
-    $('history').innerHTML = $('history').rows[0].outerHTML + (rows || '<tr><td colspan="6" class="src">No live runs yet.</td></tr>');
+    $('t-ratio').textContent = s.ratio === null ? '–' : s.ratio.toFixed(2);
+    $('live-numbers').textContent = s.seconds ? `Running ${s.seconds} s · room light ${s.lux ?? '?'} lux at start · ` +
+      `LED off for ${s.led_off_s ?? '?'} s at start (room light measured) · LED signal ${s.led_level} ADC counts · ` +
+      `lamp flicker ${s.flicker ?? '?'} counts peak-to-peak · normal: ${tn.bad} wrong, ${tn.missed} not found · ` +
+      `improved: ${ti.bad} wrong, ${ti.missed} not found` : '';
+    if (s.frames.length || s.running) $('live-frames').innerHTML = liveRows(s.frames);
+    drawScope(s.scope);
+    drawRatio(s.ratio_hist);
   } catch (e) {}
-  setTimeout(pollLive, 800);
+  setTimeout(pollLive, s_running ? 250 : 800);
 }
+let s_running = false;
 pollLive();
 </script>
 {% endif %}

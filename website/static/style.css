@@ -103,3 +103,4 @@ ul.tight li { margin: .2rem 0; }
 .tracebox { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
 .tracebox .pt { font-size: 13px; fill: #191919; }
 .tracebox .tk { font-size: 11px; fill: #666; }
+.framerow .fr.miss { background: #c9c9c9; }

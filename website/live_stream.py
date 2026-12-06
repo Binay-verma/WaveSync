@@ -1,0 +1,396 @@
+"""Real-time comparison for the demo page: the receiver Uno streams raw light samples, and the
+laptop decodes them as they arrive with two streaming receivers that differ in one thing only:
+
+  improved - hardware/ws_stream/ws_stream.h with 10 mains harmonics: removes the lamp flicker
+             (the streaming form of the through-burst harmonic receiver; on the 25 pilot
+             recordings it found 599/600 frames, wavesync_uno_feasibility.json);
+  normal   - the same code with 0 harmonics: flicker removal off (same offset tracking, swing
+             tracking, threshold and frame search). On the pilot recordings: 504/600, 0/96 on
+             the L3 bulb at 20 cm (website/data/live_receivers_check.json).
+
+Both run sample by sample, so the transmitter can move: each receiver tracks the LED level
+itself, and no distance is entered. The transmitter (WaveSync_PRBS_TX, 500 bits/s, frame limit
+0 = nonstop) sends numbered frames of the known PRBS15 pattern; each decoded frame is checked
+bit by bit against what was sent. The receiver Uno runs WaveSync_RawLogger (4,000 samples/s).
+
+Start-up follows the pilot's rule: the first 0.75 s of samples must be LED-off (the receivers
+measure the room light there). Resetting the transmitter keeps its LED off while it boots
+(1.52 s in every pilot recording), and recording starts at that reset.
+"""
+import subprocess
+import threading
+import time
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+
+from compare_core import ROOT
+from hardware import wavesync_pilot_run as pilot
+from hardware.wavesync_log import PacketReader, query_sensor
+
+RATE = 500
+SPB = 4000 // RATE                     # 8 samples per bit
+FRAME_SAMPLES = 168 * SPB              # 1,344 samples (0.336 s) per frame
+CAL_SAMPLES = 3000                     # 0-0.75 s LED-off, as for every receiver
+DPHI = int(round(100.0 / 4000 * 2 ** 32))   # nominal 100 Hz flicker fundamental
+TX_FLAGS = f"-DWAVESYNC_BIT_RATE={RATE} -DWAVESYNC_FRAME_LIMIT=0"
+SCOPE = 400                            # samples in the live trace (100 ms)
+KEEP_FRAMES = 48                       # frame boxes shown
+HOST_SRC = Path(__file__).resolve().parent / "stream_host" / "ws_live_host.c"
+DEFAULT_DATA_DIR = Path(r"C:\Users\Binay\WaveSync_live")
+RECEIVERS = {"normal": 0, "improved": 10}   # name -> mains harmonics
+
+
+def upload(sketch_dir, port, flags="", build_dir=None):
+    """Compile and upload one sketch with arduino-cli. Raises RuntimeError with its output."""
+    cli = pilot.arduino_cli()
+    build = Path(build_dir) / (Path(sketch_dir).name + ("_" + pilot.safe(flags) if flags else ""))
+    compile_cmd = [cli, "compile", "--fqbn", pilot.FQBN, "--build-path", str(build)]
+    if flags:
+        compile_cmd += ["--build-property", f"compiler.cpp.extra_flags={flags}"]
+    compile_cmd.append(str(sketch_dir))
+    upload_cmd = [cli, "upload", "-p", port, "--fqbn", pilot.FQBN, "--input-dir", str(build), str(sketch_dir)]
+    for cmd in (compile_cmd, upload_cmd):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:
+            text = (r.stdout + r.stderr).strip().splitlines()
+            raise RuntimeError(f"Upload of {Path(sketch_dir).name} to {port} failed: " + " ".join(text[-3:]))
+
+
+# ---------------------------------------------------------------- what was sent
+def _prbs15():
+    seq, prbs = np.zeros(32767, dtype=bool), 0x5A3D
+    for i in range(32767):
+        seq[i] = prbs & 1
+        feedback = (prbs ^ (prbs >> 1)) & 1
+        prbs = (prbs >> 1) | (feedback << 14)
+    return seq
+
+
+PRBS = _prbs15()
+
+
+def sent_bits(n):
+    """Frame number (16 bits) and payload (128 bits) of frame n, as WaveSync_PRBS_TX sends them."""
+    number = [(n % 65536) >> (15 - i) & 1 for i in range(16)]
+    return np.r_[np.array(number, dtype=bool), PRBS[(128 * n + np.arange(128)) % 32767]]
+
+
+# ---------------------------------------------------------------- receivers
+def build_hosts(build_dir):
+    build_dir = Path(build_dir)
+    build_dir.mkdir(parents=True, exist_ok=True)
+    sine = ROOT / "hardware" / "ws_stream" / "ws_sine.c"
+    header = ROOT / "hardware" / "ws_stream" / "ws_stream.h"
+    exes = {}
+    for name, nh in RECEIVERS.items():
+        exe = build_dir / f"ws_live_host_nh{nh}.exe"
+        newest = max(p.stat().st_mtime for p in (HOST_SRC, sine, header))
+        if not exe.exists() or exe.stat().st_mtime < newest:
+            r = subprocess.run(["gcc", "-O2", "-std=gnu99", f"-DWS_NH={nh}", "-DWS_SPLIT=1", "-o", str(exe),
+                                str(HOST_SRC), str(sine)], capture_output=True, text=True)
+            if r.returncode:
+                raise RuntimeError(f"Could not build the live receiver (gcc): {r.stderr.strip()[-300:]}")
+        exes[name] = exe
+    return exes
+
+
+class StreamReceiver:
+    def __init__(self, exe):
+        self.p = subprocess.Popen([str(exe), str(SPB), str(CAL_SAMPLES), str(DPHI)],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
+
+    def _read(self, size):
+        out = b""
+        while len(out) < size:
+            chunk = self.p.stdout.read(size - len(out))
+            if not chunk:
+                raise RuntimeError("the live receiver program stopped")
+            out += chunk
+        return out
+
+    def feed(self, adc):
+        """adc: uint16 array (<= 4096). Returns residual (ADC counts), swing (counts), frames."""
+        adc = np.asarray(adc, dtype="<u2")
+        self.p.stdin.write(np.uint16(adc.size).tobytes() + adc.tobytes())
+        res = np.frombuffer(self._read(2 * adc.size), dtype="<i2").astype(float) / 16
+        swing = int.from_bytes(self._read(4), "little", signed=True) / 65536 / 16
+        count = int.from_bytes(self._read(2), "little")
+        frames = []
+        for _ in range(count):
+            rec = self._read(22)
+            start = int.from_bytes(rec[:4], "little")
+            bits = np.unpackbits(np.frombuffer(rec[4:], dtype=np.uint8)).astype(bool)
+            frames.append((start, bits))
+        return res, swing, frames
+
+    def close(self):
+        try:
+            self.p.stdin.close()
+            self.p.wait(timeout=2)
+        except Exception:
+            self.p.kill()
+
+
+class Scorer:
+    """Matches decoded frames to sent frames and keeps per-frame results for both receivers.
+
+    A decoded frame is placed at a sent frame by its time: frame index = anchor number +
+    round((start - anchor start) / 1344 samples). The anchor is the latest frame (from either
+    receiver) whose 144 bits all equal what was sent for the number it carries, so a wrong
+    number field cannot misplace later frames. Score = bits that differ from what was sent.
+    """
+
+    def __init__(self):
+        self.anchor = None             # (frame number, start sample)
+        self.pending = []              # (receiver, start, bits) before the first anchor
+        self.results = {}              # frame index -> {receiver: wrong bits}
+
+    def _place(self, start):
+        n0, s0 = self.anchor
+        return n0 + int(round((start - s0) / FRAME_SAMPLES))
+
+    def add(self, receiver, start, bits):
+        number = int("".join("1" if b else "0" for b in bits[:16]), 2)
+        exact = not np.any(bits != sent_bits(number))
+        if exact and (self.anchor is None or self._place(start) % 65536 == number):
+            self.anchor = (self._unwrap(number, start), start)
+        if self.anchor is None:
+            self.pending.append((receiver, start, bits))
+            return
+        for r, s, b in self.pending + [(receiver, start, bits)]:
+            idx = self._place(s)
+            if idx < 0:
+                continue
+            wrong = int(np.count_nonzero(b != sent_bits(idx)))
+            self.results.setdefault(idx, {})
+            # keep the best decode if a receiver reports the same frame twice
+            prev = self.results[idx].get(r)
+            self.results[idx][r] = wrong if prev is None else min(prev, wrong)
+        self.pending = []
+
+    def _unwrap(self, number, start):
+        if self.anchor is None:
+            return number
+        guess = self._place(start)
+        return guess + ((number - guess) % 65536 if (number - guess) % 65536 < 32768 else (number - guess) % 65536 - 65536)
+
+    def summary(self, now_sample):
+        """Every frame sent so far (from frame 0), with 2 frames of decoding margin, latest last."""
+        if self.anchor is None:
+            return [], {r: {"ok": 0, "bad": 0, "missed": 0} for r in RECEIVERS}
+        last = self._place(now_sample) - 2
+        rows, totals = [], {r: {"ok": 0, "bad": 0, "missed": 0} for r in RECEIVERS}
+        for idx in range(0, last + 1):          # the transmitter starts at frame 0 after its reset
+            got = self.results.get(idx, {})
+            row = {"frame": idx}
+            for r in RECEIVERS:
+                if r not in got:
+                    row[r] = None
+                    totals[r]["missed"] += 1
+                else:
+                    row[r] = got[r]
+                    totals[r]["ok" if got[r] == 0 else "bad"] += 1
+            rows.append(row)
+        return rows, totals
+
+
+# ---------------------------------------------------------------- live session
+class LiveStream:
+    def __init__(self, tx_port, rx_port, data_dir=DEFAULT_DATA_DIR):
+        self.tx_port, self.rx_port = tx_port, rx_port
+        self.data_dir = Path(data_dir)
+        self.lock = threading.Lock()
+        self.running = False
+        self.stop_flag = threading.Event()
+        self.thread = None
+        self.status, self.error = "Stopped.", None
+        self._reset_view()
+
+    def _reset_view(self):
+        self.scorer = Scorer()
+        self.n = 0
+        self.raw = deque(maxlen=4000)
+        self.res = {r: deque(maxlen=4000) for r in RECEIVERS}
+        self.swing = {r: 0.0 for r in RECEIVERS}
+        self.lux = None
+        self.tx_led_off_s = None
+        self.started = None
+        self.ratio_hist = deque(maxlen=240)       # (seconds, ratio) every 0.25 s
+
+    # ---- boards ----
+    def install_sketches(self, say):
+        build = self.data_dir / ".build"
+        say(f"Uploading the raw logger to the receiver ({self.rx_port}) ...")
+        upload(ROOT / "hardware" / "WaveSync_RawLogger", self.rx_port, "", build)
+        say(f"Uploading the nonstop test-pattern transmitter to {self.tx_port} ...")
+        upload(ROOT / "hardware" / "WaveSync_PRBS_TX", self.tx_port, TX_FLAGS, build)
+        say("Building the live receivers ...")
+        build_hosts(build)
+
+    # ---- control ----
+    def start(self):
+        with self.lock:
+            if self.running:
+                raise ValueError("Already running.")
+            self.running = True
+            self.error = None
+            self.stop_flag.clear()
+            self._reset_view()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+        self.thread.start()
+
+    def stop(self):
+        self.stop_flag.set()
+
+    def _run(self):
+        import serial
+        rx = tx = None
+        hosts = {}
+        try:
+            exes = build_hosts(self.data_dir / ".build")
+            self.status = "Opening the receiver and reading the room light ..."
+            rx = serial.Serial(self.rx_port, pilot.RX_BAUD, timeout=0.05, write_timeout=1)
+            try:
+                rx.set_buffer_size(rx_size=1 << 18)
+            except Exception:
+                pass
+            time.sleep(pilot.BOOT_WAIT_S)
+            rx.write(b"X")
+            rx.flush()
+            time.sleep(0.15)
+            rx.reset_input_buffer()
+            try:
+                self.lux = round(query_sensor(rx, "L")["lux"], 1)
+            except Exception:
+                self.lux = None
+            if self.lux is None:
+                raise RuntimeError(f"The receiver on {self.rx_port} did not answer. Is the raw logger sketch on it? "
+                                   f"Press 'Switch to live comparison' to upload it.")
+            rx.reset_input_buffer()
+            hosts = {r: StreamReceiver(exe) for r, exe in exes.items()}
+
+            # Reset the transmitter (its LED stays off while it boots) and start recording at once.
+            self.status = "Starting: the LED is off for the first moment while the receivers measure the room light ..."
+            tx = serial.Serial(self.tx_port, pilot.TX_BAUD, timeout=0)
+            reset_at = time.monotonic()
+            rx.write(b"S")
+            rx.flush()
+            reader = PacketReader()
+            tx_buf = b""
+            capture_at = None
+            pending = []
+            last_feed = time.monotonic()
+            last_packet = time.monotonic()
+            while not self.stop_flag.is_set():
+                data = rx.read(max(1, min(65536, rx.in_waiting)))
+                for packet in reader.feed(data):
+                    if capture_at is None:
+                        capture_at = time.monotonic()
+                        self.started = time.time()
+                        self.status = "Running."
+                    if packet.flags & 1 or packet.flags & 4:
+                        raise RuntimeError("The receiver is not in raw two-board mode. Upload the raw logger again.")
+                    if packet.first_sample != self.n + sum(len(p) for p in pending):
+                        raise RuntimeError(f"Samples were lost at sample {self.n} (USB too slow?). Press Start again.")
+                    pending.append(np.asarray(packet.adc, dtype=np.uint16))
+                    last_packet = time.monotonic()
+                if time.monotonic() - last_packet > 5:
+                    raise RuntimeError("No samples from the receiver for 5 s. Check the USB cable and press Start again.")
+                if tx.in_waiting:
+                    tx_buf += tx.read(tx.in_waiting)
+                    while b"\n" in tx_buf:
+                        line, tx_buf = tx_buf.split(b"\n", 1)
+                        if line.startswith(b"WSTX start") and capture_at is not None and self.tx_led_off_s is None:
+                            self.tx_led_off_s = round(time.monotonic() - max(capture_at, reset_at), 2)
+                            if self.tx_led_off_s < CAL_SAMPLES / 4000:
+                                raise RuntimeError(f"The LED came on {self.tx_led_off_s} s after recording started; "
+                                                   f"the receivers need 0.75 s of room light only. Press Start again.")
+                if pending and time.monotonic() - last_feed >= 0.05:
+                    block = np.concatenate(pending)
+                    pending = []
+                    last_feed = time.monotonic()
+                    self._process(hosts, block)
+        except Exception as exc:
+            self.error = str(exc)
+        finally:
+            if rx is not None:
+                try:
+                    rx.write(b"X")
+                    rx.flush()
+                except Exception:
+                    pass
+                rx.close()
+            if tx is not None:
+                tx.close()
+            for h in hosts.values():
+                h.close()
+            self.status = "Stopped." if not self.error else "Stopped (see the message)."
+            self.running = False
+
+    def _process(self, hosts, block):
+        for i in range(0, block.size, 4096):
+            part = block[i:i + 4096]
+            out = {r: hosts[r].feed(part) for r in RECEIVERS}
+            with self.lock:
+                start_n = self.n
+                self.raw.extend(part.tolist())
+                for r, (res, swing, frames) in out.items():
+                    self.res[r].extend(res.tolist())
+                    self.swing[r] = swing
+                    for start, bits in frames:
+                        self.scorer.add(r, start, bits)
+                self.n = start_n + part.size
+                if self.n // 1000 != start_n // 1000:          # every 0.25 s
+                    ratio = self._ratio()
+                    if ratio is not None:
+                        self.ratio_hist.append((round(self.n / 4000, 2), ratio))
+
+    def _ratio(self):
+        """LED level tracked by the improved receiver / lamp flicker it removed (last 0.25 s)."""
+        if self.n < CAL_SAMPLES + 1000:
+            return None
+        raw = np.fromiter(list(self.raw)[-1000:], dtype=float)
+        res = np.fromiter(list(self.res["improved"])[-1000:], dtype=float)
+        flicker = np.ptp(raw - res)
+        return round(self.swing["improved"] / flicker, 2) if flicker > 0 else None
+
+    def state(self):
+        with self.lock:
+            rows, totals = self.scorer.summary(self.n)
+            raw = list(self.raw)[-SCOPE:]
+            res = {r: [round(v, 1) for v in list(self.res[r])[-SCOPE:]] for r in RECEIVERS}
+            flicker = None
+            if self.n > CAL_SAMPLES + 1000:
+                a = np.fromiter(list(self.raw)[-1000:], dtype=float)
+                b = np.fromiter(list(self.res["improved"])[-1000:], dtype=float)
+                flicker = round(float(np.ptp(a - b)), 1)
+            return {"running": self.running, "status": self.status, "error": self.error,
+                    "seconds": round(self.n / 4000, 1), "lux": self.lux, "led_off_s": self.tx_led_off_s,
+                    "calibrating": self.n < CAL_SAMPLES,
+                    "totals": totals, "frames": rows[-KEEP_FRAMES:],
+                    "led_level": round(self.swing["improved"], 1), "flicker": flicker,
+                    "ratio": self._ratio(), "ratio_hist": list(self.ratio_hist),
+                    "scope": {"raw": raw, "normal": res["normal"], "improved": res["improved"],
+                              "thr_normal": round(self.swing["normal"] / 2, 1),
+                              "thr_improved": round(self.swing["improved"] / 2, 1)}}
+
+
+def replay(path, chunk=200):
+    """Feed a recorded capture through the live path in small chunks (offline check)."""
+    from wavesync_ml import load_adc
+    exes = build_hosts(DEFAULT_DATA_DIR / ".build")
+    hosts = {r: StreamReceiver(e) for r, e in exes.items()}
+    scorer = Scorer()
+    adc = load_adc(path).astype(np.uint16)
+    found = {r: [] for r in RECEIVERS}
+    for i in range(0, adc.size, chunk):
+        for r in RECEIVERS:
+            _, _, frames = hosts[r].feed(adc[i:i + chunk])
+            for start, bits in frames:
+                found[r].append((start, bits))
+                scorer.add(r, start, bits)
+    for h in hosts.values():
+        h.close()
+    return found, scorer, adc.size
