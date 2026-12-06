@@ -96,3 +96,10 @@ ul.tight li { margin: .2rem 0; }
   border-radius: 8px; padding: .6rem .8rem; overflow-x: auto; }
 .bits div { margin: .15rem 0; white-space: nowrap; }
 .bits span.x { background: #c62828; color: #fff; border-radius: 2px; }
+/* Demo modes and live comparison */
+.modebar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; margin: 1rem 0 .4rem; }
+.tag.live { background: #c62828; color: #fff; padding: .08rem .45rem; border: 0; }
+.tracebox { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
+.tracebox .pt { font-size: 13px; fill: #191919; }
+.tracebox .tk { font-size: 11px; fill: #666; }

@@ -4,11 +4,17 @@
     python website/app.py --tx COM5 --rx COM6  # other ports
     python website/app.py --no-demo            # information pages only, no serial ports
 
+The demo page has two modes, each with its own sketches on the boards; switching uploads them:
+  text demo        - hardware/demo/WaveSync_TX and WaveSync_RX (LIFI, typed messages, TEST)
+  live comparison  - hardware/WaveSync_PRBS_TX and WaveSync_RawLogger: record 20 s of the real
+                     link, decode the same samples with the normal and the improved receiver
+
 Open http://127.0.0.1:5000 in a browser. The ports are opened once at start-up.
 """
 import argparse
 import os
 import sys
+import threading
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, render_template, request
@@ -31,6 +37,9 @@ PAGES = [
 app = Flask(__name__, template_folder="templates", static_folder="static")
 app.config["STATIC_EXPORT"] = False
 DEMO = None
+LIVE = None
+# Which sketches are on the boards: "text", "compare" or "unknown"; "switching" while uploading.
+MODE = {"mode": "unknown", "busy": False, "message": "", "error": None}
 
 
 @app.context_processor
@@ -71,15 +80,96 @@ def demo():
     return render_template("demo.html", active="demo", demo_enabled=DEMO is not None)
 
 
+def _switch(target):
+    """Close the text-demo ports, upload the sketches for `target`, and start that mode."""
+    def say(text):
+        MODE["message"] = text
+    try:
+        DEMO.tx.close()
+        DEMO.rx.close()
+        DEMO.tx.status = DEMO.rx.status = "not opened"
+        DEMO.tx.message = DEMO.rx.message = "closed while switching mode"
+        if target == "text":
+            from live_compare import upload
+            build = LIVE.data_dir / ".build"
+            say(f"Uploading the text-demo transmitter to {DEMO.tx.port} ...")
+            upload(Path(__file__).resolve().parent.parent / "hardware" / "demo" / "WaveSync_TX", DEMO.tx.port, "", build)
+            say(f"Uploading the text-demo receiver to {DEMO.rx.port} ...")
+            upload(Path(__file__).resolve().parent.parent / "hardware" / "demo" / "WaveSync_RX", DEMO.rx.port, "", build)
+            say("Starting the boards (transmitter first, then the receiver measures the room light) ...")
+            DEMO.connect()
+            ok = DEMO.tx.status == "ready" and DEMO.rx.status == "ready"
+            MODE["mode"] = "text" if ok else "unknown"
+            MODE["error"] = None if ok else "The boards did not start the text demo; see the board status below."
+        else:
+            LIVE.install_sketches(say)
+            MODE["mode"] = "compare"
+            MODE["error"] = None
+        say("")
+    except Exception as exc:
+        MODE["mode"] = "unknown"
+        MODE["error"] = str(exc)
+        say("")
+    finally:
+        MODE["busy"] = False
+
+
+@app.get("/api/mode")
+def mode_state():
+    if DEMO is None:
+        abort(404)
+    return jsonify(MODE)
+
+
+@app.post("/api/mode")
+def mode_switch():
+    if DEMO is None:
+        abort(404)
+    target = (request.get_json(silent=True) or {}).get("mode")
+    if target not in ("text", "compare"):
+        return jsonify({"ok": False, "error": "Unknown mode."}), 400
+    if MODE["busy"]:
+        return jsonify({"ok": False, "error": "Already switching. Wait for it to finish."}), 400
+    if LIVE.running or (DEMO.test.get("running")):
+        return jsonify({"ok": False, "error": "Wait for the running recording or TEST to finish."}), 400
+    MODE.update(busy=True, error=None, message="Starting ...")
+    threading.Thread(target=_switch, args=(target,), daemon=True).start()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/live/state")
+def live_state():
+    if LIVE is None:
+        abort(404)
+    return jsonify(LIVE.state())
+
+
+@app.post("/api/live/record")
+def live_record():
+    if LIVE is None:
+        abort(404)
+    if MODE["mode"] != "compare" or MODE["busy"]:
+        return jsonify({"ok": False, "error": "Switch the boards to 'Live comparison' first."}), 400
+    try:
+        LIVE.start((request.get_json(silent=True) or {}).get("distance_cm"))
+    except ValueError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 400
+    return jsonify({"ok": True})
+
+
 def _demo():
     if DEMO is None:
         abort(404)
+    if MODE["mode"] != "text":
+        raise RuntimeError("The boards are not in text-demo mode. Press 'Switch to text demo' first.")
     return DEMO
 
 
 @app.get("/api/demo/state")
 def demo_state():
-    return jsonify(_demo().state(int(request.args.get("since", 0))))
+    if DEMO is None:
+        abort(404)
+    return jsonify(DEMO.state(int(request.args.get("since", 0))))
 
 
 @app.post("/api/demo/send")
@@ -102,18 +192,23 @@ def demo_command():
 
 @app.post("/api/demo/reset")
 def demo_reset():
-    _demo().reset_counts()
+    if DEMO is None:
+        abort(404)
+    DEMO.reset_counts()
     return jsonify({"ok": True})
 
 
 @app.post("/api/demo/reconnect")
 def demo_reconnect():
-    _demo().reconnect()
+    try:
+        _demo().reconnect()
+    except RuntimeError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 400
     return jsonify({"ok": True})
 
 
 def main():
-    global DEMO
+    global DEMO, LIVE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tx", default=os.environ.get("WAVESYNC_TX_PORT", "COM7"), help="transmitter port")
     ap.add_argument("--rx", default=os.environ.get("WAVESYNC_RX_PORT", "COM9"), help="receiver port")
@@ -122,11 +217,22 @@ def main():
     args = ap.parse_args()
     if not args.no_demo:
         from demo_serial import Demo
+        from live_compare import LiveCompare
         DEMO = Demo(args.tx, args.rx)
+        LIVE = LiveCompare(args.tx, args.rx)
         print(f"Opening transmitter {args.tx} and receiver {args.rx} ...")
         DEMO.connect()
         for b in (DEMO.tx, DEMO.rx):
             print(f"  {b.role}: {b.status} - {b.message}")
+        if DEMO.tx.status == "ready" and DEMO.rx.status == "ready":
+            MODE["mode"] = "text"
+        else:
+            # Not the text-demo sketches (or a port problem). Free the ports so the live
+            # comparison or an upload can use them; the page offers both switches.
+            DEMO.tx.close()
+            DEMO.rx.close()
+            LIVE._mark_tx_reset()   # a test-pattern transmitter sends a burst after the port reset
+            print("  The boards are not running the text demo. Choose a mode on the demo page.")
     print(f"Open http://127.0.0.1:{args.port} in a browser. Press Ctrl+C to stop.")
     # No reloader: it would start a second process that tries to open the same ports.
     app.run(host="127.0.0.1", port=args.port, debug=False, use_reloader=False, threaded=True)
