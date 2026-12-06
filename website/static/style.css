@@ -84,3 +84,15 @@ details { background: var(--card); border: 1px solid var(--line); border-radius:
 details summary { cursor: pointer; font-weight: 600; color: var(--ink2); }
 details[open] summary { margin-bottom: .5rem; }
 ul.tight li { margin: .2rem 0; }
+/* Compare page */
+.framerow { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: .3rem 0; }
+.framerow .who, .bits .who { display: inline-block; width: 5.5rem; font-weight: 600; font-size: .9rem; }
+.framerow .fr { display: inline-block; width: 1.7rem; height: 1.7rem; line-height: 1.7rem; text-align: center;
+  border-radius: 4px; font-size: .75rem; font-weight: 700; color: #fff; }
+.framerow .fr.ok { background: var(--green); }
+.framerow .fr.bad { background: #c62828; }
+.framerow .sum { margin-left: .6rem; font-weight: 700; }
+.bits { font-family: Consolas, monospace; font-size: .9rem; margin: .5rem 0; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; padding: .6rem .8rem; overflow-x: auto; }
+.bits div { margin: .15rem 0; white-space: nowrap; }
+.bits span.x { background: #c62828; color: #fff; border-radius: 2px; }

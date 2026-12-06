@@ -148,5 +148,9 @@ py website\export_static.py      # writes docs\
 
 To publish it, go to GitHub: Settings > Pages > Deploy from a branch > `main`, folder `/docs`.
 
+`py website\make_comparison.py` re-makes `website/data/comparison.json` (the Normal vs improved page: what the
+normal and the improved receiver decided on two real recordings, checked against `wavesync_classical.json`).
+It also needs the raw pilot captures.
+
 `py website\make_figures.py --extract` re-cuts the five short raw-trace excerpts in `website/data/trace_excerpts.csv`.
 It needs the raw pilot captures, which are kept outside Git.

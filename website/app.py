@@ -22,6 +22,7 @@ PAGES = [
     ("how", "how-it-works.html", "How it works"),
     ("hardware", "hardware.html", "Hardware"),
     ("results", "results.html", "Results"),
+    ("compare", "compare.html", "Normal vs improved"),
     ("ai", "uno-and-ai.html", "Uno & AI"),
     ("demo", None, "Live demo"),
     ("team", "references.html", "References"),

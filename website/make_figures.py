@@ -250,6 +250,48 @@ def fig_uno():
     save(fig, "uno_ml.png")
 
 
+def fig_compare():
+    """Hard recording: raw samples (normal receiver) vs flicker-removed samples (improved receiver)."""
+    d = json.loads((ROOT / "website" / "data" / "comparison.json").read_text(encoding="utf-8"))
+    c = d["cases"]["hard"]
+    t = c["trace"]
+    spb, b0, start = t["samples_per_bit"], t["first_bit_sample"], t["first_payload_bit"]
+    n = len(t["sent"])
+    xs = [(i - b0) / spb + start for i in range(len(t["raw"]))]
+    wrong = [start + i for i in range(n) if t["fixed"][i] != t["sent"][i]]
+    fig, axes = plt.subplots(2, 1, figsize=(9.6, 5.4), sharex=True)
+    panels = [(axes[0], t["raw"], t["fixed_threshold"], t["fixed"],
+               f"Normal receiver (fixed threshold): raw samples - {len(wrong)} of these {n} bits wrong"),
+              (axes[1], t["cleaned"], t["cleaned_threshold"], t["harmonic"],
+               "Improved classical receiver: lamp flicker removed first - 0 of these bits wrong")]
+    for ax, sig, thr, dec, title in panels:
+        style(ax, title)
+        for i, bit in enumerate(t["sent"]):
+            if bit:
+                ax.axvspan(start + i, start + i + 1, color="#eef3fb", linewidth=0)
+        for i in range(n):
+            if dec[i] != t["sent"][i]:
+                ax.axvspan(start + i, start + i + 1, color=C2, alpha=0.28, linewidth=0)
+        ax.plot(xs, sig, color=C1, linewidth=1.5)
+        ax.axhline(thr, color=INK, linewidth=1.1, linestyle="--")
+        ax.text(start + n + 0.3, thr, "threshold", fontsize=8, color=INK, va="center")
+        ax.set_ylabel("ADC counts", color=INK2, fontsize=9)
+        ax.set_xlim(start, start + n)
+    # Centre samples are what the fixed-threshold receiver compares.
+    cx = [start + i + 0.5 for i in range(n)]
+    cy = [t["raw"][min(int(round(b0 + spb * (i + 0.5))), len(t["raw"]) - 1)] for i in range(n)]
+    axes[0].scatter(cx, cy, s=22, color=INK, zorder=3)
+    from matplotlib.patches import Patch
+    axes[0].legend(handles=[Patch(color="#eef3fb", label="LED sent 1"),
+                            Patch(color=C2, alpha=0.28, label="bit decided wrong")],
+                   loc="upper right", fontsize=8, frameon=False, ncol=2, bbox_to_anchor=(1, 1.22))
+    axes[1].set_xlabel(f"payload bit number in frame {c['example']['frame']} (one bit = 2 ms); "
+                       f"real recording {c['session']} L3 LED bulb, {int(c['distance_cm'])} cm, {int(c['bit_rate'])} bps",
+                       color=INK2, fontsize=9)
+    fig.tight_layout()
+    save(fig, "compare_trace.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--extract", action="store_true", help="re-cut the trace excerpts from raw captures")
@@ -260,6 +302,7 @@ def main():
     fig_results()
     fig_stress()
     fig_uno()
+    fig_compare()
 
 
 if __name__ == "__main__":

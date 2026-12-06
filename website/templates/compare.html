@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Normal vs improved{% endblock %}
+{% block content %}
+{% set m = compare %}
+{% set normal = m.rows[0] %}{% set phase1 = m.rows[1] %}{% set improved = m.rows[2] %}
+<h1>Normal vs improved receiver <span class="tag real">REAL DATA</span></h1>
+<p class="lead">Same real recordings, same bit timing, two ways of deciding each bit. Does the improvement actually help?</p>
+
+<div class="grid2">
+  <div class="card"><h3>Normal receiver</h3>
+    <p>One threshold for the whole recording. Each bit: sample above the threshold = 1, below = 0.
+    The lamp flicker is <b>not</b> removed.</p></div>
+  <div class="card"><h3>Improved classical receiver</h3>
+    <p>First removes the lamp flicker (re-fitted every 0.25 s), then decides the bits.
+    No AI: it is a fixed formula.</p></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ normal.all }}/{{ m.frames_all }}</b><span>frames correct, normal receiver</span></div>
+  <div class="stat"><b>{{ improved.all }}/{{ m.frames_all }}</b><span>frames correct, improved classical receiver</span></div>
+  <div class="stat"><b style="color:var(--ink2)">No result</b><span>AI receiver: not trained and tested yet</span></div>
+</div>
+
+<h2>Where the improvement comes from</h2>
+<table>
+<tr><th>Receiver</th><th class="num">Easy recordings<br><span class="src">{{ m.n_other }} recordings</span></th>
+<th class="num">Hard recordings<br><span class="src">L3 LED bulb at 20 cm, {{ m.n_hard }} recordings</span></th><th class="num">All</th></tr>
+<tr><td>Normal (fixed threshold)</td><td class="num">{{ normal.other }}/{{ m.frames_other }}</td><td class="num">{{ normal.hard }}/{{ m.frames_hard }}</td><td class="num">{{ normal.all }}/{{ m.frames_all }}</td></tr>
+<tr><td>Threshold re-set at each frame (similar idea to the Phase 1 demo)</td><td class="num">{{ phase1.other }}/{{ m.frames_other }}</td><td class="num">{{ phase1.hard }}/{{ m.frames_hard }}</td><td class="num">{{ phase1.all }}/{{ m.frames_all }}</td></tr>
+<tr><td><b>Improved classical</b></td><td class="num"><b>{{ improved.other }}/{{ m.frames_other }}</b></td><td class="num"><b>{{ improved.hard }}/{{ m.frames_hard }}</b></td><td class="num"><b>{{ improved.all }}/{{ m.frames_all }}</b></td></tr>
+</table>
+<ul class="tight">
+  <li><b>Easy recordings:</b> the normal receiver is already almost perfect ({{ normal.other }} of {{ m.frames_other }}). The improvement adds only {{ improved.other - normal.other }} frame.</li>
+  <li><b>Hard recordings:</b> the lamp flicker is as big as the LED signal. The normal receiver gets <b>{{ normal.hard }}</b> frames right; the improved one gets <b>{{ improved.hard }}</b> of {{ m.frames_hard }}.</li>
+</ul>
+
+<h2>What each receiver received, frame by frame</h2>
+<p>24 frames per recording. Green = all 128 data bits right. Red = at least one bit wrong (the number is how many bits were wrong).</p>
+{% for key in ["easy", "hard"] %}{% set c = m.cases[key] %}
+<h3>{{ "Easy" if key == "easy" else "Hard" }}: {{ c.lamp }}, {{ c.cm }} cm, {{ c.bps }} bits/s (session {{ c.session }}; LED signal / flicker = {{ c.ratio }})</h3>
+{% for role, label in [("normal", "Normal"), ("improved", "Improved")] %}
+<div class="framerow"><span class="who">{{ label }}</span>
+{% for e in c.frames[role] %}<span class="fr {{ 'ok' if e == 0 else 'bad' }}" title="frame {{ loop.index0 }}: {{ e }} wrong bits">{{ '✓' if e == 0 else e }}</span>{% endfor %}
+<span class="sum">{{ c.frames[role]|select('equalto', 0)|list|length }}/24</span></div>
+{% endfor %}
+{% endfor %}
+
+<h2>What the receivers see (hard recording)</h2>
+<figure><img src="{{ asset('plots/compare_trace.png') }}" alt="Raw samples with one fixed threshold, and the same stretch after removing the flicker">
+<figcaption>Top: the raw signal. The lamp flicker moves the whole signal up and down, so one fixed threshold
+reads some 0s as 1s and some 1s as 0s (orange). Bottom: the same 80 ms after the flicker is removed: every 1 is high,
+every 0 is low.</figcaption></figure>
+
+{% set c = m.cases.hard %}
+<h2>One frame, bit by bit (hard recording, frame {{ c.frame }})</h2>
+{% for half in [c.bits[:64], c.bits[64:]] %}
+<div class="bits"><div class="src">bits {{ 1 if loop.first else 65 }}–{{ 64 if loop.first else 128 }}</div>
+<div><span class="who">Sent</span>{% for b in half %}<span>{{ b.sent }}</span>{% if loop.index % 8 == 0 %} {% endif %}{% endfor %}</div>
+<div><span class="who">Normal</span>{% for b in half %}<span class="{{ 'x' if b.normal != b.sent }}">{{ b.normal }}</span>{% if loop.index % 8 == 0 %} {% endif %}{% endfor %}</div>
+<div><span class="who">Improved</span>{% for b in half %}<span class="{{ 'x' if b.improved != b.sent }}">{{ b.improved }}</span>{% if loop.index % 8 == 0 %} {% endif %}{% endfor %}</div>
+</div>
+{% endfor %}
+<p>Normal: <b>{{ c.wrong.normal }}</b> of 128 bits wrong, so the frame is lost. Improved: <b>{{ c.wrong.improved }}</b> wrong.</p>
+
+<h2>And the AI receiver?</h2>
+<div class="warn"><b>Not shown to be better.</b> The AI receivers (a small MLP and a small CNN) are built but not yet trained
+and tested, so there is no AI result to compare. Also, the improved classical receiver already gets {{ improved.all }} of
+{{ m.frames_all }} frames, so this data leaves only {{ m.frames_all - improved.all }} frame for an AI receiver to win.
+Showing an AI improvement needs harder recordings (more lamps, longer distances, dimmed lights).</div>
+
+<p class="src">Source: totals from <code>wavesync_classical.json</code> (level a: every receiver gets the same timing).
+Frame-by-frame and bit-by-bit values from <code>website/data/comparison.json</code>, made by
+<code>website/make_comparison.py</code> with the same benchmark code; its counts are checked against
+<code>wavesync_classical.json</code>.</p>
+{% endblock %}

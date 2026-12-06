@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal vs improved · WaveSync</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">WaveSync</a>
+  <nav>
+    
+    <a href="index.html" class="">Home</a>
+    
+    <a href="how-it-works.html" class="">How it works</a>
+    
+    <a href="hardware.html" class="">Hardware</a>
+    
+    <a href="results.html" class="">Results</a>
+    
+    <a href="compare.html" class="active">Normal vs improved</a>
+    
+    <a href="uno-and-ai.html" class="">Uno &amp; AI</a>
+    
+    <a href="references.html" class="">References</a>
+    
+  </nav>
+</header>
+<main>
+
+
+
+<h1>Normal vs improved receiver <span class="tag real">REAL DATA</span></h1>
+<p class="lead">Same real recordings, same bit timing, two ways of deciding each bit. Does the improvement actually help?</p>
+
+<div class="grid2">
+  <div class="card"><h3>Normal receiver</h3>
+    <p>One threshold for the whole recording. Each bit: sample above the threshold = 1, below = 0.
+    The lamp flicker is <b>not</b> removed.</p></div>
+  <div class="card"><h3>Improved classical receiver</h3>
+    <p>First removes the lamp flicker (re-fitted every 0.25 s), then decides the bits.
+    No AI: it is a fixed formula.</p></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>503/600</b><span>frames correct, normal receiver</span></div>
+  <div class="stat"><b>599/600</b><span>frames correct, improved classical receiver</span></div>
+  <div class="stat"><b style="color:var(--ink2)">No result</b><span>AI receiver: not trained and tested yet</span></div>
+</div>
+
+<h2>Where the improvement comes from</h2>
+<table>
+<tr><th>Receiver</th><th class="num">Easy recordings<br><span class="src">21 recordings</span></th>
+<th class="num">Hard recordings<br><span class="src">L3 LED bulb at 20 cm, 4 recordings</span></th><th class="num">All</th></tr>
+<tr><td>Normal (fixed threshold)</td><td class="num">503/504</td><td class="num">0/96</td><td class="num">503/600</td></tr>
+<tr><td>Threshold re-set at each frame (similar idea to the Phase 1 demo)</td><td class="num">504/504</td><td class="num">1/96</td><td class="num">505/600</td></tr>
+<tr><td><b>Improved classical</b></td><td class="num"><b>504/504</b></td><td class="num"><b>95/96</b></td><td class="num"><b>599/600</b></td></tr>
+</table>
+<ul class="tight">
+  <li><b>Easy recordings:</b> the normal receiver is already almost perfect (503 of 504). The improvement adds only 1 frame.</li>
+  <li><b>Hard recordings:</b> the lamp flicker is as big as the LED signal. The normal receiver gets <b>0</b> frames right; the improved one gets <b>95</b> of 96.</li>
+</ul>
+
+<h2>What each receiver received, frame by frame</h2>
+<p>24 frames per recording. Green = all 128 data bits right. Red = at least one bit wrong (the number is how many bits were wrong).</p>
+
+<h3>Easy: L2 table lamp, 10 cm, 500 bits/s (session S2; LED signal / flicker = 26.98)</h3>
+
+<div class="framerow"><span class="who">Normal</span>
+<span class="fr ok" title="frame 0: 0 wrong bits">✓</span><span class="fr ok" title="frame 1: 0 wrong bits">✓</span><span class="fr ok" title="frame 2: 0 wrong bits">✓</span><span class="fr ok" title="frame 3: 0 wrong bits">✓</span><span class="fr ok" title="frame 4: 0 wrong bits">✓</span><span class="fr ok" title="frame 5: 0 wrong bits">✓</span><span class="fr ok" title="frame 6: 0 wrong bits">✓</span><span class="fr ok" title="frame 7: 0 wrong bits">✓</span><span class="fr ok" title="frame 8: 0 wrong bits">✓</span><span class="fr ok" title="frame 9: 0 wrong bits">✓</span><span class="fr ok" title="frame 10: 0 wrong bits">✓</span><span class="fr ok" title="frame 11: 0 wrong bits">✓</span><span class="fr ok" title="frame 12: 0 wrong bits">✓</span><span class="fr ok" title="frame 13: 0 wrong bits">✓</span><span class="fr ok" title="frame 14: 0 wrong bits">✓</span><span class="fr ok" title="frame 15: 0 wrong bits">✓</span><span class="fr ok" title="frame 16: 0 wrong bits">✓</span><span class="fr ok" title="frame 17: 0 wrong bits">✓</span><span class="fr ok" title="frame 18: 0 wrong bits">✓</span><span class="fr ok" title="frame 19: 0 wrong bits">✓</span><span class="fr ok" title="frame 20: 0 wrong bits">✓</span><span class="fr ok" title="frame 21: 0 wrong bits">✓</span><span class="fr ok" title="frame 22: 0 wrong bits">✓</span><span class="fr ok" title="frame 23: 0 wrong bits">✓</span>
+<span class="sum">24/24</span></div>
+
+<div class="framerow"><span class="who">Improved</span>
+<span class="fr ok" title="frame 0: 0 wrong bits">✓</span><span class="fr ok" title="frame 1: 0 wrong bits">✓</span><span class="fr ok" title="frame 2: 0 wrong bits">✓</span><span class="fr ok" title="frame 3: 0 wrong bits">✓</span><span class="fr ok" title="frame 4: 0 wrong bits">✓</span><span class="fr ok" title="frame 5: 0 wrong bits">✓</span><span class="fr ok" title="frame 6: 0 wrong bits">✓</span><span class="fr ok" title="frame 7: 0 wrong bits">✓</span><span class="fr ok" title="frame 8: 0 wrong bits">✓</span><span class="fr ok" title="frame 9: 0 wrong bits">✓</span><span class="fr ok" title="frame 10: 0 wrong bits">✓</span><span class="fr ok" title="frame 11: 0 wrong bits">✓</span><span class="fr ok" title="frame 12: 0 wrong bits">✓</span><span class="fr ok" title="frame 13: 0 wrong bits">✓</span><span class="fr ok" title="frame 14: 0 wrong bits">✓</span><span class="fr ok" title="frame 15: 0 wrong bits">✓</span><span class="fr ok" title="frame 16: 0 wrong bits">✓</span><span class="fr ok" title="frame 17: 0 wrong bits">✓</span><span class="fr ok" title="frame 18: 0 wrong bits">✓</span><span class="fr ok" title="frame 19: 0 wrong bits">✓</span><span class="fr ok" title="frame 20: 0 wrong bits">✓</span><span class="fr ok" title="frame 21: 0 wrong bits">✓</span><span class="fr ok" title="frame 22: 0 wrong bits">✓</span><span class="fr ok" title="frame 23: 0 wrong bits">✓</span>
+<span class="sum">24/24</span></div>
+
+
+<h3>Hard: L3 Philips 18 W LED bulb, 20 cm, 500 bits/s (session E1; LED signal / flicker = 0.92)</h3>
+
+<div class="framerow"><span class="who">Normal</span>
+<span class="fr bad" title="frame 0: 4 wrong bits">4</span><span class="fr bad" title="frame 1: 17 wrong bits">17</span><span class="fr bad" title="frame 2: 3 wrong bits">3</span><span class="fr bad" title="frame 3: 5 wrong bits">5</span><span class="fr bad" title="frame 4: 16 wrong bits">16</span><span class="fr bad" title="frame 5: 12 wrong bits">12</span><span class="fr bad" title="frame 6: 4 wrong bits">4</span><span class="fr bad" title="frame 7: 13 wrong bits">13</span><span class="fr bad" title="frame 8: 8 wrong bits">8</span><span class="fr bad" title="frame 9: 3 wrong bits">3</span><span class="fr bad" title="frame 10: 4 wrong bits">4</span><span class="fr bad" title="frame 11: 11 wrong bits">11</span><span class="fr bad" title="frame 12: 16 wrong bits">16</span><span class="fr bad" title="frame 13: 7 wrong bits">7</span><span class="fr bad" title="frame 14: 21 wrong bits">21</span><span class="fr bad" title="frame 15: 14 wrong bits">14</span><span class="fr bad" title="frame 16: 4 wrong bits">4</span><span class="fr bad" title="frame 17: 5 wrong bits">5</span><span class="fr bad" title="frame 18: 19 wrong bits">19</span><span class="fr bad" title="frame 19: 15 wrong bits">15</span><span class="fr bad" title="frame 20: 12 wrong bits">12</span><span class="fr bad" title="frame 21: 11 wrong bits">11</span><span class="fr bad" title="frame 22: 17 wrong bits">17</span><span class="fr bad" title="frame 23: 2 wrong bits">2</span>
+<span class="sum">0/24</span></div>
+
+<div class="framerow"><span class="who">Improved</span>
+<span class="fr ok" title="frame 0: 0 wrong bits">✓</span><span class="fr ok" title="frame 1: 0 wrong bits">✓</span><span class="fr ok" title="frame 2: 0 wrong bits">✓</span><span class="fr ok" title="frame 3: 0 wrong bits">✓</span><span class="fr ok" title="frame 4: 0 wrong bits">✓</span><span class="fr ok" title="frame 5: 0 wrong bits">✓</span><span class="fr ok" title="frame 6: 0 wrong bits">✓</span><span class="fr ok" title="frame 7: 0 wrong bits">✓</span><span class="fr ok" title="frame 8: 0 wrong bits">✓</span><span class="fr ok" title="frame 9: 0 wrong bits">✓</span><span class="fr ok" title="frame 10: 0 wrong bits">✓</span><span class="fr ok" title="frame 11: 0 wrong bits">✓</span><span class="fr ok" title="frame 12: 0 wrong bits">✓</span><span class="fr ok" title="frame 13: 0 wrong bits">✓</span><span class="fr ok" title="frame 14: 0 wrong bits">✓</span><span class="fr ok" title="frame 15: 0 wrong bits">✓</span><span class="fr ok" title="frame 16: 0 wrong bits">✓</span><span class="fr ok" title="frame 17: 0 wrong bits">✓</span><span class="fr ok" title="frame 18: 0 wrong bits">✓</span><span class="fr ok" title="frame 19: 0 wrong bits">✓</span><span class="fr ok" title="frame 20: 0 wrong bits">✓</span><span class="fr ok" title="frame 21: 0 wrong bits">✓</span><span class="fr ok" title="frame 22: 0 wrong bits">✓</span><span class="fr ok" title="frame 23: 0 wrong bits">✓</span>
+<span class="sum">24/24</span></div>
+
+
+
+<h2>What the receivers see (hard recording)</h2>
+<figure><img src="static/plots/compare_trace.png" alt="Raw samples with one fixed threshold, and the same stretch after removing the flicker">
+<figcaption>Top: the raw signal. The lamp flicker moves the whole signal up and down, so one fixed threshold
+reads some 0s as 1s and some 1s as 0s (orange). Bottom: the same 80 ms after the flicker is removed: every 1 is high,
+every 0 is low.</figcaption></figure>
+
+
+<h2>One frame, bit by bit (hard recording, frame 5)</h2>
+
+<div class="bits"><div class="src">bits 1–64</div>
+<div><span class="who">Sent</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span> <span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span> <span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span> <span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span> <span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span> <span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span> <span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span> <span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span> </div>
+<div><span class="who">Normal</span><span class="">0</span><span class="x">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="x">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span> <span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">0</span><span class="">1</span><span class="">0</span><span class="x">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">0</span><span class="">0</span><span class="">0</span><span class="x">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">0</span> </div>
+<div><span class="who">Improved</span><span class="">0</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span> <span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">0</span><span class="">0</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">0</span> </div>
+</div>
+
+<div class="bits"><div class="src">bits 65–128</div>
+<div><span class="who">Sent</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span> <span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span> <span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span> <span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span> <span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span> <span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span> <span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span> <span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span> </div>
+<div><span class="who">Normal</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="x">1</span> <span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">0</span><span class="x">1</span> <span class="">1</span><span class="x">1</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span> <span class="x">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span> <span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="x">0</span> <span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="x">0</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="x">1</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">1</span><span class="x">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">1</span> </div>
+<div><span class="who">Improved</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">0</span><span class="">0</span> <span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span> <span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span> <span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="">1</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span><span class="">1</span> <span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">0</span><span class="">0</span> <span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">0</span><span class="">1</span><span class="">1</span><span class="">1</span> </div>
+</div>
+
+<p>Normal: <b>12</b> of 128 bits wrong, so the frame is lost. Improved: <b>0</b> wrong.</p>
+
+<h2>And the AI receiver?</h2>
+<div class="warn"><b>Not shown to be better.</b> The AI receivers (a small MLP and a small CNN) are built but not yet trained
+and tested, so there is no AI result to compare. Also, the improved classical receiver already gets 599 of
+600 frames, so this data leaves only 1 frame for an AI receiver to win.
+Showing an AI improvement needs harder recordings (more lamps, longer distances, dimmed lights).</div>
+
+<p class="src">Source: totals from <code>wavesync_classical.json</code> (level a: every receiver gets the same timing).
+Frame-by-frame and bit-by-bit values from <code>website/data/comparison.json</code>, made by
+<code>website/make_comparison.py</code> with the same benchmark code; its counts are checked against
+<code>wavesync_classical.json</code>.</p>
+
+</main>
+<footer>
+  <p>WaveSync: visible-light data link between two Arduino Unos under real room lighting.
+  Every number on this site comes from the project's committed result files; simulated and
+  semi-synthetic results are labelled as such.
+  The live demo runs only on the laptop with the boards connected.</p>
+</footer>
+</body>
+</html>

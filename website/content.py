@@ -166,8 +166,41 @@ def stress():
     return {"cases": len(d["results"]), "scenarios": {k: len(v) for k, v in by.items()}}
 
 
+COMPARE = {"normal": "fixed threshold", "phase1": "adaptive midpoint", "improved": "through-burst harmonic"}
+
+
+@lru_cache(maxsize=None)
+def compare():
+    """Normal vs improved receiver: totals split into hard / other recordings, and the
+    per-frame extract of two recordings (website/data/comparison.json, from make_comparison.py)."""
+    res = _json("wavesync_classical.json")["results"]
+    hard = [r for r in res if r["lamp"] == "L3-Philips18W" and int(r["distance_cm"]) == 20]
+    other = [r for r in res if r not in hard]
+    rows = []
+    for role, name in COMPARE.items():
+        def total(rs):
+            return sum(r["level_a"][name]["correct_frames"] for r in rs)
+        rows.append({"role": role, "name": name, "all": total(res), "hard": total(hard), "other": total(other)})
+    ext = json.loads((ROOT / "website" / "data" / "comparison.json").read_text(encoding="utf-8"))
+    cases = {}
+    for key, c in ext["cases"].items():
+        ex = c["example"]
+        bits = []
+        for i, sent in enumerate(ex["sent"]):
+            bits.append({"sent": sent, "normal": ex["decided"][COMPARE["normal"]][i],
+                         "improved": ex["decided"][COMPARE["improved"]][i]})
+        cases[key] = {"lamp": LAMP_NAMES.get(c["lamp"], c["lamp"]), "session": c["session"],
+                      "cm": int(float(c["distance_cm"])), "bps": int(c["bit_rate"]),
+                      "ratio": f'{float(c["ratio"]):.2f}',
+                      "frames": {role: c["errors_per_frame"][name] for role, name in COMPARE.items()},
+                      "frame": ex["frame"], "bits": bits,
+                      "wrong": {role: sum(1 for b in bits if b[role] != b["sent"]) for role in ("normal", "improved")}}
+    return {"rows": rows, "frames_all": 24 * len(res), "frames_hard": 24 * len(hard),
+            "frames_other": 24 * len(other), "n_hard": len(hard), "n_other": len(other), "cases": cases}
+
+
 def all_context():
     return {"classical": classical(), "failures": failure_rows(), "swing": swing_rows(),
             "flicker_ranges": flicker_ranges(), "uno": uno(), "ml": ml_check(), "progress": progress(),
-            "stress": stress(), "receivers": RECEIVERS, "team": TEAM,
+            "stress": stress(), "compare": compare(), "receivers": RECEIVERS, "team": TEAM,
             "acknowledgements": ACKNOWLEDGEMENTS}
