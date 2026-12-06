@@ -21,14 +21,23 @@ Start it on the laptop with <code>python website\app.py</code> and both boards p
 <h2>Live comparison: normal vs improved receiver <span class="tag live">LIVE</span></h2>
 <p>Press <b>Start</b>. The receiver Uno sends the light it measures (4,000 samples a second) to the laptop, and two receivers
 decode it <b>as it arrives</b>. They are the same receiver except for one thing: the <b>improved</b> one removes the lamp
-flicker, the <b>normal</b> one doesn't. The LED sends numbered frames of a known pattern nonstop, so every frame is checked
-bit by bit. You can move the transmitter while it runs: each receiver follows the LED level itself, no distance is entered.</p>
+flicker, the <b>normal</b> one doesn't. The LED sends your text nonstop: every frame carries a frame number and 16
+characters. Each frame is checked bit by bit against what was sent, and you see the text each receiver read.
+You can move the transmitter while it runs: each receiver follows the LED level itself, no distance is entered.</p>
 <div class="controls">
   <button class="primary" id="live-start">Start</button>
   <button id="live-stop">Stop</button>
   <span id="live-status" class="src"></span>
 </div>
+<div class="controls">
+  <input type="text" id="live-text" maxlength="16" placeholder="Text to send (up to 16 characters)" autocomplete="off">
+  <button id="live-send">Send this text</button>
+  <span class="src">Sending now: <b id="live-now"></b></span>
+</div>
 <div class="err" id="live-err"></div>
+<h3>What each receiver read (newest at the bottom)</h3>
+<table id="live-texts" class="readtab"><tr><th class="num">Frame</th><th>Sent</th><th>Normal read</th><th>Improved read</th></tr>
+<tr><td colspan="4" class="src">Starts after Start.</td></tr></table>
 <div class="stats">
   <div class="stat"><b id="t-normal">–</b><span>frames correct, normal receiver (flicker not removed)</span></div>
   <div class="stat"><b id="t-improved">–</b><span>frames correct, improved receiver (flicker removed)</span></div>
@@ -44,7 +53,9 @@ bit by bit. You can move the transmitter while it runs: each receiver follows th
 <div class="note"><b>What to expect.</b> With the LED close or steady light, both receivers get every frame. Move the
 transmitter away, or bring a flickering lamp near the sensor: when the ratio drops to about 1, the normal receiver
 starts losing frames while the improved one keeps them. Grey = frame not found at all, red = found with wrong bits
-(the number is how many of its 144 bits were wrong). Nothing is saved.</div>
+(the number is how many of its 144 bits were wrong). In "what each receiver read", wrong characters are red.
+The offline check of these two receivers (599 vs 504 of 600 frames on the pilot recordings) used the pilot's random
+test pattern; here the payload is your text. Nothing is saved.</div>
 </section>
 
 <section id="text-mode" hidden>
@@ -195,6 +206,30 @@ async function livePost(url) {
 }
 $('live-start').onclick = () => livePost('/api/live/start');
 $('live-stop').onclick = () => livePost('/api/live/stop');
+$('live-send').onclick = async () => {
+  $('live-err').textContent = '';
+  try {
+    const j = await (await fetch('/api/live/text', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: $('live-text').value})})).json();
+    if (!j.ok) $('live-err').textContent = j.error;
+  } catch (e) { $('live-err').textContent = 'The site is not responding. Is app.py still running?'; }
+};
+$('live-text').addEventListener('keydown', e => { if (e.key === 'Enter') $('live-send').click(); });
+function readCell(got, sent, wrong) {
+  if (got === null) return '<td class="src">(not found)</td>';
+  let h = '';
+  for (let i = 0; i < sent.length; i++) {
+    const c = got[i] === ' ' ? ' ' : esc(got[i]);
+    h += got[i] === sent[i] ? c : `<span class="x">${c}</span>`;
+  }
+  return `<td class="mono">${h}${wrong ? '' : ' <span class="okmark">✓</span>'}</td>`;
+}
+function liveTexts(rows) {
+  if (!rows.length) return;
+  $('live-texts').innerHTML = $('live-texts').rows[0].outerHTML + rows.map(r =>
+    `<tr><td class="num">${r.frame}</td><td class="mono">${esc(r.sent).replace(/ /g, ' ')}</td>` +
+    readCell(r.normal, r.sent, r.normal_wrong) + readCell(r.improved, r.sent, r.improved_wrong) + '</tr>').join('');
+}
 function liveRows(frames) {
   if (!frames.length) return '<p class="src">Waiting for the first frame ...</p>';
   const row = (r, label) => `<div class="framerow"><span class="who">${label}</span>` + frames.map(f => {
@@ -258,6 +293,8 @@ async function pollLive() {
       $('t-improved').textContent = `${ti.ok}/${sent}`;
     }
     $('t-ratio').textContent = s.ratio === null ? '–' : s.ratio.toFixed(2);
+    $('live-now').textContent = s.text;
+    liveTexts(s.texts);
     $('live-numbers').textContent = s.seconds ? `Running ${s.seconds} s · room light ${s.lux ?? '?'} lux at start · ` +
       `LED off for ${s.led_off_s ?? '?'} s at start (room light measured) · LED signal ${s.led_level} ADC counts · ` +
       `lamp flicker ${s.flicker ?? '?'} counts peak-to-peak · normal: ${tn.bad} wrong, ${tn.missed} not found · ` +

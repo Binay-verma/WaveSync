@@ -107,3 +107,6 @@ ul.tight li { margin: .2rem 0; }
 .feed .typed { font-size: .75rem; font-weight: 700; padding: 0 .35rem; border-radius: 3px; margin-left: .5rem; }
 .feed .typed.exact { color: var(--green); border: 1px solid var(--green); }
 .feed .typed.corrupted { color: #c62828; border: 1px solid #c62828; }
+.readtab td.mono { font-family: Consolas, monospace; white-space: pre; }
+.readtab span.x { background: #c62828; color: #fff; border-radius: 2px; }
+.readtab .okmark { color: var(--green); font-weight: 700; }

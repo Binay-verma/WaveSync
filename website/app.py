@@ -6,7 +6,7 @@
 
 The demo page has two modes, each with its own sketches on the boards; switching uploads them:
   text demo        - hardware/demo/WaveSync_TX and WaveSync_RX (LIFI, typed messages, TEST)
-  live comparison  - hardware/WaveSync_PRBS_TX (nonstop) and WaveSync_RawLogger: the light samples
+  live comparison  - hardware/demo/WaveSync_TEXT_TX and WaveSync_RawLogger: the light samples
                      stream to the laptop and two receivers decode them in real time, one
                      without and one with flicker removal (website/live_stream.py)
 
@@ -153,6 +153,17 @@ def live_start():
         return jsonify({"ok": False, "error": "Switch the boards to 'Live comparison' first."}), 400
     try:
         LIVE.start()
+    except ValueError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 400
+    return jsonify({"ok": True})
+
+
+@app.post("/api/live/text")
+def live_text():
+    if LIVE is None:
+        abort(404)
+    try:
+        LIVE.set_text((request.get_json(silent=True) or {}).get("text", ""))
     except ValueError as exc:
         return jsonify({"ok": False, "error": str(exc)}), 400
     return jsonify({"ok": True})

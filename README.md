@@ -129,13 +129,13 @@ py website\app.py
 (about 30 s):
 
 - **Text demo:** `hardware/demo/WaveSync_TX` and `WaveSync_RX` (LIFI, typed messages, TEST).
-- **Live comparison (real time):** `hardware/WaveSync_PRBS_TX` built nonstop (500 bits/s, frame limit 0) and
-  `hardware/WaveSync_RawLogger`. Press *Start*: the receiver Uno streams 4,000 light samples a second to the laptop,
+- **Live comparison (real time):** `hardware/demo/WaveSync_TEXT_TX` (the pilot frame format at 500 bits/s, nonstop,
+  with 16 characters of typed text as the payload) and `hardware/WaveSync_RawLogger`. Press *Start*: the receiver Uno streams 4,000 light samples a second to the laptop,
   and two receivers decode them as they arrive (`website/live_stream.py`). Both are the streaming receiver
   `hardware/ws_stream/ws_stream.h`; the **improved** one removes the lamp flicker (10 mains harmonics), the
   **normal** one has flicker removal off (0 harmonics), everything else the same. Each tracks the LED level itself,
-  so the transmitter can be moved while it runs; no distance is entered. Every frame is checked bit by bit against the
-  known pattern. Nothing is saved. Offline check on the 25 pilot recordings (`website/check_live_receivers.py`,
+  so the transmitter can be moved while it runs; no distance is entered. Every frame (frame number and text, 144 bits) is checked bit by bit
+  against what was sent, and the page shows the text each receiver read. Nothing is saved. Offline check on the 25 pilot recordings (`website/check_live_receivers.py`,
   `website/data/live_receivers_check.json`): improved 599/600, normal 504/600; on the L3 bulb at 20 cm 96/96 vs 0/96.
   With steady light both get every frame; the difference shows when the lamp flicker is about as strong as the LED
   signal. Needs gcc (MinGW) on the laptop.
