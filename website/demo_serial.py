@@ -66,12 +66,23 @@ class Board:
         return True
 
     def close(self):
-        if self.ser is not None:
-            try:
-                self.ser.close()
-            except Exception:
-                pass
-        self.ser = None
+        """Stop the reader thread first, then close the port. Closing a pyserial port on Windows
+        while another thread is inside read() frees its handles under that read and can crash
+        the whole process."""
+        ser, self.ser = self.ser, None          # the read loop exits when self.ser changes
+        if ser is None:
+            return
+        try:
+            ser.cancel_read()                   # wake a read that is waiting
+        except Exception:
+            pass
+        if self._thread is not None and self._thread is not threading.current_thread():
+            self._thread.join(timeout=2)
+        self._thread = None
+        try:
+            ser.close()
+        except Exception:
+            pass
 
     def write_line(self, text):
         if self.ser is None or self.status not in ("ready", "starting"):
@@ -86,7 +97,9 @@ class Board:
         while ser is self.ser and ser is not None:
             try:
                 chunk = ser.read(256)
-            except (serial.SerialException, OSError) as exc:
+            except (serial.SerialException, OSError, AttributeError) as exc:
+                if ser is not self.ser:         # closed on purpose (mode switch, reconnect)
+                    return
                 self.status = "error"
                 self.message = (f"{self.port} stopped responding ({exc}). The USB cable may have been "
                                 f"unplugged. Plug it back in and press Reconnect.")
