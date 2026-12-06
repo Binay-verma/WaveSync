@@ -74,12 +74,15 @@ adaptive threshold and prints each message with OK / BAD / MSG and the HC-SR04 d
 </div>
 <div class="err" id="err"></div>
 <p class="src">A typed message is sent again and again until STOP or a new message. It shows up as MSG and is not counted in
-accuracy. LIFI sends "LIFI" nonstop; TEST sends it exactly 50 times.</p>
+accuracy. The site compares every received copy with what you typed: <b>exact</b> or <b>corrupted</b>
+(the receiver itself only checks that a line starts with "&gt;"). LIFI sends "LIFI" nonstop; TEST sends it exactly 50 times.</p>
 
 <div class="counts">
   <div class="count"><span class="lbl OK">OK</span><b id="c-OK">0</b></div>
   <div class="count"><span class="lbl BAD">BAD</span><b id="c-BAD">0</b></div>
   <div class="count"><span class="lbl MSG">MSG</span><b id="c-MSG">0</b></div>
+  <div class="count"><span class="lbl OK" style="width:auto;padding:0 .4rem">typed: exact</span><b id="c-typed_ok">0</b></div>
+  <div class="count"><span class="lbl BAD" style="width:auto;padding:0 .4rem">typed: corrupted</span><b id="c-typed_bad">0</b></div>
   <div class="count testbox" style="flex:1 1 260px"><b style="font-size:1rem">TEST</b><span id="test">No test run yet.</span></div>
 </div>
 
@@ -109,7 +112,8 @@ function addLine(ev) {
   const div = document.createElement('div');
   const who = ev.source === 'rx' ? 'RX' : (ev.source === 'tx' ? 'TX' : 'site');
   if (ev.kind === 'message') {
-    div.innerHTML = `<span class="t">${ev.time}</span><span class="lbl ${ev.label}">${ev.label}</span>${esc(ev.text)}` +
+    const tag = ev.typed ? ` <span class="typed ${ev.typed}">${ev.typed}</span>` : '';
+    div.innerHTML = `<span class="t">${ev.time}</span><span class="lbl ${ev.label}">${ev.label}</span>${esc(ev.text)}${tag}` +
       `<span class="t" style="margin-left:1rem">distance: ${ev.distance ? esc(ev.distance) : '--'}</span>`;
   } else {
     div.className = 'info';
@@ -134,7 +138,7 @@ async function poll() {
     for (const [role, b] of Object.entries(s.boards)) board(role, b);
     s.events.forEach(addLine);
     since = s.seq;
-    for (const k of ['OK', 'BAD', 'MSG']) $('c-' + k).textContent = s.counts[k];
+    for (const k of ['OK', 'BAD', 'MSG', 'typed_ok', 'typed_bad']) $('c-' + k).textContent = s.counts[k];
     const t = s.test;
     if (t.running) {
       $('test').textContent = `Running... ${t.elapsed_s || 0} s (about 45 s)`;

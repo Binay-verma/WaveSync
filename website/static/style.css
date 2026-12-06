@@ -104,3 +104,6 @@ ul.tight li { margin: .2rem 0; }
 .tracebox .pt { font-size: 13px; fill: #191919; }
 .tracebox .tk { font-size: 11px; fill: #666; }
 .framerow .fr.miss { background: #c9c9c9; }
+.feed .typed { font-size: .75rem; font-weight: 700; padding: 0 .35rem; border-radius: 3px; margin-left: .5rem; }
+.feed .typed.exact { color: var(--green); border: 1px solid var(--green); }
+.feed .typed.corrupted { color: #c62828; border: 1px solid #c62828; }

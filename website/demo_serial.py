@@ -23,6 +23,10 @@ RX_BANNER = "WaveSync receiver ready"
 LINE_RE = re.compile(r"^(?P<text>.*?)\s*\|\s*(?P<label>OK|BAD|MSG)\s*\|\s*distance:\s*(?P<dist>.*?)\s*$")
 COMMANDS = ("STOP", "LIFI", "TEST")
 MAX_LEN = 60  # WaveSync_TX.ino: MAX_LEN
+# The receiver sketch labels every line starting with ">" as MSG without checking it. While a
+# typed message is being sent, the site compares each received line with it: "typed_ok" = exactly
+# ">" + the message, "typed_bad" = anything else (including BAD lines that lost the ">").
+EMPTY_COUNTS = {"OK": 0, "BAD": 0, "MSG": 0, "typed_ok": 0, "typed_bad": 0}
 
 
 def explain_open_error(port, exc):
@@ -125,8 +129,9 @@ class Demo:
         self.lock = threading.Lock()
         self.seq = 0
         self.events = deque(maxlen=600)   # dicts shown in the live panel
-        self.counts = {"OK": 0, "BAD": 0, "MSG": 0}
+        self.counts = dict(EMPTY_COUNTS)
         self.test = {"running": False, "started": None, "result": None, "lines": []}
+        self.typed = None   # the message the transmitter is repeating now (None for LIFI/TEST/STOP)
         self._result_block = None
         self.tx.on_line = self._on_tx
         self.rx.on_line = self._on_rx
@@ -187,10 +192,16 @@ class Demo:
         m = LINE_RE.match(text)
         if m:
             label = m.group("label")
+            text = m.group("text")
+            typed = None
+            if self.typed is not None and label in ("MSG", "BAD"):
+                typed = "exact" if text == ">" + self.typed else "corrupted"
             with self.lock:
                 self.counts[label] += 1
+                if typed:
+                    self.counts["typed_ok" if typed == "exact" else "typed_bad"] += 1
             dist = m.group("dist")
-            self._add(source="rx", kind="message", text=m.group("text"), label=label,
+            self._add(source="rx", kind="message", text=text, label=label, typed=typed,
                       distance=None if dist.startswith("--") else dist)
             return
         if text.strip():
@@ -229,6 +240,7 @@ class Demo:
             raise ValueError(f"'{text}' is a transmitter command. Use the {text.upper()} button instead.")
         self._check_not_testing()
         self.tx.write_line(text)
+        self.typed = text
         self._add(source="site", kind="info", text=f"Sent to transmitter: {text} (repeated until STOP)")
 
     def command(self, cmd):
@@ -237,9 +249,10 @@ class Demo:
             raise ValueError("Unknown command.")
         self._check_not_testing()
         self.tx.write_line(cmd)
+        self.typed = None
         if cmd == "TEST":
             with self.lock:
-                self.counts = {"OK": 0, "BAD": 0, "MSG": 0}
+                self.counts = dict(EMPTY_COUNTS)
             self.test = {"running": True, "started": time.time(), "result": None, "tx_done": False}
         self._add(source="site", kind="info", text=f"Command sent: {cmd}")
 
@@ -250,7 +263,7 @@ class Demo:
 
     def reset_counts(self):
         with self.lock:
-            self.counts = {"OK": 0, "BAD": 0, "MSG": 0}
+            self.counts = dict(EMPTY_COUNTS)
 
     def state(self, since=0):
         with self.lock:
