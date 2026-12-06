@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Live run report{% endblock %}
+{% block content %}
+{% set a = r.analysis %}{% set t = a.totals %}{% set m = r.meta %}
+<p class="src"><a href="/demo">← Live demo</a> · <a href="/live-reports">All live run reports</a></p>
+<h1>Live run report <span class="tag live">LIVE RUN</span></h1>
+<p class="lead">Run {{ r.run_id[:4] }}-{{ r.run_id[4:6] }}-{{ r.run_id[6:8] }} {{ r.run_id[9:11] }}:{{ r.run_id[11:13] }}:{{ r.run_id[13:15] }},
+{{ m.seconds }} s, {{ a.frames_sent }} frames sent at 500 bits/s. Room light {{ m.lux }} lux at the start.
+Same light samples, two receivers: <b>normal</b> (flicker not removed) and <b>improved</b> (flicker removed).</p>
+
+<div class="stats">
+  <div class="stat"><b>{{ t.normal.ok }}/{{ a.frames_sent }}</b><span>right, normal receiver ({{ t.normal.bad }} with wrong bits, {{ t.normal.missed }} not found)</span></div>
+  <div class="stat"><b>{{ t.improved.ok }}/{{ a.frames_sent }}</b><span>right, improved receiver ({{ t.improved.bad }} with wrong bits, {{ t.improved.missed }} not found)</span></div>
+  <div class="stat"><b style="color:var(--ink)">{{ '%.2f'|format(a.ratio_min) if a.ratio_min is not none else '–' }}–{{ '%.2f'|format(a.ratio_max) if a.ratio_max is not none else '–' }}</b><span>LED signal / lamp flicker during the run (median {{ '%.2f'|format(a.ratio_median) if a.ratio_median is not none else '–' }})</span></div>
+</div>
+
+<div class="keyresult">{% for line in r.verdict %}{{ line }} {% endfor %}</div>
+
+<h2>What happened over time</h2>
+<figure><img src="/live-reports/{{ r.run_id }}/timeline.png" alt="Ratio, LED signal, flicker and every frame's result over the run">
+<figcaption>Top: LED signal divided by lamp flicker (the shaded band is below 1). Middle: the two numbers behind it; moving
+the transmitter changes the LED signal, the lamp changes the flicker. Bottom: each frame for each receiver.</figcaption></figure>
+
+<h2>Where they differ</h2>
+<table>
+<tr><th>Frames where ...</th><th class="num">Count</th></tr>
+{% for k, v in a.categories.items() %}<tr><td>{{ k }}</td><td class="num">{{ v }}</td></tr>{% endfor %}
+</table>
+{% if r.has_buckets %}
+<figure><img src="/live-reports/{{ r.run_id }}/buckets.png" alt="Frames right by LED signal to flicker ratio">
+<figcaption>Each frame is put in a group by the ratio at the time it was sent. The number on each bar is frames right.</figcaption></figure>
+<table>
+<tr><th>LED signal / flicker</th><th class="num">Frames</th><th class="num">Normal right</th><th class="num">Improved right</th></tr>
+{% for b in a.buckets %}<tr><td>{{ b.range }}</td><td class="num">{{ b.frames }}</td>
+<td class="num">{{ b.normal.ok }} ({{ b.normal.pct }}%)</td><td class="num">{{ b.improved.ok }} ({{ b.improved.pct }}%)</td></tr>{% endfor %}
+</table>
+{% endif %}
+<p>Wrong characters in frames that were found: normal {{ a.char_errors.normal }}, improved {{ a.char_errors.improved }}.
+Wrong bits in the frame-number field: normal {{ a.number_bit_errors.normal }}, improved {{ a.number_bit_errors.improved }}.</p>
+
+{% if r.examples %}
+<h2>Close-up: frames the improved receiver got right and the normal one did not</h2>
+{% for e in r.examples %}
+<h3>Frame {{ e.frame }} at {{ '%.1f'|format(e.t) }} s (ratio {{ '%.2f'|format(e.ratio) if e.ratio is not none else '–' }})</h3>
+<table class="readtab">
+<tr><th>Sent</th><td class="mono">{{ e.sent }}</td></tr>
+<tr><th>Normal read</th><td class="mono">{% if e.normal is none %}(not found){% else %}{% for c in e.normal %}{% if c == e.sent[loop.index0] %}{{ c }}{% else %}<span class="x">{{ c }}</span>{% endif %}{% endfor %} ({{ e.normal_wrong }} wrong bits){% endif %}</td></tr>
+<tr><th>Improved read</th><td class="mono">{{ e.improved }} <span class="okmark">✓</span></td></tr>
+</table>
+<figure><img src="/live-reports/{{ r.run_id }}/{{ e.figure }}" alt="What each receiver saw in frame {{ e.frame }}">
+<figcaption>What each receiver compared with its threshold in this frame. Top: the light with the flicker still in it,
+so one threshold cannot separate 1s from 0s. Bottom: the same moment with the flicker removed.</figcaption></figure>
+{% endfor %}
+{% endif %}
+
+<details><summary>Every frame ({{ r.table|length }})</summary>
+<table class="readtab">
+<tr><th class="num">Frame</th><th class="num">Time (s)</th><th class="num">Ratio</th><th>Sent</th><th>Normal read</th><th>Improved read</th></tr>
+{% for f in r.table %}
+<tr><td class="num">{{ f.frame }}</td><td class="num">{{ '%.1f'|format(f.t) }}</td><td class="num">{{ '%.2f'|format(f.ratio) if f.ratio is not none else '–' }}</td>
+<td class="mono">{{ f.sent }}</td>
+{% for who in ['normal', 'improved'] %}{% set txt = f[who] %}
+<td class="mono">{% if txt is none %}<span class="src">(not found)</span>{% else %}{% for c in txt %}{% if c == f.sent[loop.index0] %}{{ c }}{% else %}<span class="x">{{ c }}</span>{% endif %}{% endfor %}{% if f[who ~ '_wrong'] == 0 %} <span class="okmark">✓</span>{% endif %}{% endif %}</td>
+{% endfor %}</tr>
+{% endfor %}
+</table>
+</details>
+
+<div class="note"><b>How to read this.</b> This is one live run, not a controlled experiment: the distance, aim and room
+light changed while it ran. Both receivers decoded exactly the same light samples. The ratio is the improved receiver's own
+estimate (the LED level it tracks divided by the peak-to-peak of the flicker it removed in the last 0.25 s). A frame is
+right only if all 144 bits (frame number and 16 characters) match what was sent. The LED was off for {{ m.led_off_s }} s
+at the start while both receivers measured the room light. Raw data: <code>WaveSync_live\runs\{{ r.run_id }}</code>
+(on this laptop, outside Git).</div>
+{% endblock %}

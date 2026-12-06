@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Live run reports{% endblock %}
+{% block content %}
+<p class="src"><a href="/demo">← Live demo</a></p>
+<h1>Live run reports</h1>
+<p>One report per live comparison run, written automatically when you press Stop. Newest first.</p>
+{% if runs %}
+<table>
+<tr><th>Run</th><th class="num">Seconds</th><th class="num">Frames sent</th><th class="num">Normal right</th><th class="num">Improved right</th></tr>
+{% for x in runs %}
+<tr><td><a href="/live-reports/{{ x.run_id }}">{{ x.run_id[:4] }}-{{ x.run_id[4:6] }}-{{ x.run_id[6:8] }} {{ x.run_id[9:11] }}:{{ x.run_id[11:13] }}:{{ x.run_id[13:15] }}</a></td>
+<td class="num">{{ x.seconds }}</td><td class="num">{{ x.frames }}</td><td class="num">{{ x.normal }}</td><td class="num">{{ x.improved }}</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<p class="src">No runs yet.</p>
+{% endif %}
+{% endblock %}

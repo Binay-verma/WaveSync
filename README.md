@@ -135,7 +135,12 @@ py website\app.py
   `hardware/ws_stream/ws_stream.h`; the **improved** one removes the lamp flicker (10 mains harmonics), the
   **normal** one has flicker removal off (0 harmonics), everything else the same. Each tracks the LED level itself,
   so the transmitter can be moved while it runs; no distance is entered. Every frame (frame number and text, 144 bits) is checked bit by bit
-  against what was sent, and the page shows the text each receiver read. Nothing is saved. Offline check on the 25 pilot recordings (`website/check_live_receivers.py`,
+  against what was sent, and the page shows the text each receiver read. The text transmitter waits with the LED off
+  after a reset; the site starts it after 1 s of room light only ("G") and turns the LED off at Stop ("X", confirmed
+  by the board). **After Stop, a report of the run is written automatically** (`website/live_report.py`, page
+  `/live-reports/<run>`): totals, the ratio and every frame over time, results by ratio, the frames only one
+  receiver got right, close-ups of what each receiver saw in those frames, and every frame's text. The run data
+  is kept in `C:\Users\Binay\WaveSync_live\runs`, outside Git. Nothing is saved. Offline check on the 25 pilot recordings (`website/check_live_receivers.py`,
   `website/data/live_receivers_check.json`): improved 599/600, normal 504/600; on the L3 bulb at 20 cm 96/96 vs 0/96.
   With steady light both get every frame; the difference shows when the lamp flicker is about as strong as the LED
   signal. Needs gcc (MinGW) on the laptop.

@@ -12,10 +12,13 @@
 // padded with spaces) instead of the PRBS15 pattern.
 // White LED: D3 -> 100 ohm resistor -> LED anode. LED cathode -> GND.
 //
-// USB serial, 115200 baud:
-//   prints "WSTX start bit_rate=500 frame_limit=0 payload=text" at reset (LED off while booting);
-//   accepts one line "T<text>" (up to 16 printable characters) to change the text; the change
-//   takes effect at the next frame and is reported as "WSTX text from=<frame number> <text>".
+// USB serial, 115200 baud, one command per line:
+//   at reset it prints "WSTX ready" and waits with the LED off (so the receivers can measure the
+//   room light first, and the LED stays off when the laptop closes the port);
+//   "G" starts sending from frame 0 and prints "WSTX start bit_rate=500 frame_limit=0 payload=text";
+//   "X" stops: LED off, prints "WSTX stopped frames=<frames started>";
+//   "T<text>" (up to 16 printable characters) changes the text; the change takes effect at the
+//   next frame and is reported as "WSTX text from=<frame number> <text>".
 
 constexpr uint16_t BIT_RATE = 500;
 constexpr uint8_t IDLE_SYMBOLS = 8;
@@ -32,6 +35,7 @@ char pending[TEXT_LEN];
 volatile bool hasPending = false;
 volatile bool switched = false;
 volatile uint16_t switchedAt = 0;
+bool sending = false;
 
 uint8_t nextOpticalBit() {
   uint8_t bit = 0;
@@ -69,10 +73,9 @@ ISR(TIMER1_COMPA_vect) {
   setLed(nextOpticalBit());
 }
 
-void setup() {
-  pinMode(3, OUTPUT);
-  setLed(0);
-  Serial.begin(115200);
+void startSending() {
+  symbolInFrame = 0;
+  frameNumber = 0;
   Serial.print(F("WSTX start bit_rate="));
   Serial.print(BIT_RATE);
   Serial.println(F(" frame_limit=0 payload=text"));
@@ -87,6 +90,27 @@ void setup() {
     TIMSK1 = _BV(OCIE1A);
     TCCR1B = _BV(WGM12) | _BV(CS11);  // CTC, timer clock = F_CPU / 8.
   }
+  sending = true;
+}
+
+void stopSending() {
+  uint16_t frames;
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+    TIMSK1 = 0;
+    TCCR1B = 0;
+    setLed(0);
+    frames = frameNumber + (symbolInFrame ? 1 : 0);
+  }
+  sending = false;
+  Serial.print(F("WSTX stopped frames="));
+  Serial.println(frames);
+}
+
+void setup() {
+  pinMode(3, OUTPUT);
+  setLed(0);
+  Serial.begin(115200);
+  Serial.println(F("WSTX ready"));
 }
 
 void loop() {
@@ -96,7 +120,12 @@ void loop() {
     const char c = Serial.read();
     if (c == '\r') continue;
     if (c == '\n') {
-      if (len >= 1 && line[0] == 'T' && !hasPending) {
+      if (len == 1 && line[0] == 'G') {
+        if (sending) stopSending();
+        startSending();
+      } else if (len == 1 && line[0] == 'X') {
+        if (sending) stopSending();
+      } else if (len >= 1 && line[0] == 'T' && !hasPending) {
         for (uint8_t i = 0; i < TEXT_LEN; i++) {
           const char ch = (i + 1 < len) ? line[i + 1] : ' ';
           pending[i] = (ch >= 32 && ch <= 126) ? ch : '?';

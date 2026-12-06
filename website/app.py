@@ -14,11 +14,12 @@ Open http://127.0.0.1:5000 in a browser. The ports are opened once at start-up.
 """
 import argparse
 import os
+import re
 import sys
 import threading
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, abort, jsonify, render_template, request, send_from_directory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content  # noqa: E402
@@ -175,6 +176,38 @@ def live_stop():
         abort(404)
     LIVE.stop()
     return jsonify({"ok": True})
+
+
+RUN_ID = re.compile(r"^\d{8}_\d{6}$")
+
+
+def _runs_dir():
+    from live_stream import DEFAULT_DATA_DIR
+    return (LIVE.data_dir if LIVE is not None else DEFAULT_DATA_DIR) / "runs"
+
+
+@app.route("/live-reports")
+def live_reports():
+    import live_report
+    return render_template("live_reports.html", active="demo", runs=live_report.list_runs(_runs_dir().parent))
+
+
+@app.route("/live-reports/<run_id>")
+def live_report_page(run_id):
+    if not RUN_ID.match(run_id):
+        abort(404)
+    path = _runs_dir() / run_id / "report.json"
+    if not path.exists():
+        abort(404)
+    import json
+    return render_template("live_report.html", active="demo", r=json.loads(path.read_text(encoding="utf-8")))
+
+
+@app.route("/live-reports/<run_id>/<name>")
+def live_report_file(run_id, name):
+    if not RUN_ID.match(run_id) or not re.match(r"^[a-z_0-9]+\.png$", name):
+        abort(404)
+    return send_from_directory(_runs_dir() / run_id, name)
 
 
 def _demo():

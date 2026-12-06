@@ -24,6 +24,7 @@ import re
 import subprocess
 import threading
 import time
+from datetime import datetime
 from collections import deque
 from pathlib import Path
 
@@ -37,6 +38,7 @@ RATE = 500
 SPB = 4000 // RATE                     # 8 samples per bit
 FRAME_SAMPLES = 168 * SPB              # 1,344 samples (0.336 s) per frame
 CAL_SAMPLES = 3000                     # 0-0.75 s LED-off, as for every receiver
+GO_AFTER_S = 1.0                       # LED starts after 1 s of room light only (more than 0.75 s)
 DPHI = int(round(100.0 / 4000 * 2 ** 32))   # nominal 100 Hz flicker fundamental
 TEXT_LEN = 16
 DEFAULT_TEXT = "WAVESYNC LIVE".ljust(TEXT_LEN)   # WaveSync_TEXT_TX.ino: text[] at reset
@@ -105,7 +107,7 @@ class TextBook:
 
     def add(self, first_frame, text):
         self.changes.append((first_frame, text.ljust(TEXT_LEN)[:TEXT_LEN]))
-        self.changes.sort()
+        self.changes.sort(key=lambda c: c[0])      # stable: same frame keeps the order sent
 
     def text(self, n):
         current = self.changes[0][1]
@@ -210,7 +212,7 @@ class Scorer:
             # keep the best decode if a receiver reports the same frame twice
             prev = self.results[idx].get(r)
             if prev is None or wrong < prev[0]:
-                self.results[idx][r] = (wrong, b[16:])
+                self.results[idx][r] = (wrong, b[16:], s, b)
         self.pending = []
 
     def _unwrap(self, number, start):
@@ -252,6 +254,7 @@ class LiveStream:
         self.status, self.error = "Stopped.", None
         self.text = DEFAULT_TEXT.rstrip()
         self.text_queue = []
+        self.report = None
         self._reset_view()
 
     def _reset_view(self):
@@ -264,7 +267,13 @@ class LiveStream:
         self.lux = None
         self.tx_led_off_s = None
         self.started = None
-        self.ratio_hist = deque(maxlen=240)       # (seconds, ratio) every 0.25 s
+        self.ratio_hist = deque(maxlen=240)       # (seconds, ratio) every 0.25 s, for the page
+        # Whole run, for the report written after Stop.
+        self.rec = {"raw": [], "normal": [], "improved": []}
+        self.hist = []                            # every 0.25 s: t, ratio, LED level, flicker, swings
+        self.tx_lines = []
+        self.go_sample = None                     # sample index when the transmitter was told to start
+        self.led_off_confirmed = None             # the transmitter answered "WSTX stopped" to X
 
     # ---- boards ----
     def install_sketches(self, say):
@@ -284,6 +293,7 @@ class LiveStream:
             self.running = True
             self.error = None
             self.stop_flag.clear()
+            self.report = None
             self._reset_view()
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
@@ -330,12 +340,22 @@ class LiveStream:
             rx.reset_input_buffer()
             hosts = {r: StreamReceiver(exe) for r, exe in exes.items()}
 
-            # Reset the transmitter (its LED stays off while it boots) and start recording at once.
-            self.status = "Starting: the LED is off for the first moment while the receivers measure the room light ..."
-            tx = serial.Serial(self.tx_port, pilot.TX_BAUD, timeout=0)
-            reset_at = time.monotonic()
+            # Open the transmitter (this resets it; it waits with the LED off until it gets "G").
+            self.status = "Starting the transmitter (LED off) ..."
+            tx = serial.Serial(self.tx_port, pilot.TX_BAUD, timeout=0.1)
+            deadline = time.monotonic() + 5
+            seen = b""
+            while b"WSTX ready" not in seen and time.monotonic() < deadline:
+                seen += tx.read(64)
+            if b"WSTX ready" not in seen:
+                raise RuntimeError(f"The transmitter on {self.tx_port} did not say 'WSTX ready'. Press "
+                                   f"'Switch to live comparison' to upload the text transmitter.")
+            tx.timeout = 0
+            # Record first; the LED starts after GO_AFTER_S of room light only.
+            self.status = "Measuring the room light with the LED off ..."
             rx.write(b"S")
             rx.flush()
+            go_sent = False
             reader = PacketReader()
             tx_buf = b""
             capture_at = None
@@ -348,7 +368,6 @@ class LiveStream:
                     if capture_at is None:
                         capture_at = time.monotonic()
                         self.started = time.time()
-                        self.status = "Running."
                     if packet.flags & 1 or packet.flags & 4:
                         raise RuntimeError("The receiver is not in raw two-board mode. Upload the raw logger again.")
                     if packet.first_sample != self.n + sum(len(p) for p in pending):
@@ -357,18 +376,27 @@ class LiveStream:
                     last_packet = time.monotonic()
                 if time.monotonic() - last_packet > 5:
                     raise RuntimeError("No samples from the receiver for 5 s. Check the USB cable and press Start again.")
+                if capture_at is not None and not go_sent and time.monotonic() - capture_at >= GO_AFTER_S:
+                    if self.text != DEFAULT_TEXT.rstrip():
+                        tx.write(("T" + self.text + "\n").encode("ascii"))   # carried from frame 0 on
+                        tx.flush()
+                        time.sleep(0.02)
+                    self.text_queue.clear()
+                    tx.write(b"G\n")
+                    go_sent = True
+                    self.go_sample = self.n + sum(len(p) for p in pending)
+                    self.status = "Running."
                 if tx.in_waiting:
                     tx_buf += tx.read(tx.in_waiting)
                     while b"\n" in tx_buf:
                         line, tx_buf = tx_buf.split(b"\n", 1)
+                        self.tx_lines.append((round(self.n / 4000, 2), line.decode("ascii", "replace").rstrip("\r")))
                         m = TEXT_LINE.match(line.decode("ascii", "replace").rstrip("\r"))
                         if m:   # "WSTX text from=<frame> <text>": the text sent from that frame on
                             with self.lock:
                                 self.book.add(int(m.group(1)), m.group(2))
-                        if line.startswith(b"WSTX start") and not self.text_queue and self.text != DEFAULT_TEXT.rstrip():
-                            self.text_queue.append(self.text)     # the transmitter restarts with its default text
                         if line.startswith(b"WSTX start") and capture_at is not None and self.tx_led_off_s is None:
-                            self.tx_led_off_s = round(time.monotonic() - max(capture_at, reset_at), 2)
+                            self.tx_led_off_s = round(time.monotonic() - capture_at, 2)
                             if self.tx_led_off_s < CAL_SAMPLES / 4000:
                                 raise RuntimeError(f"The LED came on {self.tx_led_off_s} s after recording started; "
                                                    f"the receivers need 0.75 s of room light only. Press Start again.")
@@ -382,6 +410,21 @@ class LiveStream:
         except Exception as exc:
             self.error = str(exc)
         finally:
+            if tx is not None:
+                try:
+                    tx.write(b"X\n")          # LED off
+                    tx.flush()
+                    tx.timeout = 0.1
+                    reply, deadline = b"", time.monotonic() + 1.0
+                    while b"WSTX stopped" not in reply and time.monotonic() < deadline:
+                        reply += tx.read(64)
+                    for line in reply.decode("ascii", "replace").splitlines():
+                        if line.strip():
+                            self.tx_lines.append((round(self.n / 4000, 2), line.strip()))
+                    self.led_off_confirmed = b"WSTX stopped" in reply
+                except Exception:
+                    pass
+                tx.close()
             if rx is not None:
                 try:
                     rx.write(b"X")
@@ -389,12 +432,37 @@ class LiveStream:
                 except Exception:
                     pass
                 rx.close()
-            if tx is not None:
-                tx.close()
             for h in hosts.values():
                 h.close()
-            self.status = "Stopped." if not self.error else "Stopped (see the message)."
             self.running = False
+            self._write_report()
+
+    def _write_report(self):
+        """Save the run (outside Git) and build its report."""
+        self._write_report_inner()
+        if self.led_off_confirmed is False:
+            self.status += " Warning: the transmitter did not confirm LED off; press Start and Stop again."
+        elif self.led_off_confirmed:
+            self.status += " LED off."
+
+    def _write_report_inner(self):
+        if self.n < CAL_SAMPLES + 2 * FRAME_SAMPLES or self.scorer.anchor is None:
+            self.status = ("Stopped." if not self.error else "Stopped (see the message).") + \
+                " No report: no frame was decoded in this run."
+            self.report = None
+            return
+        self.status = "Stopped. Writing the report ..."
+        try:
+            import live_report
+            run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+            run_dir = self.data_dir / "runs" / run_id
+            live_report.save_run(self, run_dir)
+            live_report.build(run_dir)
+            self.report = run_id
+            self.status = "Stopped. Report ready."
+        except Exception as exc:
+            self.report = None
+            self.status = f"Stopped. The report failed: {exc}"
 
     def _process(self, hosts, block):
         for i in range(0, block.size, 4096):
@@ -403,8 +471,10 @@ class LiveStream:
             with self.lock:
                 start_n = self.n
                 self.raw.extend(part.tolist())
+                self.rec["raw"].append(part.copy())
                 for r, (res, swing, frames) in out.items():
                     self.res[r].extend(res.tolist())
+                    self.rec[r].append(np.round(res * 16).astype(np.int16))
                     self.swing[r] = swing
                     for start, bits in frames:
                         self.scorer.add(r, start, bits)
@@ -413,6 +483,17 @@ class LiveStream:
                     ratio = self._ratio()
                     if ratio is not None:
                         self.ratio_hist.append((round(self.n / 4000, 2), ratio))
+                    flicker = self._flicker()
+                    self.hist.append({"t": round(self.n / 4000, 2), "ratio": ratio, "flicker": flicker,
+                                      "swing_normal": round(self.swing["normal"], 2),
+                                      "swing_improved": round(self.swing["improved"], 2)})
+
+    def _flicker(self):
+        if self.n < CAL_SAMPLES + 1000:
+            return None
+        a = np.fromiter(list(self.raw)[-1000:], dtype=float)
+        b = np.fromiter(list(self.res["improved"])[-1000:], dtype=float)
+        return round(float(np.ptp(a - b)), 1)
 
     def _ratio(self):
         """LED level tracked by the improved receiver / lamp flicker it removed (last 0.25 s)."""
@@ -441,7 +522,7 @@ class LiveStream:
                     t[r + "_wrong"] = row[r]
                 texts.append(t)
             rows = [{k: v for k, v in row.items() if not k.endswith("_payload")} for row in rows]
-            return {"running": self.running, "status": self.status, "error": self.error,
+            return {"running": self.running, "status": self.status, "error": self.error, "report": self.report,
                     "text": self.text, "texts": texts,
                     "seconds": round(self.n / 4000, 1), "lux": self.lux, "led_off_s": self.tx_led_off_s,
                     "calibrating": self.n < CAL_SAMPLES,

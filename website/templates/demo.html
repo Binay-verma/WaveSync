@@ -28,6 +28,8 @@ You can move the transmitter while it runs: each receiver follows the LED level 
   <button class="primary" id="live-start">Start</button>
   <button id="live-stop">Stop</button>
   <span id="live-status" class="src"></span>
+  <span id="live-report"></span>
+  <a class="src" href="/live-reports">All run reports</a>
 </div>
 <div class="controls">
   <input type="text" id="live-text" maxlength="16" placeholder="Text to send (up to 16 characters)" autocomplete="off">
@@ -54,8 +56,9 @@ You can move the transmitter while it runs: each receiver follows the LED level 
 transmitter away, or bring a flickering lamp near the sensor: when the ratio drops to about 1, the normal receiver
 starts losing frames while the improved one keeps them. Grey = frame not found at all, red = found with wrong bits
 (the number is how many of its 144 bits were wrong). In "what each receiver read", wrong characters are red.
+When you press Stop, the LED goes off and a detailed report of the run is written automatically.
 The offline check of these two receivers (599 vs 504 of 600 frames on the pilot recordings) used the pilot's random
-test pattern; here the payload is your text. Nothing is saved.</div>
+test pattern; here the payload is your text. The run is saved on this laptop (outside Git) for its report.</div>
 </section>
 
 <section id="text-mode" hidden>
@@ -295,7 +298,8 @@ async function pollLive() {
     $('t-ratio').textContent = s.ratio === null ? '–' : s.ratio.toFixed(2);
     $('live-now').textContent = s.text;
     liveTexts(s.texts);
-    $('live-numbers').textContent = s.seconds ? `Running ${s.seconds} s · room light ${s.lux ?? '?'} lux at start · ` +
+    $('live-report').innerHTML = s.report ? `<a href="/live-reports/${s.report}"><b>Open the report for this run</b></a>` : '';
+    $('live-numbers').textContent = s.seconds ? `${s.running ? 'Running' : 'Ran'} ${s.seconds} s · room light ${s.lux ?? '?'} lux at start · ` +
       `LED off for ${s.led_off_s ?? '?'} s at start (room light measured) · LED signal ${s.led_level} ADC counts · ` +
       `lamp flicker ${s.flicker ?? '?'} counts peak-to-peak · normal: ${tn.bad} wrong, ${tn.missed} not found · ` +
       `improved: ${ti.bad} wrong, ${ti.missed} not found` : '';
