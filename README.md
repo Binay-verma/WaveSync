@@ -125,6 +125,18 @@ py website\app.py
 
 4. Open http://127.0.0.1:5000/demo.
 
+**Two demo modes.** The demo page has a switch at the top. Each mode needs its own sketches; switching uploads them
+(about 30 s):
+
+- **Text demo:** `hardware/demo/WaveSync_TX` and `WaveSync_RX` (LIFI, typed messages, TEST).
+- **Live comparison:** `hardware/WaveSync_PRBS_TX` (500 bits/s, 24 frames) and `hardware/WaveSync_RawLogger`. Press
+  *Record and compare*: the laptop records 20 s of the real link with the pilot protocol (LED off for the first second,
+  then 24 frames of the known test pattern), then decodes the same samples with the normal receiver (one fixed
+  threshold) and the improved classical receiver (flicker removed first), with the same bit timing. It shows the
+  frames each one got right and a trace of what each saw (`website/live_compare.py`, `website/compare_core.py`).
+  Raw live recordings go to `C:\Users\Binay\WaveSync_live`, outside Git. With steady light both receivers get
+  24/24; the difference shows only when the lamp flicker is about as strong as the LED signal.
+
 **How the demo starts the boards.** The site opens both ports once at start-up and keeps them open. Opening a port
 restarts that Uno, so the order is fixed:
 
